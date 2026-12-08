@@ -33,5 +33,5 @@ RomRaider matches IDs without regard to case, so in RomRaider those pairs share 
 calibration ID shown when you open the ROM is yours. EcuFlash keeps them apart (the second file of a pair ends in
 `_lc`).
 
-**Checksum.** RomRaider corrects it on save for the SH72531 ROMs, and EcuFlash for the SH7058 and 2013–2020 BRZ ROMs. Run
-[`tools/checksum.py`](../tools/) on everything else, and `verify` before every flash.
+**Checksum.** RomRaider corrects it on save for every supported ROM, and EcuFlash for the SH7058 and 2013–2020 BRZ
+ROMs. Run [`tools/checksum.py`](../tools/) `verify` before every flash, and `fix` if it fails.

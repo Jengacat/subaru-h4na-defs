@@ -43,5 +43,7 @@ with the `SH72531Sum32` module in `checksum/`: RomRaider loads
 yourself, `javac -cp RomRaider.jar -source 8 -target 8 -d checksum checksum/SH72531Sum32.java`). This needs RomRaider
 1.1.1 or later, which can load a checksum module from the definition folder.
 
-The SH7058 and MPC574xR files don't correct the checksum yet: run `tools/checksum.py fix` on those ROMs after saving,
-and `verify` on every ROM before you flash it.
+The SH7058 and MPC574xR files (2022+ BRZ / GR86 included) correct the checksum when you save with RomRaider's own
+Checksum Fix (the tables in the Checksum Fix folder, Debug level). Where a ROM has a single checksum table (SH7058, BRZ /
+GR86), RomRaider also writes its edit date in the four bytes after the table, which are unused in stock ROMs. Run
+`tools/checksum.py verify` on every ROM before you flash it.

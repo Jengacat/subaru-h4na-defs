@@ -68,8 +68,8 @@ Before every flash, fix and check the checksum with `tools/checksum.py fix edite
     'RomRaider': """{platforms}
 
 In RomRaider's Definition Manager, add the `H4NA_*_RomRaider.xml` for your ECU, and keep the `checksum` folder next
-to it (the SH72531 files use the checksum plug-in in it when RomRaider saves). RomRaider does not correct the SH7058
-and MPC574xR checksums: run `tools/checksum.py fix` on those before flashing, and `verify` on every file.
+to it (the SH72531 files use the checksum plug-in in it when RomRaider saves; the SH7058 and MPC574xR files use
+RomRaider's own Checksum Fix). Run `tools/checksum.py verify` on every saved file before flashing.
 """,
     'Logging': """`H4NA_Logger_SUBUDS.xml` logs the SH72531 and MPC574xR ECUs (BRZ included) over UDS on a stock ROM, with trouble
 codes and learned values. It needs a RomRaider build with the SUBUDS protocols (logger protocol SH725XX or

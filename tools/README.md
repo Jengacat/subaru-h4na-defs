@@ -19,7 +19,6 @@ python3 checksum.py verify  edited_fixed.bin
 Without `--out`, `fix` overwrites the input. `verify` must say OK for every file before you flash it.
 
 When to use it:
-- **SH7058 and MPC574xR ROMs edited in RomRaider:** always `fix`, then `verify` (RomRaider doesn't correct these yet).
-- **SH72531 ROMs edited in RomRaider, SH7058 and 2013–2020 BRZ ROMs edited in EcuFlash:** the editor corrects the sum when it saves;
-  `verify` anyway.
+- **ROMs edited in RomRaider (any platform), SH7058 and 2013–2020 BRZ ROMs edited in EcuFlash:** the editor corrects the
+  sum when it saves; `verify` anyway.
 - **ROMs edited in FastECU:** `verify` before flashing, and `fix` if it fails.

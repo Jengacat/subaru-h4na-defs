@@ -52,9 +52,10 @@ Check that your ROM is supported first: find its calibration ID in the [ROM list
    tables that ROM's calibration doesn't use and tables of code paths it doesn't take. Untick "List tables that are
    above my userlevel" to hide higher-level tables rather than grey them out.
 
-**Checksum:** the SH72531 files (Impreza, XV, Forester, Legacy and Outback 2013–2020, and the 2013–2020 BRZ) correct
-the checksum when RomRaider saves. The SH7058 and MPC574xR files don't yet: run the [checksum tool](tools/README.md#checksum)
-on those before flashing.
+**Checksum:** every file corrects the checksum when RomRaider saves. The SH72531 files (Impreza, XV, Forester, Legacy
+and Outback 2013–2020, and the 2013–2020 BRZ) do it with the plug-in in `checksum/`; the SH7058 and MPC574xR files with
+RomRaider's own Checksum Fix. Run the [checksum tool](tools/README.md#checksum)'s `verify` on the saved file before
+flashing anyway.
 
 **Trouble codes (DTCs)** are in the Diagnostic Trouble Codes folder, one switch per code: on = the code can set and
 report, off = it never sets. Disabling a trouble code is for off-road use only.
@@ -645,9 +646,9 @@ Every table whose unit depends on the system has both an imperial and a metric s
 
 - **Keep a stock read.** Start from a known good stock read, change little at a time and log everything.
 - **Not tested on a car.** No edited ROM from these definitions has been flashed yet, with any tool.
-- **Checksum.** A ROM with a bad checksum won't run. RomRaider corrects it on save for the SH72531 ROMs only, and
+- **Checksum.** A ROM with a bad checksum won't run. RomRaider corrects it on save for every supported ROM, and
   EcuFlash for the SH7058 and 2013–2020 BRZ ROMs. Run `tools/checksum.py verify` on every file before you flash it,
-  and `fix` on SH7058 and MPC574xR ROMs edited in RomRaider.
+  and `fix` if it fails.
 - **Images from dealer software.** Most supported ROMs come from Subaru's dealer software, which leaves out the boot
   block; a read from a car has it. The definitions only use the calibration and code areas, which are the same.
 - **Trouble codes without a name.** Some maker-specific codes (and a few newer standard ones) show the code alone,

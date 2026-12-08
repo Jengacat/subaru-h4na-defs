@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.4-beta (2026-12-08)
+
+- **Checksum in RomRaider, corrected docs:** the docs said RomRaider doesn't correct the SH7058 and MPC574xR
+  checksums. It does: those files carry RomRaider's own Checksum Fix, and an edit saved in RomRaider verifies with
+  `checksum.py` on every platform. No definition changed.
+
 ## v0.1.3-beta (2026-12-08)
 
 - **EcuFlash and the 2013–2020 BRZ:** EcuFlash reads and flashes this ECU, so the docs list it with the SH7058 as an
