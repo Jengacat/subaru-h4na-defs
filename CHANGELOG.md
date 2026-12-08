@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1-beta (2026-12-07)
+
+- **Readable numbers in RomRaider:** values too wide for RomRaider's default cell (shown as "1200…") now fit. Engine
+  speeds and fuel rail pressure in psi show whole numbers; other tables drop decimals only where their values need the
+  room. The values themselves are unchanged, in RomRaider and EcuFlash.
+- **Axis names:** an axis no longer repeats its unit ("Engine Load (%) (%)" is now "Engine Load (%)"), and the
+  manifold pressure axes labelled "x100 mmHg" are now "Manifold Pressure", since they show psia by default.
+
 ## v0.1.0-beta (2026-12-07)
 
 First release.
