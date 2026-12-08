@@ -20,6 +20,6 @@ Without `--out`, `fix` overwrites the input. `verify` must say OK for every file
 
 When to use it:
 - **SH7058 and MPC574xR ROMs edited in RomRaider:** always `fix`, then `verify` (RomRaider doesn't correct these yet).
-- **SH72531 ROMs edited in RomRaider, SH7058 ROMs edited in EcuFlash:** the editor corrects the sum when it saves;
+- **SH72531 ROMs edited in RomRaider, SH7058 and 2013–2020 BRZ ROMs edited in EcuFlash:** the editor corrects the sum when it saves;
   `verify` anyway.
 - **ROMs edited in FastECU:** `verify` before flashing, and `fix` if it fails.

@@ -22,8 +22,8 @@ folder per ECU platform, plus a `START_HERE.md` with the steps:
 
 | Zip | Contents |
 |---|---|
-| `subaru-h4na-defs_<version>_EcuFlash-Imperial.zip` | EcuFlash-format definitions (FastECU; EcuFlash for SH7058 ROMs), imperial units, with the checksum tool |
-| `subaru-h4na-defs_<version>_EcuFlash-Metric.zip` | EcuFlash-format definitions (FastECU; EcuFlash for SH7058 ROMs), metric units, with the checksum tool |
+| `subaru-h4na-defs_<version>_EcuFlash-Imperial.zip` | EcuFlash-format definitions (FastECU; EcuFlash for SH7058 and 2013–2020 BRZ ROMs), imperial units, with the checksum tool |
+| `subaru-h4na-defs_<version>_EcuFlash-Metric.zip` | EcuFlash-format definitions (FastECU; EcuFlash for SH7058 and 2013–2020 BRZ ROMs), metric units, with the checksum tool |
 | `subaru-h4na-defs_<version>_RomRaider.zip` | RomRaider definitions with their checksum plug-in, and the checksum tool |
 | `subaru-h4na-defs_<version>_Logging.zip` | The RomRaider SUBUDS logger definition |
 | `subaru-h4na-defs_<version>_Universal.zip` | All of the above in this repository's layout, with the READMEs |
@@ -60,19 +60,22 @@ on those before flashing.
 report, off = it never sets. Disabling a trouble code is for off-road use only.
 
 ### Editing with FastECU or EcuFlash
-**Use a tool that can also read and flash your ECU.** EcuFlash reads and flashes only the SH7058 ECU among these. For
-the SH72531 ECU (2013–2020 BRZ included) and the MPC574xR ECUs (2022+ BRZ / GR86 included), edit in **RomRaider** or
-**FastECU** and read and flash with **FastECU**; don't edit these ROMs in EcuFlash.
+**Use a tool that can also read and flash your ECU.** Among these, EcuFlash reads and flashes the SH7058 ECU and the
+2013–2020 BRZ's SH72531 ECU. For the SH72531 ECU of the Impreza, XV / Crosstrek, Forester, Legacy and Outback, and the
+MPC574xR ECUs (2022+ BRZ / GR86 included), edit in **RomRaider** or **FastECU** and read and flash with **FastECU**;
+don't edit these ROMs in EcuFlash.
 
-The EcuFlash-format files in `definitions/ecuflash/` are for FastECU, and for EcuFlash on SH7058 ROMs. Pick a unit
+The EcuFlash-format files in `definitions/ecuflash/` are for FastECU, and for EcuFlash on SH7058 and 2013–2020 BRZ
+ROMs. Pick a unit
 system: `Imperial/` (°F, psi, ft-lb, mph) or `Metric/` (°C, kPa / MPa, Nm, km/h), and install only one of the two:
 both use the same ROM IDs. Keep each platform folder together: the `H4NA_…_BASE` file (or `H4NA_…_BASE_METRIC`) holds
 the table definitions, and each ROM's file only its addresses.
 
 - **FastECU** reads these files (Edit → Settings, "EcuFlash Definition Files Directory"; subfolders are searched) and
   opens every supported ROM at its own size. I haven't tested these files in FastECU yet.
-- **EcuFlash, SH7058 ROMs:** copy the `SH7058` folder under your EcuFlash metadata folder and restart EcuFlash. It
-  opens the ROM and corrects the checksum when it saves.
+- **EcuFlash, SH7058 and 2013–2020 BRZ ROMs:** copy the `SH7058` or `BRZ_SH72531` folder under your EcuFlash metadata
+  folder and restart EcuFlash. It opens the ROM and corrects the checksum when it saves. The BRZ files name EcuFlash's
+  BRZ flash method (`subarubrz`).
 - **EcuFlash, other ROMs:** not supported. EcuFlash can't read or flash these ECUs, and it can't open the MPC574xR
   ROMs at all: it has no memory model of their size.
 
@@ -102,7 +105,7 @@ its own for them yet.
 | Folder | Contents |
 |---|---|
 | `definitions/romraider/` | One file per ECU platform; RomRaider picks the ROM's section from its calibration ID. `checksum/` holds the SH72531 checksum plug-in (RomRaider 1.1.1 or later). |
-| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same definitions in EcuFlash format, for FastECU (and EcuFlash on SH7058 ROMs), in two unit systems (install one): one folder per platform, each with a base file per software family plus one small file per ROM. |
+| `definitions/ecuflash/Imperial/`, `definitions/ecuflash/Metric/` | The same definitions in EcuFlash format, for FastECU (and EcuFlash on SH7058 and 2013–2020 BRZ ROMs), in two unit systems (install one): one folder per platform, each with a base file per software family plus one small file per ROM. |
 | `logger/` | `H4NA_Logger_SUBUDS.xml`: the SUBUDS logger definition (protocols SH725XX and MPC574XR). |
 | `tools/checksum.py` | Check and fix the ROM checksum of every supported ROM size ([how to use](tools/README.md#checksum)). |
 | `docs/ROM_IDS.md` | Every supported calibration ID with its platform, image size and the ECU ID the logger uses. |
@@ -643,8 +646,8 @@ Every table whose unit depends on the system has both an imperial and a metric s
 - **Keep a stock read.** Start from a known good stock read, change little at a time and log everything.
 - **Not tested on a car.** No edited ROM from these definitions has been flashed yet, with any tool.
 - **Checksum.** A ROM with a bad checksum won't run. RomRaider corrects it on save for the SH72531 ROMs only, and
-  EcuFlash for the SH7058 ROMs. Run `tools/checksum.py verify` on every file before you flash it, and `fix` on SH7058
-  and MPC574xR ROMs edited in RomRaider.
+  EcuFlash for the SH7058 and 2013–2020 BRZ ROMs. Run `tools/checksum.py verify` on every file before you flash it,
+  and `fix` on SH7058 and MPC574xR ROMs edited in RomRaider.
 - **Images from dealer software.** Most supported ROMs come from Subaru's dealer software, which leaves out the boot
   block; a read from a car has it. The definitions only use the calibration and code areas, which are the same.
 - **Trouble codes without a name.** Some maker-specific codes (and a few newer standard ones) show the code alone,
@@ -667,8 +670,8 @@ it).
 | MPC574xR, 4 MB | 2019–2021 Impreza, XV / Crosstrek, Forester, Legacy (XE1…, XHV…); 2022+ BRZ and GR86 | 4,079,616 bytes |
 
 FastECU lists read protocols for the SH72531 ECU ("Denso SH72531") and the MPC574xR ECUs (Denso "1N83M", 1.5 MB and
-4 MB), and its reads give the layout these definitions use. EcuFlash's Subaru CAN read covers the SH7058 ECU. I haven't
-tested reading with either tool on these ECUs myself.
+4 MB), and its reads give the layout these definitions use. EcuFlash reads and flashes the SH7058 ECU and the 2013–2020
+BRZ. I haven't tested reading with these tools on these ECUs myself.
 
 ## Submitting a ROM
 

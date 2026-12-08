@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.3-beta (2026-12-08)
+
+- **EcuFlash and the 2013–2020 BRZ:** EcuFlash reads and flashes this ECU, so the docs list it with the SH7058 as an
+  EcuFlash ECU, and the BRZ EcuFlash files now name EcuFlash's BRZ flash method (`subarubrz`).
+
 ## v0.1.2-beta (2026-12-08)
 
 - **Use a tool that can read and flash your ECU:** the docs now steer EcuFlash users to RomRaider and FastECU for the

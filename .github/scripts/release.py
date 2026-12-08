@@ -5,8 +5,8 @@
 version: with no VERSION, the newest dated heading in CHANGELOG.md ("## v0.1.0-beta (2026-12-08)"; "Unreleased" and
 undated headings never release). Prints version=... and release=true, or release=false when that tag already exists.
 build: one zip per tool, each with a folder per ECU platform, plus a Universal zip with everything:
-    EcuFlash-Imperial, EcuFlash-Metric   the EcuFlash-format definitions (FastECU; EcuFlash for SH7058 ROMs) in each
-                                         unit system, and the checksum tool
+    EcuFlash-Imperial, EcuFlash-Metric   the EcuFlash-format definitions (FastECU; EcuFlash for SH7058 and 2013–2020
+                                         BRZ ROMs) in each unit system, and the checksum tool
     RomRaider   the RomRaider definitions with their checksum plug-in, and the checksum tool
     Logging     the RomRaider SUBUDS logger definition
     Universal   the whole repository layout (READMEs and the above)
@@ -44,23 +44,23 @@ Find your ROM's calibration ID in the ROM lists first: a ROM that isn't listed i
 `README.md` here is this tool's own README from the repository; its links point into the repository.
 """
 WHAT = {
-    'EcuFlash-Imperial': 'EcuFlash-format definitions for FastECU (and EcuFlash on SH7058 ROMs), imperial units (°F, psi, ft-lb, mph), one folder per ECU platform.',
-    'EcuFlash-Metric': 'EcuFlash-format definitions for FastECU (and EcuFlash on SH7058 ROMs), metric units (°C, kPa / MPa, Nm, km/h), one folder per ECU platform.',
+    'EcuFlash-Imperial': 'EcuFlash-format definitions for FastECU (and EcuFlash on SH7058 and 2013–2020 BRZ ROMs), imperial units (°F, psi, ft-lb, mph), one folder per ECU platform.',
+    'EcuFlash-Metric': 'EcuFlash-format definitions for FastECU (and EcuFlash on SH7058 and 2013–2020 BRZ ROMs), metric units (°C, kPa / MPa, Nm, km/h), one folder per ECU platform.',
     'RomRaider': 'RomRaider definitions (RomRaider 1.1.1 or later), one file per ECU platform.',
     'Logging': 'The RomRaider SUBUDS logger definition.',
 }
 BODY = {
-    'EcuFlash': """These files are for FastECU, and for EcuFlash on SH7058 ROMs only. EcuFlash can't read or flash the
-SH72531 and MPC574xR ECUs (BRZ and GR86 included): edit those in RomRaider or FastECU, and read and flash them with
-FastECU.
+    'EcuFlash': """These files are for FastECU, and for EcuFlash on SH7058 and 2013–2020 BRZ ROMs only. EcuFlash can't
+read or flash the other SH72531 ECUs (Impreza, XV / Crosstrek, Forester, Legacy, Outback) or the MPC574xR ECUs (2022+
+BRZ / GR86 included): edit those in RomRaider or FastECU, and read and flash them with FastECU.
 
 Pick the folder for your ECU:
 
 {platforms}
 
 Keep the folder whole: the base file and your calibration ID's file must sit together. FastECU: point Edit →
-Settings, "EcuFlash Definition Files Directory" at it. EcuFlash (SH7058): copy the SH7058 folder under your EcuFlash
-metadata folder. Install only one unit set (Imperial or Metric): both use the same ROM IDs.
+Settings, "EcuFlash Definition Files Directory" at it. EcuFlash (SH7058, 2013–2020 BRZ): copy the SH7058 or BRZ_SH72531
+folder under your EcuFlash metadata folder. Install only one unit set (Imperial or Metric): both use the same ROM IDs.
 
 Before every flash, fix and check the checksum with `tools/checksum.py fix edited.bin --out fixed.bin`, then
 `tools/checksum.py verify fixed.bin`.
