@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.2-beta (2026-12-08)
+
+- **Use a tool that can read and flash your ECU:** the docs now steer EcuFlash users to RomRaider and FastECU for the
+  SH72531 and MPC574xR ECUs (BRZ and GR86 included), which EcuFlash can't read or flash. The EcuFlash-format files stay,
+  for FastECU and for EcuFlash on SH7058 ROMs.
+- **`ef_view.py` removed:** it made padded copies of MPC574xR ROMs so EcuFlash could open them, an extra step that was
+  easy to get wrong. Edit those ROMs in RomRaider or FastECU at their own size.
+
 ## v0.1.1-beta (2026-12-07)
 
 - **Readable numbers in RomRaider:** values too wide for RomRaider's default cell (shown as "1200…") now fit. Engine

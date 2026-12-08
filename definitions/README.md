@@ -5,7 +5,7 @@ Table definitions for the supported ROMs (see the [ROM lists](../README.md#rom-l
 | Folder | For | Files |
 |---|---|---|
 | [`romraider/`](romraider/) | RomRaider | One file per ECU platform: `H4NA_SH7058_RomRaider.xml`, `H4NA_SH72531_RomRaider.xml`, `H4NA_MPC574xR_RomRaider.xml`, `H4NA_BRZ_SH72531_RomRaider.xml` and `H4NA_BRZ_GR86_MPC574xR_RomRaider.xml`. The SH72531 files correct the checksum on save, with the `checksum/` folder (RomRaider 1.1.1 or later). |
-| [`ecuflash/`](ecuflash/) | EcuFlash, FastECU | Imperial and Metric sets; in each, one folder per platform: a base file per software family plus one file per ROM, named by calibration ID. |
+| [`ecuflash/`](ecuflash/) | FastECU; EcuFlash for SH7058 ROMs only | Imperial and Metric sets; in each, one folder per platform: a base file per software family plus one file per ROM, named by calibration ID. |
 
 Both carry the same tables, scalings and descriptions. Tables are grouped by purpose in tuning order, and most have a
 short description of what the ECU does with them. The descriptions don't say what a particular car's calibration holds:
@@ -33,6 +33,5 @@ RomRaider matches IDs without regard to case, so in RomRaider those pairs share 
 calibration ID shown when you open the ROM is yours. EcuFlash keeps them apart (the second file of a pair ends in
 `_lc`).
 
-**Checksum.** RomRaider corrects it on save for the SH72531 ROMs; EcuFlash for the SH7058 and SH72531 ROMs; and the
-view-copy tool for MPC574xR ROMs edited in EcuFlash. Run [`tools/checksum.py`](../tools/) on everything else, and
-`verify` before every flash.
+**Checksum.** RomRaider corrects it on save for the SH72531 ROMs, and EcuFlash for the SH7058 ROMs. Run
+[`tools/checksum.py`](../tools/) on everything else, and `verify` before every flash.
