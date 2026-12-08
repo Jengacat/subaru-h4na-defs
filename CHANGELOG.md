@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+First release.
+
+- **Definitions** for 448 ROMs, RomRaider and EcuFlash, on five ECU platforms: SH7058 (2011–2016 Impreza, XV /
+  Crosstrek, Forester), SH72531 (2013–2020 Impreza, XV / Crosstrek, Forester, Legacy, Outback), MPC574xR (2017–2021
+  Impreza, XV / Crosstrek, Forester, Legacy), the 2013–2020 BRZ and the 2022+ BRZ / GR86.
+- **Logger definition** `logger/H4NA_Logger_SUBUDS.xml` for the SH72531 and MPC574xR ECUs (318 ROMs), over
+  SUBUDS: parameters, trouble codes and learned values on a stock ROM.
+- **Tools:** `checksum.py` for every supported ROM size, `ef_view.py` for MPC574xR ROMs in EcuFlash, and the SH72531
+  checksum module for RomRaider.
