@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.5-beta (2026-12-10)
+
+- **107 more ROMs (555 in all):** stock reads shared on the RomRaider forum, plus a second set of 2013–2020 BRZ ROMs:
+  38 SH7058 (Impreza, XV / Crosstrek, Forester), 30 SH72531 (Impreza, XV / Crosstrek, Forester, Legacy, Outback),
+  37 2013–2020 BRZ and 2 MPC574xR. ROMs whose model and year aren't known are listed as such.
+- **Logger:** the SUBUDS logger covers 69 more of them (387 ROMs).
+- **2013–2020 BRZ:** more tables named, among them idle timing, the closed loop target and open-loop conditions, cam duty
+  correction, cranking and start presets, tip-in pulse, speed limits and per-cylinder corrections. The fixed limits in
+  the program (engine load cap, A/F correction limits) are now listed as single values.
+- **SH7058 placement fixes:** a few tables had the name of their neighbour, which is a different kind of table. Names
+  now go only to tables of the same kind: the after-start multiplier in EP5Q200U, the rear O2 heater set in the
+  EP5D ROMs (2011 Forester), the cold start retard set, and the idle airflow after-start set in EP5GD00A.
+
 ## v0.1.4-beta (2026-12-08)
 
 - **Checksum in RomRaider, corrected docs:** the docs said RomRaider doesn't correct the SH7058 and MPC574xR

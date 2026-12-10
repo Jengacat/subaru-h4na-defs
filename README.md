@@ -8,8 +8,8 @@ The definitions were built from my own analysis of stock ROMs: every table in ev
 that ROM's own code, and its name and description come from what the code does with it. Tables whose purpose isn't
 known are left out.
 
-Across the 448 supported ROMs, each definition averages about **820 entries** (maps, curves, single
-values and switches), plus a switch for every trouble code (about 250). The exact count for each ROM is in the
+Across the 555 supported ROMs, each definition averages about **780 entries** (maps, curves, single
+values and switches), plus a switch for every trouble code (about 240). The exact count for each ROM is in the
 [ROM lists](#rom-lists).
 
 > **Status: beta.** Nothing here has been flashed to a car yet. Read the [known issues](#known-issues) before you use
@@ -83,7 +83,7 @@ the table definitions, and each ROM's file only its addresses.
 ### Logging
 
 `logger/H4NA_Logger_SUBUDS.xml` is a RomRaider logger definition for the SH72531 and MPC574xR ECUs, BRZ and GR86
-included: 318 ROMs. It logs over **SUBUDS**, a RomRaider logger protocol I added that reads values straight
+included: 387 ROMs. It logs over **SUBUDS**, a RomRaider logger protocol I added that reads values straight
 from the ECU's RAM over CAN, with diagnostic services the ECU allows without a security unlock. It works on a stock
 ROM with no reflash.
 
@@ -118,7 +118,7 @@ come from Subaru's dealer software, where they're taken from the package names);
 check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM.
 
 <details>
-<summary><b>Impreza</b>: 117 ROMs, 2012–2021</summary>
+<summary><b>Impreza</b>: 131 ROMs, 2012–2021</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
@@ -136,9 +136,15 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00K** | SH7058, 1 MB | 446 | 246 | — |
 | Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00M** | SH7058, 1 MB | 453 | 246 | — |
 | Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG01I** | SH7058, 1 MB | 453 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G500B** | SH7058, 1 MB | 628 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G600B** | SH7058, 1 MB | 628 | 246 | — |
 | Impreza | 2012 | FB20 | CVT | USA | **EP5G601B** | SH7058, 1 MB | 646 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G602B** | SH7058, 1 MB | 628 | 246 | — |
 | Impreza | 2012 | FB20 | CVT | USA | **EP5GD00B** | SH7058, 1 MB | 627 | 246 | — |
 | Impreza | 2012 | FB20 | CVT | USA | **EP5GD00D** | SH7058, 1 MB | 626 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G210C** | SH7058, 1 MB | 601 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G500A** | SH7058, 1 MB | 616 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G600A** | SH7058, 1 MB | 619 | 246 | — |
 | Impreza | 2012 | FB20 | MT | USA | **EP5GD00A** | SH7058, 1 MB | 614 | 246 | — |
 | Impreza | 2012 | FB20 | MT | USA | **EP5GD00C** | SH7058, 1 MB | 608 | 246 | — |
 | Impreza | 2013 | FB16 | 5MT | not confirmed | **EP5ID00O** | SH7058, 1 MB | 615 | 215 | — |
@@ -146,12 +152,13 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Impreza | 2013 | FB20 | 6MT | not confirmed | **EP5I012Q** | SH7058, 1 MB | 624 | 215 | — |
 | Impreza | 2013 | FB20 | CVT | not confirmed | **EP5IC00R** | SH7058, 1 MB | 627 | 215 | — |
 | Impreza | 2013 | FB20 | CVT | Europe | **EP5F301I** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00G** | SH7058, 1 MB | 615 | 215 | — |
-| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00I** | SH7058, 1 MB | 610 | 215 | — |
+| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00G** | SH7058, 1 MB | 616 | 215 | — |
+| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00I** | SH7058, 1 MB | 611 | 215 | — |
 | Impreza | 2013 | FB20 | MT | Europe | **EP5F300H** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I200F** | SH7058, 1 MB | 618 | 215 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I800F** | SH7058, 1 MB | 618 | 215 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I800H** | SH7058, 1 MB | 610 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I200F** | SH7058, 1 MB | 619 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I400F** | SH7058, 1 MB | 630 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I800F** | SH7058, 1 MB | 619 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I800H** | SH7058, 1 MB | 611 | 215 | — |
 | Impreza | 2014 | FB16 | 5MT | not confirmed | **EP5L700O** | SH7058, 1 MB | 622 | 215 | — |
 | Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700P** | SH7058, 1 MB | 626 | 215 | — |
 | Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700T** | SH7058, 1 MB | 612 | 246 | — |
@@ -160,17 +167,23 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L600R** | SH7058, 1 MB | 629 | 215 | — |
 | Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601d** | SH7058, 1 MB | 456 | 246 | — |
 | Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601f** | SH7058, 1 MB | 621 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L301G** | SH7058, 1 MB | 601 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L301I** | SH7058, 1 MB | 604 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L000G** | SH7058, 1 MB | 614 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L001G** | SH7058, 1 MB | 614 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L301G** | SH7058, 1 MB | 602 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L301I** | SH7058, 1 MB | 605 | 215 | — |
 | Impreza | 2014 | FB20 | MT | not confirmed | **EP5L001Q** | SH7058, 1 MB | 612 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L300F** | SH7058, 1 MB | 618 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L300H** | SH7058, 1 MB | 610 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L000F** | SH7058, 1 MB | 617 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L001F** | SH7058, 1 MB | 617 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L300F** | SH7058, 1 MB | 619 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L300H** | SH7058, 1 MB | 611 | 215 | — |
 | Impreza | 2015 | FB16 | 5MT | not confirmed | **EP5M001O** | SH7058, 1 MB | 622 | 215 | — |
 | Impreza | 2015 | FB16 | CVT | not confirmed | **EP5M101P** | SH7058, 1 MB | 626 | 215 | — |
 | Impreza | 2015 | FB20 | 6MT | not confirmed | **EA1T301N** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T300F** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T301L** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | CVT | not confirmed | **EP5F700M** | SH7058, 1 MB | 453 | 246 | — |
+| Impreza | 2015 | FB20 | CVT | Japan | **EA1T001J** | SH72531, 1.25 MB | 834 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | USA | **EA1T300A** | SH72531, 1.25 MB | 821 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | CVT | USA | **EA1T600A** | SH72531, 1.25 MB | 836 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | MT | not confirmed | **EA1T300H** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
 | Impreza | 2015 | FB20 | MT | USA | **EA1T600C** | SH72531, 1.25 MB | 835 | 186 | SUBUDS |
@@ -181,6 +194,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Impreza | 2016 | FB20 | 6MT | not confirmed | **EP5Q201q** | SH7058, 1 MB | 457 | 246 | — |
 | Impreza | 2016 | FB20 | CVT | not confirmed | **EP5Q201r** | SH7058, 1 MB | 457 | 246 | — |
 | Impreza | 2016 | FB20 | CVT | USA | **EA1U300A** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
+| Impreza | 2016 | FB20 | MT | USA | **EA1U210C** | SH72531, 1.25 MB | 851 | 186 | SUBUDS |
 | Impreza | 2016 | FB20 | MT | USA | **EA1U300C** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
 | Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0g** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
 | Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0h** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
@@ -243,7 +257,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 </details>
 
 <details>
-<summary><b>XV / Crosstrek</b>: 125 ROMs, 2012–2021</summary>
+<summary><b>XV / Crosstrek</b>: 131 ROMs, 2012–2021</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
@@ -274,6 +288,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | XV | 2012 | FB20 | CVT | not confirmed | **EP5GG01t** | SH7058, 1 MB | 466 | 246 | — |
 | XV | 2012 | FB20 | CVT | not confirmed | **EP5L301T** | SH7058, 1 MB | 608 | 215 | — |
 | XV | 2012 | FB20 | CVT | USA | **EP5F300t** | SH7058, 1 MB | 466 | 246 | — |
+| XV | 2013 | not confirmed | not confirmed | Japan | **EP5I200M** | SH7058, 1 MB | 617 | 215 | — |
 | XV | 2013 | FB16 | 5MT | not confirmed | **EP5ID00o** | SH7058, 1 MB | 614 | 215 | — |
 | XV | 2013 | FB16 | CVT | not confirmed | **EP5ID00p** | SH7058, 1 MB | 608 | 215 | — |
 | XV | 2013 | FB20 | 6MT | not confirmed | **EP5I012q** | SH7058, 1 MB | 604 | 215 | — |
@@ -301,6 +316,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | XV | 2015 | FB20 | CVT | not confirmed | **EA1T300G** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
 | XV | 2015 | FB20 | CVT | not confirmed | **EA1T301M** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
 | XV | 2015 | FB20 | CVT | not confirmed | **EP5F700v** | SH7058, 1 MB | 453 | 246 | — |
+| XV | 2015 | FB20 | CVT | Japan | **EA1T001K** | SH72531, 1.25 MB | 834 | 186 | SUBUDS |
 | XV | 2015 | FB20 | CVT | USA | **EM2H200E** | SH72531, 1.25 MB | 736 | 192 | SUBUDS |
 | XV | 2015 | FB20 | MT | not confirmed | **EA1T300I** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
 | XV | 2016 | FB16 | 5MT | not confirmed | **EP5Q210i** | SH7058, 1 MB | 624 | 215 | — |
@@ -362,44 +378,56 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | XV | 2021 | FB20 | CVT | not confirmed | **XHVR201H00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
 | XV | 2021 | FB20 | CVT | not confirmed | **XHVR201P00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
 | XV (GT7) / Impreza Sport | 2018 | FB20 | CVT | Malaysia | **XH3J900Z** | MPC574xR, 1.5 MB | 1323 | 234 | SUBUDS |
-| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00B** | SH7058, 1 MB | 615 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00D** | SH7058, 1 MB | 613 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800A** | SH7058, 1 MB | 608 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800C** | SH7058, 1 MB | 606 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301B** | SH7058, 1 MB | 617 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301D** | SH7058, 1 MB | 615 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300A** | SH7058, 1 MB | 618 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300C** | SH7058, 1 MB | 616 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5I200B** | SH7058, 1 MB | 630 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00B** | SH7058, 1 MB | 616 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00D** | SH7058, 1 MB | 614 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800A** | SH7058, 1 MB | 609 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800C** | SH7058, 1 MB | 607 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L000B** | SH7058, 1 MB | 611 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L001B** | SH7058, 1 MB | 611 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301B** | SH7058, 1 MB | 618 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301D** | SH7058, 1 MB | 616 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300A** | SH7058, 1 MB | 619 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300C** | SH7058, 1 MB | 617 | 215 | — |
 | XV / Crosstrek | 2015 | FB20 | CVT | USA | **EA1T600B** | SH72531, 1.25 MB | 836 | 186 | SUBUDS |
+| XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T300D** | SH72531, 1.25 MB | 830 | 186 | SUBUDS |
 | XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T600D** | SH72531, 1.25 MB | 835 | 186 | SUBUDS |
 
 </details>
 
 <details>
-<summary><b>Forester</b>: 101 ROMs, 2011–2021</summary>
+<summary><b>Forester</b>: 118 ROMs, 2011–2021</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700T** | SH7058, 1 MB | 420 | 240 | — |
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700V** | SH7058, 1 MB | 420 | 240 | — |
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5DB00J** | SH7058, 1 MB | 426 | 240 | — |
+| Forester | 2011 | not confirmed | not confirmed | not confirmed | **EP5D202X** | SH7058, 1 MB | 423 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700T** | SH7058, 1 MB | 424 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700V** | SH7058, 1 MB | 423 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5DB00J** | SH7058, 1 MB | 429 | 240 | — |
 | Forester | 2011 | FB20 | AT | Europe | **EP5F400c** | SH7058, 1 MB | 524 | 242 | — |
-| Forester | 2011 | FB20 | MT | Japan | **EP5D003Q** | SH7058, 1 MB | 516 | 240 | — |
-| Forester | 2011 | FB20 | MT | USA | **EP5D202A** | SH7058, 1 MB | 513 | 240 | — |
-| Forester | 2011 | FB25 | 4AT | not confirmed | **EP5DB00H** | SH7058, 1 MB | 413 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5D201D** | SH7058, 1 MB | 507 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5DB00B** | SH7058, 1 MB | 519 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5DB00D** | SH7058, 1 MB | 523 | 240 | — |
-| Forester | 2011 | FB25 | MT | USA | **EP5DA00A** | SH7058, 1 MB | 531 | 240 | — |
-| Forester | 2011 | FB25 | MT | USA | **EP5DA00C** | SH7058, 1 MB | 531 | 240 | — |
+| Forester | 2011 | FB20 | MT | Japan | **EP5D003Q** | SH7058, 1 MB | 519 | 240 | — |
+| Forester | 2011 | FB20 | MT | USA | **EP5D202A** | SH7058, 1 MB | 516 | 240 | — |
+| Forester | 2011 | FB25 | 4AT | not confirmed | **EP5DB00H** | SH7058, 1 MB | 416 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D201D** | SH7058, 1 MB | 510 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D202B** | SH7058, 1 MB | 516 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D402D** | SH7058, 1 MB | 540 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D600B** | SH7058, 1 MB | 528 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5DB00B** | SH7058, 1 MB | 522 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5DB00D** | SH7058, 1 MB | 526 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5D400C** | SH7058, 1 MB | 534 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5DA00A** | SH7058, 1 MB | 534 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5DA00C** | SH7058, 1 MB | 534 | 240 | — |
 | Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00j** | SH7058, 1 MB | 582 | 242 | — |
 | Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00n** | SH7058, 1 MB | 584 | 242 | — |
+| Forester | 2012 | FB25 | not confirmed | not confirmed | **EP5F101h** | SH7058, 1 MB | 525 | 242 | — |
 | Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00h** | SH7058, 1 MB | 522 | 242 | — |
 | Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00k** | SH7058, 1 MB | 522 | 242 | — |
 | Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00l** | SH7058, 1 MB | 522 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5G211b** | SH7058, 1 MB | 541 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5G300b** | SH7058, 1 MB | 534 | 242 | — |
 | Forester | 2012 | FB25 | AT | USA | **EP5GC00b** | SH7058, 1 MB | 523 | 242 | — |
 | Forester | 2012 | FB25 | AT | USA | **EP5GC00d** | SH7058, 1 MB | 538 | 242 | — |
-| Forester | 2012 | FB25 | MT | Australia | **EP5D202N** | SH7058, 1 MB | 411 | 240 | — |
+| Forester | 2012 | FB25 | MT | Australia | **EP5D202N** | SH7058, 1 MB | 414 | 240 | — |
 | Forester | 2012 | FB25 | MT | USA | **EP5G211a** | SH7058, 1 MB | 535 | 242 | — |
 | Forester | 2012 | FB25 | MT | USA | **EP5G900a** | SH7058, 1 MB | 535 | 242 | — |
 | Forester | 2012 | FB25 | MT | USA | **EP5G900c** | SH7058, 1 MB | 526 | 242 | — |
@@ -408,17 +436,19 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M203I** | SH72531, 1.25 MB | 794 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220K** | SH72531, 1.25 MB | 809 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220X** | SH72531, 1.25 MB | 801 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | AT | Europe | **EP5D700X** | SH7058, 1 MB | 484 | 240 | — |
+| Forester | 2013 | FB20 | AT | Europe | **EP5D700X** | SH7058, 1 MB | 487 | 240 | — |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202H** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202L** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M220Z** | SH72531, 1.25 MB | 805 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M221J** | SH72531, 1.25 MB | 806 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230W** | SH72531, 1.25 MB | 792 | 205 | SUBUDS |
 | Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230Y** | SH72531, 1.25 MB | 803 | 205 | SUBUDS |
+| Forester | 2013 | FB25 | AT | USA | **EP5H200b** | SH7058, 1 MB | 542 | 208 | — |
 | Forester | 2013 | FB25 | AT | USA | **EP5H500b** | SH7058, 1 MB | 541 | 208 | — |
 | Forester | 2013 | FB25 | AT | USA | **EP5H500d** | SH7058, 1 MB | 529 | 208 | — |
 | Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230T** | SH72531, 1.25 MB | 792 | 205 | SUBUDS |
 | Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230U** | SH72531, 1.25 MB | 804 | 205 | SUBUDS |
+| Forester | 2013 | FB25 | MT | USA | **EP5H200a** | SH7058, 1 MB | 540 | 208 | — |
 | Forester | 2013 | FB25 | MT | USA | **EP5H500a** | SH7058, 1 MB | 524 | 208 | — |
 | Forester | 2013 | FB25 | MT | USA | **EP5H500c** | SH7058, 1 MB | 523 | 208 | — |
 | Forester | 2014 | FB20 | 6MT | not confirmed | **EA1M801I** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
@@ -428,13 +458,17 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220N** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220P** | SH72531, 1.25 MB | 793 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | CVT | not confirmed | **EA1M810T** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | USA | **EA1M500B** | SH72531, 1.25 MB | 813 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | CVT | USA | **EA1M511B** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | CVT | USA | **EA1M511D** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | MT | USA | **EA1M511A** | SH72531, 1.25 MB | 813 | 205 | SUBUDS |
 | Forester | 2014 | FB25 | MT | USA | **EA1M511C** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
 | Forester | 2015 | FB20 | CVT | not confirmed | **EA1M910Z** | SH72531, 1.25 MB | 806 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | CVT | USA | **EA1M701B** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
 | Forester | 2015 | FB25 | CVT | USA | **EA1M811B** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
 | Forester | 2015 | FB25 | CVT | USA | **EA1M811D** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M701A** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M702A** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
 | Forester | 2015 | FB25 | MT | USA | **EA1M811A** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
 | Forester | 2015 | FB25 | MT | USA | **EA1M811C** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
 | Forester | 2016 | FB20 | 6MT | not confirmed | **EA1W401p** | SH72531, 1.25 MB | 833 | 213 | SUBUDS |
@@ -447,6 +481,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Forester | 2016 | FB25 | MT | USA | **EA1T500U** | SH72531, 1.25 MB | 824 | 186 | SUBUDS |
 | Forester | 2016 | FB25 | MT | USA | **EA1T500W** | SH72531, 1.25 MB | 855 | 186 | SUBUDS |
 | Forester | 2017 | FB25 | CVT | Canada | **EB4J340S** | SH72531, 1.25 MB | 830 | 244 | SUBUDS |
+| Forester | 2017 | FB25 | CVT | USA | **EB4J321R** | SH72531, 1.25 MB | 828 | 244 | SUBUDS |
 | Forester | 2017 | FB25 | CVT | USA | **EB4J340R** | SH72531, 1.25 MB | 830 | 244 | SUBUDS |
 | Forester | 2017 | FB25 | MT | Canada | **EB4L100X** | SH72531, 1.25 MB | 823 | 244 | SUBUDS |
 | Forester | 2017 | FB25 | MT | USA | **EB4L100W** | SH72531, 1.25 MB | 823 | 244 | SUBUDS |
@@ -474,6 +509,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Forester | 2020 | FB20 | CVT | not confirmed | **XHVN042U00G** | MPC574xR, 4 MB | 1257 | 309 | SUBUDS |
 | Forester | 2020 | FB20 | CVT | not confirmed | **XHVN051X00G** | MPC574xR, 4 MB | 1198 | 316 | SUBUDS |
 | Forester | 2020 | FB25 | CVT | USA | **XE1M301a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
+| Forester | 2020 | FB25 | CVT | USA | **XE1M501a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
 | Forester | 2021 | FB20 | CVT | not confirmed | **XE1N100h00G** | MPC574xR, 4 MB | 1206 | 338 | SUBUDS |
 | Forester | 2021 | FB20 | CVT | not confirmed | **XH3S002t00G** | MPC574xR, 1.5 MB | 1205 | 330 | SUBUDS |
 | Forester | 2021 | FB20 | CVT | not confirmed | **XHVQ201S00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
@@ -481,17 +517,20 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Forester | 2021 | FB20 | CVT | not confirmed | **XHVR103V00G** | MPC574xR, 4 MB | 1253 | 332 | SUBUDS |
 | Forester | 2021 | FB20 | CVT | not confirmed | **XHVR201R00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
 | Forester | 2021 | FB25 | CVT | USA | **XE1P101a00G** | MPC574xR, 4 MB | 1256 | 341 | SUBUDS |
+| Forester | not confirmed | FB25 | CVT | Europe | **EB4J320T** | SH72531, 1.25 MB | 849 | 244 | SUBUDS |
 
 </details>
 
 <details>
-<summary><b>Legacy and Outback</b>: 37 ROMs, 2013–2020</summary>
+<summary><b>Legacy and Outback</b>: 43 ROMs, 2013–2020</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
 | Legacy | 2013 | FB20 | CVT | not confirmed | **EA1L202l** | SH72531, 1.25 MB | 772 | 203 | SUBUDS |
 | Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L202j** | SH72531, 1.25 MB | 737 | 203 | SUBUDS |
 | Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L203k** | SH72531, 1.25 MB | 737 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P100d** | SH72531, 1.25 MB | 763 | 0 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P101d** | SH72531, 1.25 MB | 763 | 203 | SUBUDS |
 | Legacy | 2013 | FB25 | CVT | USA | **EA1P300d** | SH72531, 1.25 MB | 754 | 203 | SUBUDS |
 | Legacy | 2013 | FB25 | CVT | USA | **EA1P300f** | SH72531, 1.25 MB | 760 | 203 | SUBUDS |
 | Legacy | 2013 | FB25 | MT | USA | **EA1P300e** | SH72531, 1.25 MB | 759 | 203 | SUBUDS |
@@ -502,6 +541,8 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GB02H** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
 | Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00E** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
 | Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00e** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4G400C** | SH72531, 1.25 MB | 809 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4G401C** | SH72531, 1.25 MB | 809 | 244 | SUBUDS |
 | Legacy | 2015 | FB25 | CVT | USA | **EB4GE00B** | SH72531, 1.25 MB | 810 | 244 | SUBUDS |
 | Legacy | 2015 | FB25 | CVT | USA | **EB4GE00C** | SH72531, 1.25 MB | 827 | 244 | SUBUDS |
 | Legacy | 2015 | FB25 | CVT | USA | **EB4GE00c** | SH72531, 1.25 MB | 826 | 244 | SUBUDS |
@@ -517,6 +558,7 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Legacy | 2017 | FB25 | CVT | USA | **EB4I530C** | SH72531, 1.25 MB | 790 | 244 | SUBUDS |
 | Legacy | 2017 | FB25 | MT | Canada | **EB4I530A** | SH72531, 1.25 MB | 790 | 244 | SUBUDS |
 | Legacy | 2018 | FB25 | CVT | not confirmed | **EB4T500E** | SH72531, 1.25 MB | 840 | 245 | SUBUDS |
+| Legacy | 2018 | FB25 | CVT | USA | **EB4S100C** | SH72531, 1.25 MB | 781 | 244 | SUBUDS |
 | Legacy | 2018 | FB25 | CVT | USA | **EB4T400C** | SH72531, 1.25 MB | 784 | 244 | SUBUDS |
 | Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400H** | SH72531, 1.25 MB | 841 | 245 | SUBUDS |
 | Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400Q** | SH72531, 1.25 MB | 815 | 245 | SUBUDS |
@@ -525,33 +567,71 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 | Legacy | 2020 | FB25 | CVT | not confirmed | **EB4X100E** | SH72531, 1.25 MB | 867 | 245 | SUBUDS |
 | Legacy | 2020 | FB25 | CVT | USA | **XE1J301m00G** | MPC574xR, 4 MB | 1268 | 277 | SUBUDS |
 | Legacy | 2020 | FB25 | CVT | USA | **XE1J301n00G** | MPC574xR, 4 MB | 1268 | 277 | SUBUDS |
+| Outback | 2013 | FB25 | MT | USA | **EA1P102c** | SH72531, 1.25 MB | 763 | 203 | SUBUDS |
 | Outback | 2013 | FB25 | MT | USA | **EA1P300c** | SH72531, 1.25 MB | 760 | 203 | SUBUDS |
 
 </details>
 
 <details>
-<summary><b>BRZ (2013–2020)</b>: 18 ROMs, 2013–2020</summary>
+<summary><b>BRZ (2013–2020)</b>: 55 ROMs, 2013–2020</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA00F** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02I** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02K** | SH72531, 1.25 MB | 233 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02O** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA00E** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02G** | SH72531, 1.25 MB | 234 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02H** | SH72531, 1.25 MB | 234 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02J** | SH72531, 1.25 MB | 233 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02N** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | AT | USA | **ZA1JB01D** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | MT | USA | **ZA1JB01C** | SH72531, 1.25 MB | 235 | 197 | SUBUDS |
-| BRZ | 2017 | FA20 | AT | USA | **ZA1JK01D** | SH72531, 1.25 MB | 245 | 186 | SUBUDS |
-| BRZ | 2017 | FA20 | MT | USA | **ZA1JK10C** | SH72531, 1.25 MB | 245 | 186 | SUBUDS |
-| BRZ | 2018 | FA20 | AT | USA | **ZA1JN11D** | SH72531, 1.25 MB | 247 | 186 | SUBUDS |
-| BRZ | 2018 | FA20 | MT | USA | **ZA1JN20C** | SH72531, 1.25 MB | 247 | 186 | SUBUDS |
-| BRZ | 2019 | FA20 | AT | USA | **ZA1JS01D** | SH72531, 1.25 MB | 247 | 186 | SUBUDS |
-| BRZ | 2019 | FA20 | MT | USA | **ZA1JS10C** | SH72531, 1.25 MB | 247 | 186 | SUBUDS |
-| BRZ | 2020 | FA20 | AT | USA | **ZA1JV01D** | SH72531, 1.25 MB | 247 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700B** | SH72531, 1.25 MB | 421 | 195 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700K** | SH72531, 1.25 MB | 434 | 195 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00K** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01D** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01O** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01P** | SH72531, 1.25 MB | 437 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02A** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02B** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02P** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JD00C** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JE00I** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00A** | SH72531, 1.25 MB | 437 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00D** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF10I** | SH72531, 1.25 MB | 433 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF20Q** | SH72531, 1.25 MB | 433 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40C** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40D** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00A** | SH72531, 1.25 MB | 407 | 198 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00C** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00D** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00G** | SH72531, 1.25 MB | 406 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00P** | SH72531, 1.25 MB | 394 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK01I** | SH72531, 1.25 MB | 406 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00B** | SH72531, 1.25 MB | 397 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00K** | SH72531, 1.25 MB | 384 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN01A** | SH72531, 1.25 MB | 397 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN10C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA00G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01J** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JK00N** | SH72531, 1.25 MB | 409 | 198 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JU01A** | SH72531, 1.25 MB | 394 | 199 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JV00C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA00F** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02I** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02K** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02O** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA00E** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02H** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02J** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02N** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | AT | USA | **ZA1JB01D** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | MT | USA | **ZA1J700C** | SH72531, 1.25 MB | 433 | 195 | SUBUDS |
+| BRZ | 2013 | FA20 | MT | USA | **ZA1JB01C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2014 | FA20 | MT | USA | **ZA1JB00C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
+| BRZ | 2017 | FA20 | AT | USA | **ZA1JK01D** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
+| BRZ | 2017 | FA20 | MT | USA | **ZA1JK10C** | SH72531, 1.25 MB | 430 | 186 | SUBUDS |
+| BRZ | 2018 | FA20 | AT | USA | **ZA1JN11D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| BRZ | 2018 | FA20 | MT | USA | **ZA1JN20C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| BRZ | 2019 | FA20 | AT | USA | **ZA1JS01D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| BRZ | 2019 | FA20 | MT | USA | **ZA1JS10C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| BRZ | 2020 | FA20 | AT | USA | **ZA1JV01D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
 
 </details>
 
@@ -596,10 +676,23 @@ These ROMs carry no model year or model; their copyright years are 2021–2025. 
 </details>
 
 <details>
-<summary><b>Model not confirmed</b>: 20 ROMs</summary>
+<summary><b>Model not confirmed</b>: 47 ROMs</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D003R** | SH7058, 1 MB | 532 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004K** | SH7058, 1 MB | 526 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004L** | SH7058, 1 MB | 529 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D202V** | SH7058, 1 MB | 416 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300W** | SH7058, 1 MB | 605 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300o** | SH7058, 1 MB | 599 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300r** | SH7058, 1 MB | 587 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300s** | SH7058, 1 MB | 466 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300v** | SH7058, 1 MB | 456 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5I500U** | SH7058, 1 MB | 604 | 215 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5L000j** | SH7058, 1 MB | 614 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200U** | SH7058, 1 MB | 609 | 215 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200v** | SH7058, 1 MB | 464 | 246 | — |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1F500A** | MPC574xR, 4 MB | 1261 | 263 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300A00G** | MPC574xR, 4 MB | 1295 | 315 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300B00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
@@ -607,6 +700,7 @@ These ROMs carry no model year or model; their copyright years are 2021–2025. 
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300D00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300E00G** | MPC574xR, 4 MB | 1314 | 315 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2B0J** | MPC574xR, 1.5 MB | 1296 | 229 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0A** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0C** | MPC574xR, 1.5 MB | 1137 | 229 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0D** | MPC574xR, 1.5 MB | 1138 | 229 | SUBUDS |
@@ -620,6 +714,19 @@ These ROMs carry no model year or model; their copyright years are 2021–2025. 
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600E** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600F** | MPC574xR, 1.5 MB | 1155 | 240 | SUBUDS |
 | not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1L201l** | SH72531, 1.25 MB | 772 | 203 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M201F** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M202U** | SH72531, 1.25 MB | 793 | 205 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M800J** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1W310e** | SH72531, 1.25 MB | 831 | 213 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G500E** | SH72531, 1.25 MB | 821 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G801E** | SH72531, 1.25 MB | 821 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4GA00e** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4K010V** | SH72531, 1.25 MB | 845 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4P000T** | SH72531, 1.25 MB | 825 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4R001E** | SH72531, 1.25 MB | 840 | 245 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EM2E102N** | SH72531, 1.25 MB | 743 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1T000I** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1W400p** | SH72531, 1.25 MB | 833 | 213 | SUBUDS |
 
 </details>
 

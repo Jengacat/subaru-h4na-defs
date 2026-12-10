@@ -19,6 +19,12 @@
   <checksummodule>subarudbw</checksummodule>
  </romid>
  <include>H4NA_ZA1_BASE_METRIC</include>
+ <table name="Airflow Preset at Start" address="104480">
+  <table name="Coolant Temperature" address="104358" />
+ </table>
+ <table name="Engine Load Preset at Start" address="104588">
+  <table name="Coolant Temperature" address="104358" />
+ </table>
  <table name="Front A/F Sensor Correction (Atmospheric Pressure)" address="104678">
   <table name="Atmospheric Pressure" address="104668" />
  </table>
@@ -51,6 +57,27 @@
  </table>
  <table name="CL to OL Transition with Delay (Throttle)" address="10f21c">
   <table name="Engine Speed" address="10f1dc" />
+ </table>
+ <table name="Port Injector Small Pulse Multiplier" address="10f370">
+  <table name="Port Pulse Width" address="10f350" />
+ </table>
+ <table name="Tip-In Pulse Engine Speed Multiplier" address="10f3b8">
+  <table name="Engine Speed" address="10f378" />
+ </table>
+ <table name="Tip-In Pulse Vacuum Multiplier" address="10f3ec">
+  <table name="Manifold Vacuum" address="10f3c8" />
+ </table>
+ <table name="Tip-In Pulse Condition Multiplier" address="10f3f5">
+  <table name="Coolant Temperature" address="10e7c4" />
+ </table>
+ <table name="Tip-In Pulses per Event B" address="10f405">
+  <table name="Coolant Temperature" address="10e7c4" />
+ </table>
+ <table name="Tip-In Pulses per Event" address="10f415">
+  <table name="Coolant Temperature" address="10e7c4" />
+ </table>
+ <table name="Tip-In Re-Arm Delay" address="10f43c">
+  <table name="Engine Speed" address="10f428" />
  </table>
  <table name="Port Injection Ratio (Catalyst Warm-Up)" category="Fueling - Injection Split" address="10f474" type="2D" level="3" scaling="fraction uint8 1dcb65">
   <table name="Coolant Temperature" type="Y Axis" address="10f454" elements="8" scaling="C float 704322" />
@@ -111,8 +138,37 @@
  <table name="Transient Fuel Slow Dead Band Lower" address="10fd14">
   <table name="Engine Speed" address="10fcf4" />
  </table>
- <table name="CL to OL Transition with Delay (Engine Load)" address="1104b8">
-  <table name="Engine Speed" address="110478" />
+ <table name="CL to OL Transition with Delay (Engine Load)" category="Fueling - Closed Loop" address="1104b8" type="2D" level="4" scaling="g/rev uint16 dd3672">
+  <table name="Engine Speed" type="Y Axis" address="110478" elements="16" scaling="rpm float ce021b" />
+  <description>Once engine load reaches this value, the open-loop delay starts. Below the value less a small margin (and below the throttle threshold) the delay resets.</description>
+ </table>
+ <table name="Tip-In Pulse B" category="Fueling - Tip-In Pulse" address="110a00" type="2D" level="1" scaling="us uint16 5623fe">
+  <table name="Throttle Position Change" type="Y Axis" address="1109b8" elements="18" scaling="% float f2307c" />
+  <description>Used instead of the tip-in pulse while the throttle module's B flag is set.</description>
+ </table>
+ <table name="Tip-In Pulse" category="Fueling - Tip-In Pulse" address="110a6c" type="2D" level="3" scaling="us uint16 5623fe">
+  <table name="Throttle Position Change" type="Y Axis" address="110a24" elements="18" scaling="% float f2307c" />
+  <description>Extra port injection pulse fired at once when the throttle opens, by the throttle position change over the last two samples.</description>
+ </table>
+ <table name="Tip-In Pulse Coolant Multiplier B" category="Fueling - Tip-In Pulse" address="110a90" type="2D" level="1" scaling="multiplier uint16 91be71">
+  <table name="Coolant Temperature" type="Y Axis" address="10e7c4" elements="16" scaling="C float 704322" />
+  <description>Used instead of the coolant multiplier while the B flag is set.</description>
+ </table>
+ <table name="Tip-In Pulse Coolant Multiplier" category="Fueling - Tip-In Pulse" address="110ab0" type="2D" level="3" scaling="multiplier uint16 91be71">
+  <table name="Coolant Temperature" type="Y Axis" address="10e7c4" elements="16" scaling="C float 704322" />
+  <description>Multiplier on the tip-in pulse by coolant temperature.</description>
+ </table>
+ <table name="Tip-In After-Start Multiplier Duration" address="110ad0">
+  <table name="Engine Temperature" address="10e804" />
+ </table>
+ <table name="Tip-In After-Start Multiplier" address="110af0">
+  <table name="Engine Temperature" address="10e804" />
+ </table>
+ <table name="Tip-In Throttle Change Limit per Event B" address="110b10">
+  <table name="Coolant Temperature" address="10e7c4" />
+ </table>
+ <table name="Tip-In Throttle Change Limit per Event" address="110b30">
+  <table name="Coolant Temperature" address="10e7c4" />
  </table>
  <table name="Fuel Cut Resume Speed Above Idle" address="110b80">
   <table name="Coolant Temperature" address="10e7c4" />
@@ -193,6 +249,11 @@
   <table name="Engine Speed" type="Y Axis" address="1122bc" elements="17" scaling="rpm float ce021b" />
   <description>High-pressure fuel rail pressure target.</description>
  </table>
+ <table name="Cranking Fuel Multiplier (Engine Speed)" category="Fueling - Cranking" address="1124c4" type="3D" level="3" scaling="multiplier uint8 f314e9">
+  <table name="Engine Speed" type="X Axis" address="112494" elements="5" scaling="rpm float ce021b" />
+  <table name="Coolant Temperature" type="Y Axis" address="1124a8" elements="7" scaling="C float 704322" />
+  <description>Cranking fuel (port pulse and direct injection) scaled by cranking engine speed and coolant temperature.</description>
+ </table>
  <table name="Port Injection Ratio (Coolant below -40 C)" category="Fueling - Injection Split" address="11258c" type="3D" level="3" scaling="fraction uint8 1dcb65">
   <table name="Engine Load" type="X Axis" address="112534" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="112564" elements="10" scaling="rpm float ce021b" />
@@ -223,6 +284,38 @@
  <table name="Primary Open Loop Fueling Low Knock Learning" address="112e98">
   <table name="Engine Load" address="112e08" />
   <table name="Engine Speed" address="112e3c" />
+ </table>
+ <table name="Port Fuel Multiplier Cylinder 1" address="1130b0">
+  <table name="Fuel Pulse Width" address="11305c" />
+  <table name="Engine Speed" address="113080" />
+ </table>
+ <table name="Port Fuel Multiplier Cylinder 2" address="113170">
+  <table name="Fuel Pulse Width" address="11311c" />
+  <table name="Engine Speed" address="113140" />
+ </table>
+ <table name="Port Fuel Multiplier Cylinder 3" address="113230">
+  <table name="Fuel Pulse Width" address="1131dc" />
+  <table name="Engine Speed" address="113200" />
+ </table>
+ <table name="Port Fuel Multiplier Cylinder 4" address="1132f0">
+  <table name="Fuel Pulse Width" address="11329c" />
+  <table name="Engine Speed" address="1132c0" />
+ </table>
+ <table name="Direct Injection Multiplier Cylinder 1" address="1133b0">
+  <table name="Fuel Pulse Width" address="11335c" />
+  <table name="Engine Speed" address="113380" />
+ </table>
+ <table name="Direct Injection Multiplier Cylinder 2" address="113470">
+  <table name="Fuel Pulse Width" address="11341c" />
+  <table name="Engine Speed" address="113440" />
+ </table>
+ <table name="Direct Injection Multiplier Cylinder 3" address="113530">
+  <table name="Fuel Pulse Width" address="1134dc" />
+  <table name="Engine Speed" address="113500" />
+ </table>
+ <table name="Direct Injection Multiplier Cylinder 4" address="1135f0">
+  <table name="Fuel Pulse Width" address="11359c" />
+  <table name="Engine Speed" address="1135c0" />
  </table>
  <table name="Direct Injector Scaling" category="Fueling - Injectors" address="113814" type="3D" level="3" scaling="factor uint16 8ee6eb">
   <table name="Fuel Rail Pressure" type="X Axis" address="1137c8" elements="9" scaling="MPa float 2eb781" />
@@ -289,6 +382,18 @@
   <table name="Coolant Temperature" address="10e7c4" />
   <table name="Port Injection Ratio" address="10ec48" />
  </table>
+ <table name="Closed Loop Target Offset (Coolant)" address="115218">
+  <table name="Coolant Temperature" address="10e7c4" />
+  <table name="Engine Load" address="11520c" />
+ </table>
+ <table name="Closed Loop Target Offset" address="11533c">
+  <table name="Engine Load" address="1152e4" />
+  <table name="Engine Speed" address="115310" />
+ </table>
+ <table name="Closed Loop Target Offset B" address="115488">
+  <table name="Engine Load" address="115430" />
+  <table name="Engine Speed" address="11545c" />
+ </table>
  <table name="Catalyst Warm-Up Exit Delay" category="Catalyst Warm-Up" address="115ad8" type="3D" level="2" scaling="count uint16 931b8e">
   <table name="Coolant Temperature" type="X Axis" address="115aa4" elements="8" scaling="C float 704322" />
   <table name="Throttle Position" type="Y Axis" address="115ac4" elements="5" scaling="% float f2307c" />
@@ -315,6 +420,34 @@
  <table name="Catalyst Warm-Up Ignition Timing Minimum" address="116912">
   <table name="Coolant Temperature" address="116600" />
  </table>
+ <table name="Ignition Timing Minimum (Engine Speed)" address="116944">
+  <table name="Engine Speed" address="116924" />
+ </table>
+ <table name="Ignition Timing Minimum (Coolant)" address="11694c">
+  <table name="Coolant Temperature" address="116600" />
+ </table>
+ <table name="Idle Base Timing (Stationary)" category="Ignition Timing - Idle" address="116ab8" type="2D" level="3" scaling="degrees BTDC uint8 e6da6f">
+  <table name="Idle Speed Target" type="Y Axis" address="116a98" elements="8" scaling="rpm float ce021b" />
+  <description>Ignition timing the base timing is blended toward at idle while the vehicle is below 4 km/h, by the target idle speed.</description>
+ </table>
+ <table name="Idle Base Timing B" address="116ae0">
+  <table name="Idle Speed Target" address="116ac0" />
+ </table>
+ <table name="Idle Base Timing (Moving)" address="116b0c">
+  <table name="Engine Speed" address="116ae8" />
+ </table>
+ <table name="Idle Base Timing Load Reduction" address="116b4c">
+  <table name="Engine Load" address="116b28" />
+ </table>
+ <table name="Idle Base Timing Load Reduction B" address="116b7c">
+  <table name="Engine Load" address="116b58" />
+ </table>
+ <table name="Idle Timing Start Retard" address="116c28">
+  <table name="Engine Temperature" address="116be8" />
+ </table>
+ <table name="Idle Timing Start Retard B" address="116c40">
+  <table name="Engine Temperature" address="116c38" />
+ </table>
  <table name="Base Timing Minimum (Coolant)" address="116c9c">
   <table name="Coolant Temperature" address="116c5c" />
  </table>
@@ -323,6 +456,9 @@
  </table>
  <table name="Timing Compensation (Intake Temp)" address="116d44">
   <table name="Intake Air Temperature" address="116d04" />
+ </table>
+ <table name="Warm-Up Timing Advance Engine Speed Multiplier" address="116e0c">
+  <table name="Engine Speed" address="116df0" />
  </table>
  <table name="Catalyst Warm-Up Ignition Timing Adjustment (Atmospheric Pressure)" address="11711c">
   <table name="Atmospheric Pressure" address="11710c" />
@@ -351,6 +487,19 @@
   <table name="Coolant Temperature" type="Y Axis" address="1171e8" elements="8" scaling="C float 704322" />
   <description>Timing limit when catalyst warm-up begins; it then moves to the catalyst warm-up ignition timing.</description>
  </table>
+ <table name="Warm-Up Timing Advance End (Intake Air)" address="1172d4">
+  <table name="Engine Temperature" address="116640" />
+ </table>
+ <table name="Warm-Up Timing Advance Duration" address="1172f4">
+  <table name="Engine Temperature" address="116640" />
+ </table>
+ <table name="Transient Timing Retard Minimum Load Change" address="117a70">
+  <table name="Engine Speed" address="117a50" />
+ </table>
+ <table name="Idle Base Timing (Moving) C" address="117cd4">
+  <table name="Engine Speed" address="117ca4" />
+  <table name="Coolant Temperature" address="117ccc" />
+ </table>
  <table name="Base Timing A" address="117d90">
   <table name="Engine Load" address="117cfc" />
   <table name="Engine Speed" address="117d34" />
@@ -362,6 +511,69 @@
  <table name="Timing Compensation (Intake Temp) Activation" address="118180">
   <table name="Engine Speed" address="11814c" />
   <table name="Engine Load" address="11816c" />
+ </table>
+ <table name="Idle Timing Correction (Settling)" address="1181d8">
+  <table name="Idle Speed Error" address="1181a8" />
+  <table name="Idle Speed Target" address="1181d0" />
+ </table>
+ <table name="Idle Timing Correction" category="Ignition Timing - Idle" address="118210" type="3D" level="3" scaling="degrees uint8 306a70">
+  <table name="Idle Speed Error" type="X Axis" address="1168b0" elements="9" scaling="rpm float ce021b" />
+  <table name="Engine Speed Change" type="Y Axis" address="1181ec" elements="9" scaling="rpm float 77d941" />
+  <description>Timing added at a settled idle: by how far engine speed is below the target and how fast it is changing.</description>
+ </table>
+ <table name="Idle Timing Correction (Falling)" address="11826c">
+  <table name="Engine Speed Drop" address="1168d4" />
+  <table name="Idle Speed Target" address="118264" />
+ </table>
+ <table name="Idle Timing Correction (Catalyst Warm-Up)" category="Ignition Timing - Idle" address="1182c8" type="3D" level="1" scaling="degrees uint8 306a70">
+  <table name="Idle Speed Error" type="X Axis" address="118280" elements="9" scaling="rpm float ce021b" />
+  <table name="Engine Speed Change" type="Y Axis" address="1182a4" elements="9" scaling="rpm float 77d941" />
+  <description>Used instead of the settled idle correction during catalyst warm-up.</description>
+ </table>
+ <table name="Idle Timing Correction (Falling, Catalyst Warm-Up)" address="118348">
+  <table name="Engine Speed Drop" address="11831c" />
+  <table name="Idle Speed Target" address="118340" />
+ </table>
+ <table name="Warm-Up Timing Advance" address="118368">
+  <table name="Coolant Temperature" address="116600" />
+  <table name="Engine Load" address="11835c" />
+ </table>
+ <table name="Warm-Up Timing Advance Multiplier" address="1183c0">
+  <table name="Throttle Position" address="118398" />
+  <table name="Time Since Start" address="1183b8" />
+ </table>
+ <table name="Warm-Up Timing Advance B" address="1183dc">
+  <table name="Coolant Temperature" address="116600" />
+  <table name="Engine Load" address="1183d0" />
+ </table>
+ <table name="Transient Timing Retard Multiplier" address="11847c">
+  <table name="Coolant Temperature" address="118420" />
+  <table name="Intake Air Temperature" address="118460" />
+ </table>
+ <table name="Transient Timing Retard" category="Ignition Timing" address="118568" type="3D" level="3" scaling="degrees uint8 ec9033">
+  <table name="Engine Load" type="X Axis" address="1184ec" elements="7" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="118508" elements="24" scaling="rpm float ce021b" />
+  <description>Timing removed for a few steps on a sudden rise of throttle-based load (tip-in), by engine load and speed.</description>
+ </table>
+ <table name="Timing Compensation Cylinder 1" address="1186a4">
+  <table name="Engine Speed" address="11864c" />
+  <table name="Engine Load" address="11868c" />
+ </table>
+ <table name="Timing Compensation Cylinder 2" address="11875c">
+  <table name="Engine Speed" address="118704" />
+  <table name="Engine Load" address="118744" />
+ </table>
+ <table name="Timing Compensation Cylinder 3" address="118814">
+  <table name="Engine Speed" address="1187bc" />
+  <table name="Engine Load" address="1187fc" />
+ </table>
+ <table name="Timing Compensation Cylinder 4" address="1188cc">
+  <table name="Engine Speed" address="118874" />
+  <table name="Engine Load" address="1188b4" />
+ </table>
+ <table name="Timing Compensation Cylinder 4 B" address="11893c">
+  <table name="Engine Speed" address="11892c" />
+  <table name="Engine Load" address="118934" />
  </table>
  <table name="Knock Correction Advance Max" address="118a1c">
   <table name="Engine Load" address="118988" />
@@ -426,6 +638,48 @@
   <table name="Engine Speed" address="120178" />
   <table name="Battery Voltage" address="1201b8" />
  </table>
+ <table name="Intake Cam Duty Correction Oil Temp Multiplier (Positive Error)" address="1229a8">
+  <table name="Oil Temperature" address="122968" />
+ </table>
+ <table name="Intake Cam Duty Correction Oil Temp Multiplier (Negative Error)" address="1229f8">
+  <table name="Oil Temperature" address="1229b8" />
+ </table>
+ <table name="Intake Cam Duty Correction B Oil Temp Multiplier (Positive Error)" address="122a48">
+  <table name="Oil Temperature" address="122a08" />
+ </table>
+ <table name="Intake Cam Duty Correction B Oil Temp Multiplier (Negative Error)" address="122a98">
+  <table name="Oil Temperature" address="122a58" />
+ </table>
+ <table name="Intake Cam Duty Correction Rate Oil Temp Multiplier" address="122ae8">
+  <table name="Oil Temperature" address="122aa8" />
+ </table>
+ <table name="Intake Cam Duty Correction Rate Error Multiplier (Bank 1)" address="122b00">
+  <table name="Cam Angle Error" address="122af8" />
+ </table>
+ <table name="Intake Cam Duty Correction Rate Error Multiplier (Bank 2)" address="122b0c">
+  <table name="Cam Angle Error" address="122b04" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Oil Temp Multiplier (Positive Error)" address="122b50">
+  <table name="Oil Temperature" address="122b10" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Oil Temp Multiplier (Negative Error)" address="122ba0">
+  <table name="Oil Temperature" address="122b60" />
+ </table>
+ <table name="Exhaust Cam Duty Correction B Oil Temp Multiplier (Positive Error)" address="122bf0">
+  <table name="Oil Temperature" address="122bb0" />
+ </table>
+ <table name="Exhaust Cam Duty Correction B Oil Temp Multiplier (Negative Error)" address="122c40">
+  <table name="Oil Temperature" address="122c00" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Rate Oil Temp Multiplier" address="122c90">
+  <table name="Oil Temperature" address="122c50" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Rate Error Multiplier (Bank 1)" address="122ca8">
+  <table name="Cam Angle Error" address="122ca0" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Rate Error Multiplier (Bank 2)" address="122cb4">
+  <table name="Cam Angle Error" address="122cac" />
+ </table>
  <table name="Exhaust Cam Target (Cold Start)" category="Cams (AVCS)" address="12352c" type="3D" level="3" scaling="degrees uint8 55399f">
   <table name="Engine Load" type="X Axis" address="1234a8" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="1234d8" elements="21" scaling="rpm float ce021b" />
@@ -455,6 +709,66 @@
   <table name="Engine Load" type="X Axis" address="123fdc" elements="16" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="12401c" elements="24" scaling="rpm float ce021b" />
   <description>Exhaust cam phase target used while the knock learning value is below 0.3.</description>
+ </table>
+ <table name="Intake Cam Duty Correction (Bank 1)" address="124440">
+  <table name="Cam Angle Error" address="1243f4" />
+  <table name="Engine Speed" address="124418" />
+ </table>
+ <table name="Intake Cam Duty Correction B (Bank 1)" address="124540">
+  <table name="Cam Angle Error" address="1244f4" />
+  <table name="Engine Speed" address="124518" />
+ </table>
+ <table name="Intake Cam Duty Correction (Bank 2)" address="124640">
+  <table name="Cam Angle Error" address="1245f4" />
+  <table name="Engine Speed" address="124618" />
+ </table>
+ <table name="Intake Cam Duty Correction B (Bank 2)" address="124740">
+  <table name="Cam Angle Error" address="1246f4" />
+  <table name="Engine Speed" address="124718" />
+ </table>
+ <table name="Intake Cam Duty Correction Rate (Bank 1)" address="124804">
+  <table name="Cam Angle Error Rate" address="1247f4" />
+  <table name="Engine Speed" address="1247fc" />
+ </table>
+ <table name="Intake Cam Duty Correction Rate (Bank 2)" address="12481c">
+  <table name="Cam Angle Error Rate" address="12480c" />
+  <table name="Engine Speed" address="124814" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Rate (Bank 1)" address="124834">
+  <table name="Cam Angle Error Rate" address="124824" />
+  <table name="Engine Speed" address="12482c" />
+ </table>
+ <table name="Exhaust Cam Duty Correction Rate (Bank 2)" address="12484c">
+  <table name="Cam Angle Error Rate" address="12483c" />
+  <table name="Engine Speed" address="124844" />
+ </table>
+ <table name="Exhaust Cam Duty Correction (Bank 1)" address="1248a4">
+  <table name="Cam Angle Error" address="124854" />
+  <table name="Engine Speed" address="124878" />
+ </table>
+ <table name="Exhaust Cam Duty Correction B (Bank 1)" address="1249bc">
+  <table name="Cam Angle Error" address="12496c" />
+  <table name="Engine Speed" address="124990" />
+ </table>
+ <table name="Exhaust Cam Duty Correction (Bank 2)" address="124ad4">
+  <table name="Cam Angle Error" address="124a84" />
+  <table name="Engine Speed" address="124aa8" />
+ </table>
+ <table name="Exhaust Cam Duty Correction B (Bank 2)" address="124bec">
+  <table name="Cam Angle Error" address="124b9c" />
+  <table name="Engine Speed" address="124bc0" />
+ </table>
+ <table name="Top Speed Limit" address="13c34c">
+  <table name="Vehicle Speed" address="13c344" />
+ </table>
+ <table name="Top Speed Limit B" address="13c358">
+  <table name="Vehicle Speed" address="13c350" />
+ </table>
+ <table name="Top Speed Limit C" address="13c364">
+  <table name="Vehicle Speed" address="13c35c" />
+ </table>
+ <table name="Top Speed Limit D" address="13c370">
+  <table name="Vehicle Speed" address="13c368" />
  </table>
  <table name="Requested Torque Limit" address="13c598">
   <table name="Engine Speed" address="13c558" />
@@ -718,6 +1032,133 @@
  <table name="Knock Learning Maximum Engine Speed" address="1164c4" />
  <table name="Knock Learning Minimum Engine Load" address="1164c8" />
  <table name="Knock Learning Maximum Engine Load" address="1164d4" />
+ <table name="Tip-In Minimum Throttle Change" address="10e534" />
+ <table name="Tip-In After-Start Multiplier Minimum Throttle Change" address="10e53c" />
+ <table name="Tip-In Minimum Pulse" address="10e538" />
+ <table name="Tip-In Minimum Pulse (Hot)" address="10e540" />
+ <table name="Tip-In Count Reset Delay" address="10dbb2" />
+ <table name="Vehicle Speed Fuel Cut" address="10e5ec" />
+ <table name="Vehicle Speed Fuel Cut Resume" address="10e5f4" />
+ <table name="Vehicle Speed Fuel Cut Minimum Engine Speed" address="10e600" />
+ <table name="Vehicle Speed Fuel Cut B" address="10e5f0" />
+ <table name="Vehicle Speed Fuel Cut Resume B" address="10e5f8" />
+ <table name="Vehicle Speed Fuel Cut Resume Maximum Manifold Pressure" address="10e5fc" />
+ <table name="Vehicle Speed Fuel Cut Stage Steps (Resume)" address="10dbb7" />
+ <table name="Vehicle Speed Fuel Cut Stage Steps (Cut)" address="10dbb8" />
+ <table name="Top Speed Limit Minimum Engine Speed" address="13c320" />
+ <table name="Top Speed Limit C Minimum Engine Speed" address="13c324" />
+ <table name="Knock Correction Retard Step (Light Knock)" address="1163c8" />
+ <table name="Knock Correction Advance Delay" address="116092" />
+ <table name="Knock Correction Advance Step (Delayed)" address="1163cc" />
+ <table name="Knock Learning Map Advance Step" address="116540" />
+ <table name="Knock Learning Map Retard Step" address="116544" />
+ <table name="Knock Learning Map Minimum" address="116560" />
+ <table name="Knock Learning Map Maximum" address="116564" />
+ <table name="Knock Learning Initial Value" address="1164dc" />
+ <table name="Knock Learning Map Minimum Engine Speed" address="116570" />
+ <table name="Knock Learning Map Minimum Engine Speed (Off)" address="11656c" />
+ <table name="Knock Learning Map Maximum Engine Speed" address="116574" />
+ <table name="Knock Learning Map Maximum Engine Speed (Off)" address="116578" />
+ <table name="Knock Learning Map Minimum Engine Load" address="116580" />
+ <table name="Knock Learning Map Minimum Engine Load (Off)" address="11657c" />
+ <table name="Knock Learning Map Maximum Engine Load" address="116584" />
+ <table name="Knock Learning Map Maximum Engine Load (Off)" address="116588" />
+ <table name="Timing Compensation Per Cylinder Maximum Engine Speed" address="116394" />
+ <table name="Timing Compensation Per Cylinder Minimum Coolant" address="11639c" />
+ <table name="Timing Compensation Per Cylinder Minimum Engine Load" address="116398" />
+ <table name="Warm-Up Timing Advance Rise Step" address="116280" />
+ <table name="Warm-Up Timing Advance Fall Step" address="116284" />
+ <table name="Warm-Up Timing Advance Minimum Vehicle Speed" address="11627c" />
+ <table name="Ignition Timing Minimum Cold Engine Temperature" address="1160f8" />
+ <table name="Ignition Timing Minimum (Cold)" address="1160fc" />
+ <table name="Hot Start Enrichment (High) Minimum Coolant" address="10e338" />
+ <table name="Hot Start Enrichment (High) Minimum Intake Air" address="10e33c" />
+ <table name="Hot Start Enrichment (Low) Minimum Coolant" address="10e340" />
+ <table name="Hot Start Enrichment (Low) Minimum Intake Air" address="10e344" />
+ <table name="Hot Start Enrichment Duration" address="10dc50" />
+ <table name="Hot Start Enrichment (High)" address="10e348" />
+ <table name="Hot Start Enrichment (Low)" address="10e34c" />
+ <table name="Hot Start Enrichment After Duration" address="10e360" />
+ <table name="Intake Cam Duty Correction Dead Band" address="122648" />
+ <table name="Intake Cam Duty Correction Rate Dead Band" address="12264c" />
+ <table name="Exhaust Cam Duty Correction Dead Band" address="122710" />
+ <table name="Exhaust Cam Duty Correction Rate Dead Band" address="122714" />
+ <table name="Cam Duty Correction B Maximum Vehicle Speed" address="122650" />
+ <table name="Intake Cam Holding Duty Initial" category="Cams (AVCS)" address="122674" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Holding duty the intake controller starts from.</description>
+ </table>
+ <table name="Intake Cam Holding Duty Maximum" category="Cams (AVCS)" address="122670" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Highest intake holding duty.</description>
+ </table>
+ <table name="Intake Cam Holding Duty Minimum" category="Cams (AVCS)" address="12266c" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Lowest intake holding duty.</description>
+ </table>
+ <table name="Exhaust Cam Holding Duty Initial" category="Cams (AVCS)" address="12272c" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Holding duty the exhaust controller starts from.</description>
+ </table>
+ <table name="Exhaust Cam Holding Duty Maximum" category="Cams (AVCS)" address="122728" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Highest exhaust holding duty.</description>
+ </table>
+ <table name="Exhaust Cam Holding Duty Minimum" category="Cams (AVCS)" address="122724" type="1D" level="1" scaling="% duty float 219ce1">
+  <description>Lowest exhaust holding duty.</description>
+ </table>
+ <table name="A/F Learning Limit in Open Loop (Maximum)" address="10e0b8" />
+ <table name="A/F Learning Limit in Open Loop (Minimum)" address="10e0b4" />
+ <table name="CL to OL Delay A" address="10dc44" />
+ <table name="CL to OL Delay Minimum Coolant" address="10e26c" />
+ <table name="Open Loop Throttle A" address="10e2c8" />
+ <table name="Open Loop Engine Speed Gear 5 A" address="10e294" />
+ <table name="Open Loop Engine Speed Gear 5 B" address="10e2c4" />
+ <table name="Open Loop Engine Speed Other Gear" address="10e29c" />
+ <table name="Open Loop Engine Speed Gear 5 A (Off)" address="10e290" />
+ <table name="Open Loop Engine Speed Other Gear (Off)" address="10e298" />
+ <table name="Open Loop Throttle High Altitude Pressure (Off)" address="10e2cc" />
+ <table name="Transient Timing Retard Recovery Step" address="116378" />
+ <table name="Transient Timing Retard Minimum Engine Load" address="116374" />
+ <table name="Transient Timing Retard Hold Steps" address="116010" />
+ <table name="Transient Timing Retard Minimum Coolant" address="116368" />
+ <table name="Transient Timing Retard Maximum Engine Speed" address="11636c" />
+ <table name="Transient Timing Retard Minimum Pedal Change" address="116364" />
+ <table name="Transient Timing Retard Minimum Throttle" address="116370" />
+ <table name="Idle Timing Correction Engine Speed Off" address="116200" />
+ <table name="Idle Timing Correction Engine Speed On" address="116204" />
+ <table name="Idle Timing Correction Maximum Engine Speed" address="116208" />
+ <table name="Idle Timing Correction Vehicle Speed On" address="11620c" />
+ <table name="Idle Timing Correction Vehicle Speed Off" address="116210" />
+ <table name="Idle Timing Correction Minimum Run Count" address="11603a" />
+ <table name="Idle Base Timing Input Switch" address="115ff7" />
+ <table name="Idle Base Timing Stationary Vehicle Speed" address="116198" />
+ <table name="A/F Correction Minimum" address="10dfcc" />
+ <table name="A/F Correction Maximum" address="10dfd0" />
+ <table name="Knock Learning Map Advance Delay" address="1160a2" />
+ <table name="CL to OL Delay B" category="Fueling - CL/OL Transition" address="10dc42" type="1D" level="2" scaling="steps int16 cc8786">
+  <description>Delay before the open-loop enrichment applies, in set B.</description>
+ </table>
+ <table name="CL to OL Delay C" address="10dc40" />
+ <table name="Open Loop Vehicle Speed" address="10e2e8" />
+ <table name="Open Loop Vehicle Speed (Off)" address="10e2e4" />
+ <table name="Open Loop Throttle" address="10e2e0" />
+ <table name="Open Loop Throttle (Off)" address="10e2dc" />
+ <table name="Open Loop Engine Speed Gear 1 A" address="10e274" />
+ <table name="Open Loop Engine Speed Gear 2 A" address="10e27c" />
+ <table name="Open Loop Engine Speed Gear 3 A" address="10e284" />
+ <table name="Open Loop Engine Speed Gear 4 A" address="10e28c" />
+ <table name="Open Loop Engine Speed Gear 1 B" address="10e2a4" />
+ <table name="Open Loop Engine Speed Gear 2 B" address="10e2ac" />
+ <table name="Open Loop Engine Speed Gear 3 B" address="10e2b4" />
+ <table name="Open Loop Engine Speed Gear 4 B" address="10e2bc" />
+ <table name="Open Loop Engine Speed Gear 1 A (Off)" address="10e270" />
+ <table name="Open Loop Engine Speed Gear 2 A (Off)" address="10e278" />
+ <table name="Open Loop Engine Speed Gear 3 A (Off)" address="10e280" />
+ <table name="Open Loop Engine Speed Gear 4 A (Off)" address="10e288" />
+ <table name="Open Loop Engine Speed Gear 1 B (Off)" address="10e2a0" />
+ <table name="Open Loop Engine Speed Gear 2 B (Off)" address="10e2a8" />
+ <table name="Open Loop Engine Speed Gear 3 B (Off)" address="10e2b0" />
+ <table name="Open Loop Engine Speed Gear 4 B (Off)" address="10e2b8" />
+ <table name="Open Loop Engine Speed Gear 5 B (Off)" address="10e2c0" />
+ <table name="Open Loop Throttle (High Altitude)" address="10e2d8" />
+ <table name="Open Loop Throttle (High Altitude, Off)" address="10e2d4" />
+ <table name="Open Loop Throttle High Altitude Pressure" address="10e2d0" />
  <table name="Rev Limit Neutral Maximum Vehicle Speed" address="10e5e4" />
  <table name="Rev Limit Neutral Vehicle Speed Hysteresis" address="10e5e8" />
  <table name="Throttle Position Sensor 1 Multiplier" address="1000a0" />
@@ -732,6 +1173,9 @@
  <table name="Manifold Pressure Sensor Offset" address="11e5a0" />
  <table name="Battery Voltage Sensor Multiplier" address="1000c0" />
  <table name="Battery Voltage Sensor Offset" address="1000c4" />
+ <table name="Engine Load Hard Limit" address="4ac9c" />
+ <table name="A/F Correction Hard Minimum" address="5f900" />
+ <table name="A/F Correction Hard Maximum" address="5f8fc" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED" address="11dac0" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED (2)" address="11dacc" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="11dad8" />

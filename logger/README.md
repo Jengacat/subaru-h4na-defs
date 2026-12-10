@@ -1,7 +1,7 @@
 # Logger definition
 
 `H4NA_Logger_SUBUDS.xml` is a **RomRaider Logger** definition for the SH72531 and MPC574xR ECUs, BRZ and GR86 included
-(318 ROMs). Log over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or similar).
+(387 ROMs). Log over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or similar).
 
 ## SUBUDS
 
@@ -38,41 +38,41 @@ the logger as usual.
 
 | ID | Parameter | Units | SH725XX ROMs | MPC574XR ROMs | What it is |
 |---|---|---|---|---|---|
-| P8 | Engine Speed | rpm | 125 | 193 | Engine speed as the engine control uses it. |
-| P2 | Coolant Temperature | F, C | 125 | 193 | Engine coolant temperature. |
-| P11 | Intake Air Temperature | F, C | 125 | 187 | Intake air temperature. |
-| P12 | Mass Airflow | g/s | 125 | 163 | Measured mass airflow. |
-| P18 | MAF Sensor Voltage | V | 18 | — | Mass airflow sensor voltage. |
-| H01 | Engine Load | g/rev | 125 | 193 | Engine load: intake air mass per revolution. |
-| H02 | Engine Load (Relative) | % | 18 | 36 | Engine load as a percentage. |
-| P7 | Manifold Absolute Pressure | psia, kPa, mmHg | 111 | 193 | Intake manifold pressure. |
-| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 112 | — | Intake manifold pressure relative to atmospheric. |
-| P24 | Barometric Pressure | psia, kPa, mmHg | 125 | 193 | Atmospheric pressure. |
-| P9 | Vehicle Speed | km/h, mph | 107 | 163 | Vehicle speed. |
-| P30 | Accelerator Pedal Angle | % | 125 | 193 | Accelerator pedal position. |
-| P74 | Throttle Opening | % | 123 | 157 | Throttle plate opening. |
-| P17 | Battery Voltage | V | 118 | 137 | Battery voltage. |
-| P46 | Alternator Duty | % | 102 | 132 | Alternator field duty. |
-| P38 | Purge Valve Duty | % | 107 | 157 | Evaporative purge valve duty. |
-| P78 | Fuel Rail Pressure | psi, MPa | 18 | 165 | Direct-injection fuel rail pressure. |
-| P90 | Knock Learning (IAM) | IAM (0-1), DAM (0-16) | 125 | 187 | Ignition advance multiplier: the learned share of the knock advance that is applied. |
-| P10 | Ignition Timing | degrees | 125 | 193 | Ignition timing, as the ECU reports it for OBD (degrees before top dead centre). |
-| P3 | Short-Term Fuel Trim | % | 125 | 193 | Closed-loop fuel correction (short-term fuel trim), as reported for OBD. |
-| P4 | Long-Term Fuel Trim (Learned Cell) | % | 125 | 193 | A/F learning of the current airflow range (long-term fuel trim), as reported for OBD. |
-| E10 | Feedback Knock Correction | degrees | 125 | 187 | Fast knock correction: timing pulled (negative) or returned while knock is detected. |
-| E12 | Fine Learning Knock Correction (Applied) | degrees | 18 | 32 | The learned knock correction of the current RPM/load range, as applied (capped and filtered). |
-| L07 | Total Knock Correction | degrees | 107 | 155 | Learned knock correction of the current RPM/load range plus the feedback knock correction. |
-| H12 | Commanded Lambda | lambda, AFR (gasoline) | 125 | 30 | Commanded air/fuel equivalence ratio (lambda), as reported for OBD. |
-| H03 | Engine Oil Temperature | F, C | 107 | 157 | Engine oil temperature. |
-| H04 | Ambient Air Temperature | F, C | 100 | — | Ambient air temperature. |
-| H05 | Target Idle Speed | rpm | 107 | 187 | Idle speed target. |
-| H08 | Torque Reduction Request | % | 92 | 30 | Torque reduction requested from the engine. |
-| H09 | Exhaust Temperature (Estimated) | F, C | 6 | 142 | Modelled exhaust temperature. |
-| H10 | Port Injection Ratio | % | 18 | — | Share of the fuel delivered by the port injectors. |
-| H11 | Front A/F Sensor Current | mA | 17 | — | Front air/fuel sensor current. |
-| P13 | Commanded Throttle | % | — | 193 | Commanded throttle actuator position, as reported for OBD. |
-| H06 | Battery State of Charge | % | — | 138 | Estimated battery state of charge. |
-| H07 | Requested Torque | ft-lb, Nm | — | 132 | Torque requested from the engine. |
+| P8 | Engine Speed | rpm | 192 | 195 | Engine speed as the engine control uses it. |
+| P2 | Coolant Temperature | F, C | 192 | 195 | Engine coolant temperature. |
+| P11 | Intake Air Temperature | F, C | 192 | 189 | Intake air temperature. |
+| P12 | Mass Airflow | g/s | 192 | 165 | Measured mass airflow. |
+| P18 | MAF Sensor Voltage | V | 45 | — | Mass airflow sensor voltage. |
+| H01 | Engine Load | g/rev | 192 | 195 | Engine load: intake air mass per revolution. |
+| H02 | Engine Load (Relative) | % | 55 | 36 | Engine load as a percentage. |
+| P7 | Manifold Absolute Pressure | psia, kPa, mmHg | 157 | 195 | Intake manifold pressure. |
+| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 150 | — | Intake manifold pressure relative to atmospheric. |
+| P24 | Barometric Pressure | psia, kPa, mmHg | 192 | 195 | Atmospheric pressure. |
+| P9 | Vehicle Speed | km/h, mph | 137 | 165 | Vehicle speed. |
+| P30 | Accelerator Pedal Angle | % | 190 | 195 | Accelerator pedal position. |
+| P74 | Throttle Opening | % | 188 | 159 | Throttle plate opening. |
+| P17 | Battery Voltage | V | 181 | 139 | Battery voltage. |
+| P46 | Alternator Duty | % | 131 | 134 | Alternator field duty. |
+| P38 | Purge Valve Duty | % | 137 | 159 | Evaporative purge valve duty. |
+| P78 | Fuel Rail Pressure | psi, MPa | 55 | 167 | Direct-injection fuel rail pressure. |
+| P90 | Knock Learning (IAM) | IAM (0-1), DAM (0-16) | 192 | 189 | Ignition advance multiplier: the learned share of the knock advance that is applied. |
+| P10 | Ignition Timing | degrees | 192 | 195 | Ignition timing, as the ECU reports it for OBD (degrees before top dead centre). |
+| P3 | Short-Term Fuel Trim | % | 192 | 195 | Closed-loop fuel correction (short-term fuel trim), as reported for OBD. |
+| P4 | Long-Term Fuel Trim (Learned Cell) | % | 192 | 195 | A/F learning of the current airflow range (long-term fuel trim), as reported for OBD. |
+| E10 | Feedback Knock Correction | degrees | 192 | 189 | Fast knock correction: timing pulled (negative) or returned while knock is detected. |
+| E12 | Fine Learning Knock Correction (Applied) | degrees | 55 | 32 | The learned knock correction of the current RPM/load range, as applied (capped and filtered). |
+| L07 | Total Knock Correction | degrees | 137 | 157 | Learned knock correction of the current RPM/load range plus the feedback knock correction. |
+| H12 | Commanded Lambda | lambda, AFR (gasoline) | 192 | 30 | Commanded air/fuel equivalence ratio (lambda), as reported for OBD. |
+| H03 | Engine Oil Temperature | F, C | 137 | 159 | Engine oil temperature. |
+| H04 | Ambient Air Temperature | F, C | 130 | — | Ambient air temperature. |
+| H05 | Target Idle Speed | rpm | 192 | 189 | Idle speed target. |
+| H08 | Torque Reduction Request | % | 120 | 30 | Torque reduction requested from the engine. |
+| H09 | Exhaust Temperature (Estimated) | F, C | 15 | 144 | Modelled exhaust temperature. |
+| H10 | Port Injection Ratio | % | 55 | — | Share of the fuel delivered by the port injectors. |
+| H11 | Front A/F Sensor Current | mA | 54 | — | Front air/fuel sensor current. |
+| P13 | Commanded Throttle | % | — | 195 | Commanded throttle actuator position, as reported for OBD. |
+| H06 | Battery State of Charge | % | — | 140 | Estimated battery state of charge. |
+| H07 | Requested Torque | ft-lb, Nm | — | 134 | Torque requested from the engine. |
 
 Parameters with a standard RomRaider ID (P…, E…, L…) are the same quantity as RomRaider's standard parameter of that
 ID; the others have H IDs. A parameter is listed for a ROM only where that ROM's code was read for it, so the count
