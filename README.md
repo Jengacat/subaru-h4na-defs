@@ -90,6 +90,10 @@ ROM with no reflash.
 - Engine speed, load, airflow, pressures, temperatures, pedal and throttle, ignition timing, fuel trims, commanded
   lambda, IAM, feedback and total knock correction, alternator and purge duty, idle target and more, at each ROM's
   own addresses.
+- Values standard logging can't see: A/F lambda, injector pulse widths (per cylinder on SH72531 ROMs, per pulse on
+  direct injection), cam targets and errors per bank, gear, misfire counts, TGV positions, rail pressure target,
+  switches (clutch, brake, neutral, A/C) and the radiator fan command.
+- Live values on table axes in the RomRaider editor while you log.
 - Trouble codes in RomRaider's DTC tab, and the learned knock and A/F tables in Learning Table Values.
 - Pick the logger protocol for your ECU: **SH725XX** (SH72531, 2013–2020 BRZ) or **MPC574XR** (MPC574xR, 2022+ BRZ
   and GR86).

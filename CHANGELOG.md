@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.1.6-beta (2026-12-14)
+
+- **Logger: much more to log.** The SH725XX protocol goes from 32 to 84 parameters and MPC574XR from 30 to 91, with
+  values standard SSM logging doesn't show:
+  - fuel: A/F sensor lambda, injector pulse width and latency, pulse width per cylinder (SH72531 and 2013–2020 BRZ),
+    the direct-injection pulses and their count (MPC574xR, 2022+ BRZ and GR86), injected quantity, target rail
+    pressure and its error;
+  - cams: actual, target and error per cam and bank;
+  - gear, misfire counts per cylinder, TGV positions (right and left where there are two sensors), EGR, throttle
+    plate angle, manifold vacuum, and the OBD extras (catalyst temperature, commanded EGR, relative pedal);
+  - clutch, brake, stop light, neutral and A/C switches; the radiator fan stage and fan command;
+  - calculated parameters for total injection time and injector duty cycle.
+
+  Every parameter of v0.1.5-beta is unchanged, at the same addresses.
+- **Live values in the editor:** table axes such as gear, A/F, lambda, cam error, TGV position, injected quantity,
+  injector pulse width, manifold vacuum and rail pressure error are tagged with their logger parameter, so RomRaider
+  marks the live value on those tables while you log.
+- **Unit fix:** the "Injector Pulse Width" axis of Low Pulse Width Fuel Injector Compensation is in microseconds
+  (300–650), not milliseconds; the label is corrected. The values are unchanged.
+- **ROM list:** `docs/ROM_IDS.md` now gives the ECU ID of the 38 SH7058 ROMs added in v0.1.5-beta.
+
 ## v0.1.5-beta (2026-12-10)
 
 - **107 more ROMs (555 in all):** stock reads shared on the RomRaider forum, plus a second set of 2013–2020 BRZ ROMs:
