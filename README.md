@@ -8,7 +8,7 @@ The definitions were built from my own analysis of stock ROMs: every table in ev
 that ROM's own code, and its name and description come from what the code does with it. Tables whose purpose isn't
 known are left out.
 
-Across the 555 supported ROMs, each definition averages about **780 entries** (maps, curves, single
+Across the 555 supported ROMs, each definition averages about **810 entries** (maps, curves, single
 values and switches), plus a switch for every trouble code (about 240). The exact count for each ROM is in the
 [ROM lists](#rom-lists).
 
@@ -126,137 +126,137 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00O** | SH7058, 1 MB | 605 | 246 | — |
-| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00Q** | SH7058, 1 MB | 597 | 246 | — |
-| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00S** | SH7058, 1 MB | 608 | 246 | — |
-| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00U** | SH7058, 1 MB | 601 | 246 | — |
-| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00P** | SH7058, 1 MB | 600 | 246 | — |
-| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00R** | SH7058, 1 MB | 610 | 246 | — |
-| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00T** | SH7058, 1 MB | 602 | 246 | — |
-| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00V** | SH7058, 1 MB | 611 | 246 | — |
-| Impreza | 2012 | FB20 | 6MT | not confirmed | **EP5F301H** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2012 | FB20 | 6MT | not confirmed | **EP5F302E** | SH7058, 1 MB | 607 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00F** | SH7058, 1 MB | 605 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00K** | SH7058, 1 MB | 446 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00M** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG01I** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5G500B** | SH7058, 1 MB | 628 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5G600B** | SH7058, 1 MB | 628 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5G601B** | SH7058, 1 MB | 646 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5G602B** | SH7058, 1 MB | 628 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5GD00B** | SH7058, 1 MB | 627 | 246 | — |
-| Impreza | 2012 | FB20 | CVT | USA | **EP5GD00D** | SH7058, 1 MB | 626 | 246 | — |
-| Impreza | 2012 | FB20 | MT | USA | **EP5G210C** | SH7058, 1 MB | 601 | 246 | — |
-| Impreza | 2012 | FB20 | MT | USA | **EP5G500A** | SH7058, 1 MB | 616 | 246 | — |
-| Impreza | 2012 | FB20 | MT | USA | **EP5G600A** | SH7058, 1 MB | 619 | 246 | — |
-| Impreza | 2012 | FB20 | MT | USA | **EP5GD00A** | SH7058, 1 MB | 614 | 246 | — |
-| Impreza | 2012 | FB20 | MT | USA | **EP5GD00C** | SH7058, 1 MB | 608 | 246 | — |
-| Impreza | 2013 | FB16 | 5MT | not confirmed | **EP5ID00O** | SH7058, 1 MB | 615 | 215 | — |
-| Impreza | 2013 | FB16 | CVT | not confirmed | **EP5ID00P** | SH7058, 1 MB | 597 | 215 | — |
-| Impreza | 2013 | FB20 | 6MT | not confirmed | **EP5I012Q** | SH7058, 1 MB | 624 | 215 | — |
-| Impreza | 2013 | FB20 | CVT | not confirmed | **EP5IC00R** | SH7058, 1 MB | 627 | 215 | — |
-| Impreza | 2013 | FB20 | CVT | Europe | **EP5F301I** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00G** | SH7058, 1 MB | 616 | 215 | — |
-| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00I** | SH7058, 1 MB | 611 | 215 | — |
-| Impreza | 2013 | FB20 | MT | Europe | **EP5F300H** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I200F** | SH7058, 1 MB | 619 | 215 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I400F** | SH7058, 1 MB | 630 | 215 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I800F** | SH7058, 1 MB | 619 | 215 | — |
-| Impreza | 2013 | FB20 | MT | USA | **EP5I800H** | SH7058, 1 MB | 611 | 215 | — |
-| Impreza | 2014 | FB16 | 5MT | not confirmed | **EP5L700O** | SH7058, 1 MB | 622 | 215 | — |
-| Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700P** | SH7058, 1 MB | 626 | 215 | — |
-| Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700T** | SH7058, 1 MB | 612 | 246 | — |
-| Impreza | 2014 | FB20 | 6MT | not confirmed | **EP5L001c** | SH7058, 1 MB | 456 | 246 | — |
-| Impreza | 2014 | FB20 | 6MT | not confirmed | **EP5L001e** | SH7058, 1 MB | 624 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L600R** | SH7058, 1 MB | 629 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601d** | SH7058, 1 MB | 456 | 246 | — |
-| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601f** | SH7058, 1 MB | 621 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L000G** | SH7058, 1 MB | 614 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L001G** | SH7058, 1 MB | 614 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L301G** | SH7058, 1 MB | 602 | 215 | — |
-| Impreza | 2014 | FB20 | CVT | USA | **EP5L301I** | SH7058, 1 MB | 605 | 215 | — |
-| Impreza | 2014 | FB20 | MT | not confirmed | **EP5L001Q** | SH7058, 1 MB | 612 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L000F** | SH7058, 1 MB | 617 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L001F** | SH7058, 1 MB | 617 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L300F** | SH7058, 1 MB | 619 | 215 | — |
-| Impreza | 2014 | FB20 | MT | USA | **EP5L300H** | SH7058, 1 MB | 611 | 215 | — |
-| Impreza | 2015 | FB16 | 5MT | not confirmed | **EP5M001O** | SH7058, 1 MB | 622 | 215 | — |
-| Impreza | 2015 | FB16 | CVT | not confirmed | **EP5M101P** | SH7058, 1 MB | 626 | 215 | — |
-| Impreza | 2015 | FB20 | 6MT | not confirmed | **EA1T301N** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T300F** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T301L** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | CVT | not confirmed | **EP5F700M** | SH7058, 1 MB | 453 | 246 | — |
-| Impreza | 2015 | FB20 | CVT | Japan | **EA1T001J** | SH72531, 1.25 MB | 834 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | CVT | USA | **EA1T300A** | SH72531, 1.25 MB | 821 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | CVT | USA | **EA1T600A** | SH72531, 1.25 MB | 836 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | MT | not confirmed | **EA1T300H** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| Impreza | 2015 | FB20 | MT | USA | **EA1T600C** | SH72531, 1.25 MB | 835 | 186 | SUBUDS |
-| Impreza | 2016 | FB16 | 5MT | not confirmed | **EP5Q210a** | SH7058, 1 MB | 628 | 215 | — |
-| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501b** | SH7058, 1 MB | 619 | 215 | — |
-| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501d** | SH7058, 1 MB | 612 | 246 | — |
-| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501f** | SH7058, 1 MB | 602 | 246 | — |
-| Impreza | 2016 | FB20 | 6MT | not confirmed | **EP5Q201q** | SH7058, 1 MB | 457 | 246 | — |
-| Impreza | 2016 | FB20 | CVT | not confirmed | **EP5Q201r** | SH7058, 1 MB | 457 | 246 | — |
-| Impreza | 2016 | FB20 | CVT | USA | **EA1U300A** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
-| Impreza | 2016 | FB20 | MT | USA | **EA1U210C** | SH72531, 1.25 MB | 851 | 186 | SUBUDS |
-| Impreza | 2016 | FB20 | MT | USA | **EA1U300C** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
-| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0g** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
-| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0h** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
-| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0i** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
-| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0j** | MPC574xR, 1.5 MB | 932 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2B0M** | MPC574xR, 1.5 MB | 1282 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2B1L** | MPC574xR, 1.5 MB | 1282 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0N** | MPC574xR, 1.5 MB | 1283 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0O** | MPC574xR, 1.5 MB | 1283 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0P** | MPC574xR, 1.5 MB | 1283 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | USA | **XH3J2E0B** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | CVT | USA | **XH3J2E0D** | MPC574xR, 1.5 MB | 1138 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | MT | USA | **XH3J2C1A** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
-| Impreza | 2017 | FB20 | MT | USA | **XH3J2C1C** | MPC574xR, 1.5 MB | 1137 | 229 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J700g** | MPC574xR, 1.5 MB | 932 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J700v** | MPC574xR, 1.5 MB | 917 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900g** | MPC574xR, 1.5 MB | 932 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900i** | MPC574xR, 1.5 MB | 932 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900j** | MPC574xR, 1.5 MB | 932 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900o** | MPC574xR, 1.5 MB | 927 | 234 | SUBUDS |
-| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900v** | MPC574xR, 1.5 MB | 917 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J900M** | MPC574xR, 1.5 MB | 1282 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J900Q** | MPC574xR, 1.5 MB | 1235 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J901L** | MPC574xR, 1.5 MB | 1282 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00N** | MPC574xR, 1.5 MB | 1283 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00O** | MPC574xR, 1.5 MB | 1283 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00P** | MPC574xR, 1.5 MB | 1283 | 234 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | USA | **XH3J2C0B** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
-| Impreza | 2018 | FB20 | CVT | USA | **XH3JB00D** | MPC574xR, 1.5 MB | 1138 | 234 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N200g** | MPC574xR, 1.5 MB | 927 | 240 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500g** | MPC574xR, 1.5 MB | 927 | 240 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500i** | MPC574xR, 1.5 MB | 942 | 240 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500j** | MPC574xR, 1.5 MB | 942 | 240 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500o** | MPC574xR, 1.5 MB | 937 | 240 | SUBUDS |
-| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500p** | MPC574xR, 1.5 MB | 942 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N500Q** | MPC574xR, 1.5 MB | 1284 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N500W** | MPC574xR, 1.5 MB | 1285 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N501L** | MPC574xR, 1.5 MB | 1273 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800N** | MPC574xR, 1.5 MB | 1290 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800O** | MPC574xR, 1.5 MB | 1290 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800P** | MPC574xR, 1.5 MB | 1290 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | USA | **XH3N800B** | MPC574xR, 1.5 MB | 1155 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | CVT | USA | **XH3N800D** | MPC574xR, 1.5 MB | 1137 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | MT | USA | **XH3N601A** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
-| Impreza | 2019 | FB20 | MT | USA | **XH3N601C** | MPC574xR, 1.5 MB | 1136 | 240 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M111L00G** | MPC574xR, 4 MB | 1335 | 270 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M400N00G** | MPC574xR, 4 MB | 1352 | 270 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M400P00G** | MPC574xR, 4 MB | 1352 | 270 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | not confirmed | **XHVN051L00G** | MPC574xR, 4 MB | 1198 | 316 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | USA | **XE1M400B00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
-| Impreza | 2020 | FB20 | CVT | USA | **XE1M400D00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
-| Impreza | 2020 | FB20 | MT | USA | **XE1M301A00G** | MPC574xR, 4 MB | 1295 | 315 | SUBUDS |
-| Impreza | 2020 | FB20 | MT | USA | **XE1M301C00G** | MPC574xR, 4 MB | 1295 | 315 | SUBUDS |
-| Impreza | 2021 | FB20 | CVT | not confirmed | **XHVR201F00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| Impreza | 2021 | FB20 | CVT | USA | **XE1P400B00G** | MPC574xR, 4 MB | 1313 | 341 | SUBUDS |
-| Impreza | 2021 | FB20 | CVT | USA | **XE1P400D00G** | MPC574xR, 4 MB | 1313 | 341 | SUBUDS |
-| Impreza | 2021 | FB20 | MT | USA | **XE1P101A00G** | MPC574xR, 4 MB | 1286 | 341 | SUBUDS |
-| Impreza | 2021 | FB20 | MT | USA | **XE1P101C00G** | MPC574xR, 4 MB | 1286 | 341 | SUBUDS |
+| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00O** | SH7058, 1 MB | 625 | 246 | — |
+| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00Q** | SH7058, 1 MB | 618 | 246 | — |
+| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00S** | SH7058, 1 MB | 629 | 246 | — |
+| Impreza | 2012 | FB16 | 5MT | not confirmed | **EP5GH00U** | SH7058, 1 MB | 622 | 246 | — |
+| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00P** | SH7058, 1 MB | 620 | 246 | — |
+| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00R** | SH7058, 1 MB | 631 | 246 | — |
+| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00T** | SH7058, 1 MB | 625 | 246 | — |
+| Impreza | 2012 | FB16 | CVT | not confirmed | **EP5GH00V** | SH7058, 1 MB | 632 | 246 | — |
+| Impreza | 2012 | FB20 | 6MT | not confirmed | **EP5F301H** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2012 | FB20 | 6MT | not confirmed | **EP5F302E** | SH7058, 1 MB | 630 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00F** | SH7058, 1 MB | 623 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00K** | SH7058, 1 MB | 467 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG00M** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | not confirmed | **EP5GG01I** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G500B** | SH7058, 1 MB | 649 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G600B** | SH7058, 1 MB | 651 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G601B** | SH7058, 1 MB | 660 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5G602B** | SH7058, 1 MB | 651 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5GD00B** | SH7058, 1 MB | 646 | 246 | — |
+| Impreza | 2012 | FB20 | CVT | USA | **EP5GD00D** | SH7058, 1 MB | 645 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G210C** | SH7058, 1 MB | 622 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G500A** | SH7058, 1 MB | 637 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5G600A** | SH7058, 1 MB | 640 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5GD00A** | SH7058, 1 MB | 635 | 246 | — |
+| Impreza | 2012 | FB20 | MT | USA | **EP5GD00C** | SH7058, 1 MB | 629 | 246 | — |
+| Impreza | 2013 | FB16 | 5MT | not confirmed | **EP5ID00O** | SH7058, 1 MB | 634 | 215 | — |
+| Impreza | 2013 | FB16 | CVT | not confirmed | **EP5ID00P** | SH7058, 1 MB | 613 | 215 | — |
+| Impreza | 2013 | FB20 | 6MT | not confirmed | **EP5I012Q** | SH7058, 1 MB | 645 | 215 | — |
+| Impreza | 2013 | FB20 | CVT | not confirmed | **EP5IC00R** | SH7058, 1 MB | 650 | 215 | — |
+| Impreza | 2013 | FB20 | CVT | Europe | **EP5F301I** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00G** | SH7058, 1 MB | 637 | 215 | — |
+| Impreza | 2013 | FB20 | CVT | USA | **EP5IA00I** | SH7058, 1 MB | 632 | 215 | — |
+| Impreza | 2013 | FB20 | MT | Europe | **EP5F300H** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I200F** | SH7058, 1 MB | 640 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I400F** | SH7058, 1 MB | 651 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I800F** | SH7058, 1 MB | 637 | 215 | — |
+| Impreza | 2013 | FB20 | MT | USA | **EP5I800H** | SH7058, 1 MB | 632 | 215 | — |
+| Impreza | 2014 | FB16 | 5MT | not confirmed | **EP5L700O** | SH7058, 1 MB | 654 | 215 | — |
+| Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700P** | SH7058, 1 MB | 658 | 215 | — |
+| Impreza | 2014 | FB16 | CVT | not confirmed | **EP5L700T** | SH7058, 1 MB | 644 | 246 | — |
+| Impreza | 2014 | FB20 | 6MT | not confirmed | **EP5L001c** | SH7058, 1 MB | 491 | 246 | — |
+| Impreza | 2014 | FB20 | 6MT | not confirmed | **EP5L001e** | SH7058, 1 MB | 642 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L600R** | SH7058, 1 MB | 661 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601d** | SH7058, 1 MB | 491 | 246 | — |
+| Impreza | 2014 | FB20 | CVT | not confirmed | **EP5L601f** | SH7058, 1 MB | 639 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L000G** | SH7058, 1 MB | 649 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L001G** | SH7058, 1 MB | 649 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L301G** | SH7058, 1 MB | 636 | 215 | — |
+| Impreza | 2014 | FB20 | CVT | USA | **EP5L301I** | SH7058, 1 MB | 639 | 215 | — |
+| Impreza | 2014 | FB20 | MT | not confirmed | **EP5L001Q** | SH7058, 1 MB | 644 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L000F** | SH7058, 1 MB | 652 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L001F** | SH7058, 1 MB | 652 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L300F** | SH7058, 1 MB | 654 | 215 | — |
+| Impreza | 2014 | FB20 | MT | USA | **EP5L300H** | SH7058, 1 MB | 646 | 215 | — |
+| Impreza | 2015 | FB16 | 5MT | not confirmed | **EP5M001O** | SH7058, 1 MB | 654 | 215 | — |
+| Impreza | 2015 | FB16 | CVT | not confirmed | **EP5M101P** | SH7058, 1 MB | 658 | 215 | — |
+| Impreza | 2015 | FB20 | 6MT | not confirmed | **EA1T301N** | SH72531, 1.25 MB | 839 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T300F** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | not confirmed | **EA1T301L** | SH72531, 1.25 MB | 839 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | not confirmed | **EP5F700M** | SH7058, 1 MB | 474 | 246 | — |
+| Impreza | 2015 | FB20 | CVT | Japan | **EA1T001J** | SH72531, 1.25 MB | 854 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | USA | **EA1T300A** | SH72531, 1.25 MB | 856 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | CVT | USA | **EA1T600A** | SH72531, 1.25 MB | 861 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | MT | not confirmed | **EA1T300H** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| Impreza | 2015 | FB20 | MT | USA | **EA1T600C** | SH72531, 1.25 MB | 858 | 186 | SUBUDS |
+| Impreza | 2016 | FB16 | 5MT | not confirmed | **EP5Q210a** | SH7058, 1 MB | 660 | 215 | — |
+| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501b** | SH7058, 1 MB | 651 | 215 | — |
+| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501d** | SH7058, 1 MB | 644 | 246 | — |
+| Impreza | 2016 | FB16 | CVT | not confirmed | **EP5Q501f** | SH7058, 1 MB | 623 | 246 | — |
+| Impreza | 2016 | FB20 | 6MT | not confirmed | **EP5Q201q** | SH7058, 1 MB | 492 | 246 | — |
+| Impreza | 2016 | FB20 | CVT | not confirmed | **EP5Q201r** | SH7058, 1 MB | 487 | 246 | — |
+| Impreza | 2016 | FB20 | CVT | USA | **EA1U300A** | SH72531, 1.25 MB | 872 | 186 | SUBUDS |
+| Impreza | 2016 | FB20 | MT | USA | **EA1U210C** | SH72531, 1.25 MB | 875 | 186 | SUBUDS |
+| Impreza | 2016 | FB20 | MT | USA | **EA1U300C** | SH72531, 1.25 MB | 872 | 186 | SUBUDS |
+| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0g** | MPC574xR, 1.5 MB | 949 | 229 | SUBUDS |
+| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0h** | MPC574xR, 1.5 MB | 949 | 229 | SUBUDS |
+| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0i** | MPC574xR, 1.5 MB | 949 | 229 | SUBUDS |
+| Impreza | 2017 | FB16 | CVT | not confirmed | **EH3J2B0j** | MPC574xR, 1.5 MB | 949 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2B0M** | MPC574xR, 1.5 MB | 1301 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2B1L** | MPC574xR, 1.5 MB | 1301 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0N** | MPC574xR, 1.5 MB | 1302 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0O** | MPC574xR, 1.5 MB | 1302 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | not confirmed | **XH3J2E0P** | MPC574xR, 1.5 MB | 1302 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | USA | **XH3J2E0B** | MPC574xR, 1.5 MB | 1174 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | CVT | USA | **XH3J2E0D** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | MT | USA | **XH3J2C1A** | MPC574xR, 1.5 MB | 1173 | 229 | SUBUDS |
+| Impreza | 2017 | FB20 | MT | USA | **XH3J2C1C** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J700g** | MPC574xR, 1.5 MB | 949 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J700v** | MPC574xR, 1.5 MB | 934 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900g** | MPC574xR, 1.5 MB | 949 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900i** | MPC574xR, 1.5 MB | 949 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900j** | MPC574xR, 1.5 MB | 949 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900o** | MPC574xR, 1.5 MB | 946 | 234 | SUBUDS |
+| Impreza | 2018 | FB16 | CVT | not confirmed | **EH3J900v** | MPC574xR, 1.5 MB | 934 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J900M** | MPC574xR, 1.5 MB | 1301 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J900Q** | MPC574xR, 1.5 MB | 1256 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3J901L** | MPC574xR, 1.5 MB | 1301 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00N** | MPC574xR, 1.5 MB | 1302 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00O** | MPC574xR, 1.5 MB | 1302 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | not confirmed | **XH3JB00P** | MPC574xR, 1.5 MB | 1302 | 234 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | USA | **XH3J2C0B** | MPC574xR, 1.5 MB | 1174 | 229 | SUBUDS |
+| Impreza | 2018 | FB20 | CVT | USA | **XH3JB00D** | MPC574xR, 1.5 MB | 1156 | 234 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N200g** | MPC574xR, 1.5 MB | 944 | 240 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500g** | MPC574xR, 1.5 MB | 944 | 240 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500i** | MPC574xR, 1.5 MB | 959 | 240 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500j** | MPC574xR, 1.5 MB | 959 | 240 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500o** | MPC574xR, 1.5 MB | 954 | 240 | SUBUDS |
+| Impreza | 2019 | FB16 | CVT | not confirmed | **EH3N500p** | MPC574xR, 1.5 MB | 959 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N500Q** | MPC574xR, 1.5 MB | 1305 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N500W** | MPC574xR, 1.5 MB | 1303 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N501L** | MPC574xR, 1.5 MB | 1291 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800N** | MPC574xR, 1.5 MB | 1309 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800O** | MPC574xR, 1.5 MB | 1309 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | not confirmed | **XH3N800P** | MPC574xR, 1.5 MB | 1309 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | USA | **XH3N800B** | MPC574xR, 1.5 MB | 1172 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | CVT | USA | **XH3N800D** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | MT | USA | **XH3N601A** | MPC574xR, 1.5 MB | 1171 | 240 | SUBUDS |
+| Impreza | 2019 | FB20 | MT | USA | **XH3N601C** | MPC574xR, 1.5 MB | 1153 | 240 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M111L00G** | MPC574xR, 4 MB | 1355 | 270 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M400N00G** | MPC574xR, 4 MB | 1373 | 270 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | not confirmed | **XE1M400P00G** | MPC574xR, 4 MB | 1373 | 270 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | not confirmed | **XHVN051L00G** | MPC574xR, 4 MB | 1216 | 316 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | USA | **XE1M400B00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| Impreza | 2020 | FB20 | CVT | USA | **XE1M400D00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| Impreza | 2020 | FB20 | MT | USA | **XE1M301A00G** | MPC574xR, 4 MB | 1324 | 315 | SUBUDS |
+| Impreza | 2020 | FB20 | MT | USA | **XE1M301C00G** | MPC574xR, 4 MB | 1324 | 315 | SUBUDS |
+| Impreza | 2021 | FB20 | CVT | not confirmed | **XHVR201F00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| Impreza | 2021 | FB20 | CVT | USA | **XE1P400B00G** | MPC574xR, 4 MB | 1332 | 341 | SUBUDS |
+| Impreza | 2021 | FB20 | CVT | USA | **XE1P400D00G** | MPC574xR, 4 MB | 1330 | 341 | SUBUDS |
+| Impreza | 2021 | FB20 | MT | USA | **XE1P101A00G** | MPC574xR, 4 MB | 1311 | 341 | SUBUDS |
+| Impreza | 2021 | FB20 | MT | USA | **XE1P101C00G** | MPC574xR, 4 MB | 1311 | 341 | SUBUDS |
 
 </details>
 
@@ -265,137 +265,137 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| Crosstrek | 2016 | FB20 | CVT | USA | **EA1U300B** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
-| Crosstrek | 2016 | FB20 | CVT | USA | **EM2J100E** | SH72531, 1.25 MB | 761 | 192 | SUBUDS |
-| Crosstrek | 2016 | FB20 | MT | USA | **EA1U300D** | SH72531, 1.25 MB | 848 | 186 | SUBUDS |
-| Crosstrek | 2017 | FB20 | CVT | USA | **EA1Y200B** | SH72531, 1.25 MB | 825 | 186 | SUBUDS |
-| Crosstrek | 2017 | FB20 | MT | USA | **EA1Y200D** | SH72531, 1.25 MB | 825 | 186 | SUBUDS |
-| Crosstrek | 2018 | FB20 | CVT | USA | **XH3J2E0F** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
-| Crosstrek | 2018 | FB20 | MT | USA | **XH3J2C1E** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
-| Crosstrek | 2019 | FB20 | CVT | USA | **XH3N800F** | MPC574xR, 1.5 MB | 1155 | 240 | SUBUDS |
-| Crosstrek | 2019 | FB20 | CVT | USA | **XHVK402A** | MPC574xR, 4 MB | 799 | 277 | SUBUDS |
-| Crosstrek | 2019 | FB20 | MT | USA | **XH3N601E** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
-| Crosstrek | 2020 | FB20 | CVT | USA | **XE1M300F00G** | MPC574xR, 4 MB | 1318 | 315 | SUBUDS |
-| Crosstrek | 2020 | FB20 | CVT | USA | **XHVN103A00G** | MPC574xR, 4 MB | 798 | 316 | SUBUDS |
-| Crosstrek | 2020 | FB20 | MT | USA | **XE1M301E00G** | MPC574xR, 4 MB | 1314 | 315 | SUBUDS |
-| Crosstrek | 2021 | FB20 | CVT | USA | **XE1P101F00G** | MPC574xR, 4 MB | 1309 | 341 | SUBUDS |
-| Crosstrek | 2021 | FB20 | MT | USA | **XE1P101E00G** | MPC574xR, 4 MB | 1305 | 341 | SUBUDS |
-| XV | 2012 | FB16 | 5MT | not confirmed | **EP5GH00e** | SH7058, 1 MB | 604 | 246 | — |
-| XV | 2012 | FB16 | 5MT | not confirmed | **EP5GH00o** | SH7058, 1 MB | 595 | 246 | — |
-| XV | 2012 | FB16 | CVT | not confirmed | **EP5GH00f** | SH7058, 1 MB | 602 | 246 | — |
-| XV | 2012 | FB16 | CVT | not confirmed | **EP5GH00p** | SH7058, 1 MB | 602 | 246 | — |
-| XV | 2012 | FB20 | 6MT | not confirmed | **EP5F301s** | SH7058, 1 MB | 466 | 246 | — |
-| XV | 2012 | FB20 | 6MT | not confirmed | **EP5F302q** | SH7058, 1 MB | 599 | 246 | — |
-| XV | 2012 | FB20 | CVT | not confirmed | **EP5GD01y** | SH7058, 1 MB | 594 | 246 | — |
-| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG00r** | SH7058, 1 MB | 602 | 246 | — |
-| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG00v** | SH7058, 1 MB | 453 | 246 | — |
-| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG01t** | SH7058, 1 MB | 466 | 246 | — |
-| XV | 2012 | FB20 | CVT | not confirmed | **EP5L301T** | SH7058, 1 MB | 608 | 215 | — |
-| XV | 2012 | FB20 | CVT | USA | **EP5F300t** | SH7058, 1 MB | 466 | 246 | — |
-| XV | 2013 | not confirmed | not confirmed | Japan | **EP5I200M** | SH7058, 1 MB | 617 | 215 | — |
-| XV | 2013 | FB16 | 5MT | not confirmed | **EP5ID00o** | SH7058, 1 MB | 614 | 215 | — |
-| XV | 2013 | FB16 | CVT | not confirmed | **EP5ID00p** | SH7058, 1 MB | 608 | 215 | — |
-| XV | 2013 | FB20 | 6MT | not confirmed | **EP5I012q** | SH7058, 1 MB | 604 | 215 | — |
-| XV | 2013 | FB20 | CVT | not confirmed | **EP5GG00x** | SH7058, 1 MB | 446 | 246 | — |
-| XV | 2013 | FB20 | CVT | not confirmed | **EP5GG00z** | SH7058, 1 MB | 466 | 246 | — |
-| XV | 2013 | FB20 | CVT | not confirmed | **EP5IC00r** | SH7058, 1 MB | 621 | 215 | — |
-| XV | 2013 | FB20 | CVT | not confirmed | **EP5L301X** | SH7058, 1 MB | 617 | 215 | — |
-| XV | 2013 | FB20 | CVT | not confirmed | **EP5L301Y** | SH7058, 1 MB | 610 | 215 | — |
-| XV | 2013 | FB20 | CVT | Europe | **EP5G401z** | SH7058, 1 MB | 466 | 246 | — |
-| XV | 2014 | FB16 | 5MT | not confirmed | **EP5L700g** | SH7058, 1 MB | 616 | 215 | — |
-| XV | 2014 | FB16 | CVT | not confirmed | **EP5L700h** | SH7058, 1 MB | 625 | 215 | — |
-| XV | 2014 | FB16 | CVT | not confirmed | **EP5L700j** | SH7058, 1 MB | 605 | 246 | — |
-| XV | 2014 | FB20 | 6MT | not confirmed | **EP5L001o** | SH7058, 1 MB | 467 | 246 | — |
-| XV | 2014 | FB20 | 6MT | not confirmed | **EP5L001q** | SH7058, 1 MB | 624 | 215 | — |
-| XV | 2014 | FB20 | CVT | not confirmed | **EP5L600n** | SH7058, 1 MB | 629 | 215 | — |
-| XV | 2014 | FB20 | CVT | not confirmed | **EP5L601p** | SH7058, 1 MB | 467 | 246 | — |
-| XV | 2014 | FB20 | CVT | not confirmed | **EP5L601r** | SH7058, 1 MB | 621 | 215 | — |
-| XV | 2014 | FB20 | CVT | USA | **EM2F401E** | SH72531, 1.25 MB | 742 | 229 | SUBUDS |
-| XV | 2014 | FB20 | MT | not confirmed | **EP5L001m** | SH7058, 1 MB | 612 | 215 | — |
-| XV | 2014 | FB20 | MT | Europe | **EP5L000p** | SH7058, 1 MB | 467 | 246 | — |
-| XV | 2015 | FB16 | 5MT | not confirmed | **EP5M001g** | SH7058, 1 MB | 616 | 215 | — |
-| XV | 2015 | FB16 | CVT | not confirmed | **EP5L600l** | SH7058, 1 MB | 625 | 215 | — |
-| XV | 2015 | FB16 | CVT | not confirmed | **EP5M101h** | SH7058, 1 MB | 625 | 215 | — |
-| XV | 2015 | FB20 | 6MT | not confirmed | **EA1T301O** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
-| XV | 2015 | FB20 | CVT | not confirmed | **EA1T300G** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| XV | 2015 | FB20 | CVT | not confirmed | **EA1T301M** | SH72531, 1.25 MB | 819 | 186 | SUBUDS |
-| XV | 2015 | FB20 | CVT | not confirmed | **EP5F700v** | SH7058, 1 MB | 453 | 246 | — |
-| XV | 2015 | FB20 | CVT | Japan | **EA1T001K** | SH72531, 1.25 MB | 834 | 186 | SUBUDS |
-| XV | 2015 | FB20 | CVT | USA | **EM2H200E** | SH72531, 1.25 MB | 736 | 192 | SUBUDS |
-| XV | 2015 | FB20 | MT | not confirmed | **EA1T300I** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| XV | 2016 | FB16 | 5MT | not confirmed | **EP5Q210i** | SH7058, 1 MB | 624 | 215 | — |
-| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q500n** | SH7058, 1 MB | 618 | 215 | — |
-| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q501j** | SH7058, 1 MB | 618 | 215 | — |
-| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q501l** | SH7058, 1 MB | 605 | 246 | — |
-| XV | 2016 | FB20 | 6MT | not confirmed | **EP5Q201u** | SH7058, 1 MB | 468 | 246 | — |
-| XV | 2016 | FB20 | CVT | not confirmed | **EA1U230P** | SH72531, 1.25 MB | 812 | 186 | SUBUDS |
-| XV | 2016 | FB20 | CVT | not confirmed | **EP5Q201v** | SH7058, 1 MB | 464 | 246 | — |
-| XV | 2016 | FB20 | CVT | not confirmed | **EP5Q500z** | SH7058, 1 MB | 450 | 246 | — |
-| XV | 2017 | FB20 | 6MT | not confirmed | **EA1Y001O** | SH72531, 1.25 MB | 817 | 186 | SUBUDS |
-| XV | 2017 | FB20 | CVT | not confirmed | **EA1Y001M** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J280k** | MPC574xR, 1.5 MB | 951 | 229 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0k** | MPC574xR, 1.5 MB | 950 | 229 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0l** | MPC574xR, 1.5 MB | 950 | 229 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0m** | MPC574xR, 1.5 MB | 950 | 229 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J700w** | MPC574xR, 1.5 MB | 935 | 234 | SUBUDS |
-| XV | 2018 | FB16 | CVT | not confirmed | **EH3J900w** | MPC574xR, 1.5 MB | 935 | 234 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0S** | MPC574xR, 1.5 MB | 1300 | 229 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0W** | MPC574xR, 1.5 MB | 1278 | 234 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0Y** | MPC574xR, 1.5 MB | 1295 | 234 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B1R** | MPC574xR, 1.5 MB | 1300 | 229 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B2X** | MPC574xR, 1.5 MB | 1209 | 266 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0T** | MPC574xR, 1.5 MB | 1301 | 229 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0U** | MPC574xR, 1.5 MB | 1301 | 229 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0V** | MPC574xR, 1.5 MB | 1301 | 229 | SUBUDS |
-| XV | 2018 | FB20 | CVT | not confirmed | **XH3J901Z** | MPC574xR, 1.5 MB | 1301 | 234 | SUBUDS |
-| XV | 2019 | FB16 | CVT | not confirmed | **EH3N400k** | MPC574xR, 1.5 MB | 945 | 240 | SUBUDS |
-| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500k** | MPC574xR, 1.5 MB | 945 | 240 | SUBUDS |
-| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500l** | MPC574xR, 1.5 MB | 960 | 240 | SUBUDS |
-| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500m** | MPC574xR, 1.5 MB | 960 | 240 | SUBUDS |
-| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500q** | MPC574xR, 1.5 MB | 960 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N500S** | MPC574xR, 1.5 MB | 1307 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N500Y** | MPC574xR, 1.5 MB | 1302 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N501R** | MPC574xR, 1.5 MB | 1291 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N502X** | MPC574xR, 1.5 MB | 1219 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800T** | MPC574xR, 1.5 MB | 1308 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800U** | MPC574xR, 1.5 MB | 1308 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800V** | MPC574xR, 1.5 MB | 1308 | 240 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XHVK702I** | MPC574xR, 4 MB | 1256 | 272 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XHVK702J** | MPC574xR, 4 MB | 1260 | 272 | SUBUDS |
-| XV | 2019 | FB20 | CVT | not confirmed | **XHVN051M00G** | MPC574xR, 4 MB | 1198 | 316 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XE1M111R00G** | MPC574xR, 4 MB | 1335 | 270 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XE1M112X00G** | MPC574xR, 4 MB | 1319 | 270 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XE1M400T00G** | MPC574xR, 4 MB | 1352 | 270 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XE1M400V00G** | MPC574xR, 4 MB | 1358 | 270 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XE1N100k00G** | MPC574xR, 4 MB | 1210 | 338 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XHVK702E** | MPC574xR, 4 MB | 1265 | 272 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XHVK702F** | MPC574xR, 4 MB | 1260 | 272 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XHVN042K00G** | MPC574xR, 4 MB | 1257 | 309 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XHVN051D00G** | MPC574xR, 4 MB | 1198 | 316 | SUBUDS |
-| XV | 2020 | FB20 | CVT | not confirmed | **XHVQ200N00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XE1P101R00G** | MPC574xR, 4 MB | 1326 | 329 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XE1P400T00G** | MPC574xR, 4 MB | 1343 | 329 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XE1P400V00G** | MPC574xR, 4 MB | 1343 | 329 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XHVQ201N00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XHVR103K00G** | MPC574xR, 4 MB | 1253 | 332 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XHVR103N00G** | MPC574xR, 4 MB | 1249 | 332 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XHVR201H00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| XV | 2021 | FB20 | CVT | not confirmed | **XHVR201P00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| XV (GT7) / Impreza Sport | 2018 | FB20 | CVT | Malaysia | **XH3J900Z** | MPC574xR, 1.5 MB | 1323 | 234 | SUBUDS |
-| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5I200B** | SH7058, 1 MB | 630 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00B** | SH7058, 1 MB | 616 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00D** | SH7058, 1 MB | 614 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800A** | SH7058, 1 MB | 609 | 215 | — |
-| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800C** | SH7058, 1 MB | 607 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L000B** | SH7058, 1 MB | 611 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L001B** | SH7058, 1 MB | 611 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301B** | SH7058, 1 MB | 618 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301D** | SH7058, 1 MB | 616 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300A** | SH7058, 1 MB | 619 | 215 | — |
-| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300C** | SH7058, 1 MB | 617 | 215 | — |
-| XV / Crosstrek | 2015 | FB20 | CVT | USA | **EA1T600B** | SH72531, 1.25 MB | 836 | 186 | SUBUDS |
-| XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T300D** | SH72531, 1.25 MB | 830 | 186 | SUBUDS |
-| XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T600D** | SH72531, 1.25 MB | 835 | 186 | SUBUDS |
+| Crosstrek | 2016 | FB20 | CVT | USA | **EA1U300B** | SH72531, 1.25 MB | 872 | 186 | SUBUDS |
+| Crosstrek | 2016 | FB20 | CVT | USA | **EM2J100E** | SH72531, 1.25 MB | 785 | 192 | SUBUDS |
+| Crosstrek | 2016 | FB20 | MT | USA | **EA1U300D** | SH72531, 1.25 MB | 872 | 186 | SUBUDS |
+| Crosstrek | 2017 | FB20 | CVT | USA | **EA1Y200B** | SH72531, 1.25 MB | 840 | 186 | SUBUDS |
+| Crosstrek | 2017 | FB20 | MT | USA | **EA1Y200D** | SH72531, 1.25 MB | 840 | 186 | SUBUDS |
+| Crosstrek | 2018 | FB20 | CVT | USA | **XH3J2E0F** | MPC574xR, 1.5 MB | 1174 | 229 | SUBUDS |
+| Crosstrek | 2018 | FB20 | MT | USA | **XH3J2C1E** | MPC574xR, 1.5 MB | 1173 | 229 | SUBUDS |
+| Crosstrek | 2019 | FB20 | CVT | USA | **XH3N800F** | MPC574xR, 1.5 MB | 1172 | 240 | SUBUDS |
+| Crosstrek | 2019 | FB20 | CVT | USA | **XHVK402A** | MPC574xR, 4 MB | 797 | 277 | SUBUDS |
+| Crosstrek | 2019 | FB20 | MT | USA | **XH3N601E** | MPC574xR, 1.5 MB | 1171 | 240 | SUBUDS |
+| Crosstrek | 2020 | FB20 | CVT | USA | **XE1M300F00G** | MPC574xR, 4 MB | 1339 | 315 | SUBUDS |
+| Crosstrek | 2020 | FB20 | CVT | USA | **XHVN103A00G** | MPC574xR, 4 MB | 796 | 316 | SUBUDS |
+| Crosstrek | 2020 | FB20 | MT | USA | **XE1M301E00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| Crosstrek | 2021 | FB20 | CVT | USA | **XE1P101F00G** | MPC574xR, 4 MB | 1326 | 341 | SUBUDS |
+| Crosstrek | 2021 | FB20 | MT | USA | **XE1P101E00G** | MPC574xR, 4 MB | 1330 | 341 | SUBUDS |
+| XV | 2012 | FB16 | 5MT | not confirmed | **EP5GH00e** | SH7058, 1 MB | 624 | 246 | — |
+| XV | 2012 | FB16 | 5MT | not confirmed | **EP5GH00o** | SH7058, 1 MB | 616 | 246 | — |
+| XV | 2012 | FB16 | CVT | not confirmed | **EP5GH00f** | SH7058, 1 MB | 624 | 246 | — |
+| XV | 2012 | FB16 | CVT | not confirmed | **EP5GH00p** | SH7058, 1 MB | 623 | 246 | — |
+| XV | 2012 | FB20 | 6MT | not confirmed | **EP5F301s** | SH7058, 1 MB | 487 | 246 | — |
+| XV | 2012 | FB20 | 6MT | not confirmed | **EP5F302q** | SH7058, 1 MB | 622 | 246 | — |
+| XV | 2012 | FB20 | CVT | not confirmed | **EP5GD01y** | SH7058, 1 MB | 617 | 246 | — |
+| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG00r** | SH7058, 1 MB | 623 | 246 | — |
+| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG00v** | SH7058, 1 MB | 474 | 246 | — |
+| XV | 2012 | FB20 | CVT | not confirmed | **EP5GG01t** | SH7058, 1 MB | 487 | 246 | — |
+| XV | 2012 | FB20 | CVT | not confirmed | **EP5L301T** | SH7058, 1 MB | 630 | 215 | — |
+| XV | 2012 | FB20 | CVT | USA | **EP5F300t** | SH7058, 1 MB | 487 | 246 | — |
+| XV | 2013 | not confirmed | not confirmed | Japan | **EP5I200M** | SH7058, 1 MB | 650 | 215 | — |
+| XV | 2013 | FB16 | 5MT | not confirmed | **EP5ID00o** | SH7058, 1 MB | 633 | 215 | — |
+| XV | 2013 | FB16 | CVT | not confirmed | **EP5ID00p** | SH7058, 1 MB | 629 | 215 | — |
+| XV | 2013 | FB20 | 6MT | not confirmed | **EP5I012q** | SH7058, 1 MB | 625 | 215 | — |
+| XV | 2013 | FB20 | CVT | not confirmed | **EP5GG00x** | SH7058, 1 MB | 467 | 246 | — |
+| XV | 2013 | FB20 | CVT | not confirmed | **EP5GG00z** | SH7058, 1 MB | 487 | 246 | — |
+| XV | 2013 | FB20 | CVT | not confirmed | **EP5IC00r** | SH7058, 1 MB | 644 | 215 | — |
+| XV | 2013 | FB20 | CVT | not confirmed | **EP5L301X** | SH7058, 1 MB | 638 | 215 | — |
+| XV | 2013 | FB20 | CVT | not confirmed | **EP5L301Y** | SH7058, 1 MB | 632 | 215 | — |
+| XV | 2013 | FB20 | CVT | Europe | **EP5G401z** | SH7058, 1 MB | 487 | 246 | — |
+| XV | 2014 | FB16 | 5MT | not confirmed | **EP5L700g** | SH7058, 1 MB | 648 | 215 | — |
+| XV | 2014 | FB16 | CVT | not confirmed | **EP5L700h** | SH7058, 1 MB | 657 | 215 | — |
+| XV | 2014 | FB16 | CVT | not confirmed | **EP5L700j** | SH7058, 1 MB | 637 | 246 | — |
+| XV | 2014 | FB20 | 6MT | not confirmed | **EP5L001o** | SH7058, 1 MB | 502 | 246 | — |
+| XV | 2014 | FB20 | 6MT | not confirmed | **EP5L001q** | SH7058, 1 MB | 642 | 215 | — |
+| XV | 2014 | FB20 | CVT | not confirmed | **EP5L600n** | SH7058, 1 MB | 661 | 215 | — |
+| XV | 2014 | FB20 | CVT | not confirmed | **EP5L601p** | SH7058, 1 MB | 502 | 246 | — |
+| XV | 2014 | FB20 | CVT | not confirmed | **EP5L601r** | SH7058, 1 MB | 639 | 215 | — |
+| XV | 2014 | FB20 | CVT | USA | **EM2F401E** | SH72531, 1.25 MB | 760 | 229 | SUBUDS |
+| XV | 2014 | FB20 | MT | not confirmed | **EP5L001m** | SH7058, 1 MB | 644 | 215 | — |
+| XV | 2014 | FB20 | MT | Europe | **EP5L000p** | SH7058, 1 MB | 502 | 246 | — |
+| XV | 2015 | FB16 | 5MT | not confirmed | **EP5M001g** | SH7058, 1 MB | 648 | 215 | — |
+| XV | 2015 | FB16 | CVT | not confirmed | **EP5L600l** | SH7058, 1 MB | 657 | 215 | — |
+| XV | 2015 | FB16 | CVT | not confirmed | **EP5M101h** | SH7058, 1 MB | 657 | 215 | — |
+| XV | 2015 | FB20 | 6MT | not confirmed | **EA1T301O** | SH72531, 1.25 MB | 839 | 186 | SUBUDS |
+| XV | 2015 | FB20 | CVT | not confirmed | **EA1T300G** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| XV | 2015 | FB20 | CVT | not confirmed | **EA1T301M** | SH72531, 1.25 MB | 839 | 186 | SUBUDS |
+| XV | 2015 | FB20 | CVT | not confirmed | **EP5F700v** | SH7058, 1 MB | 474 | 246 | — |
+| XV | 2015 | FB20 | CVT | Japan | **EA1T001K** | SH72531, 1.25 MB | 854 | 186 | SUBUDS |
+| XV | 2015 | FB20 | CVT | USA | **EM2H200E** | SH72531, 1.25 MB | 759 | 192 | SUBUDS |
+| XV | 2015 | FB20 | MT | not confirmed | **EA1T300I** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| XV | 2016 | FB16 | 5MT | not confirmed | **EP5Q210i** | SH7058, 1 MB | 656 | 215 | — |
+| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q500n** | SH7058, 1 MB | 650 | 215 | — |
+| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q501j** | SH7058, 1 MB | 650 | 215 | — |
+| XV | 2016 | FB16 | CVT | not confirmed | **EP5Q501l** | SH7058, 1 MB | 637 | 246 | — |
+| XV | 2016 | FB20 | 6MT | not confirmed | **EP5Q201u** | SH7058, 1 MB | 503 | 246 | — |
+| XV | 2016 | FB20 | CVT | not confirmed | **EA1U230P** | SH72531, 1.25 MB | 840 | 186 | SUBUDS |
+| XV | 2016 | FB20 | CVT | not confirmed | **EP5Q201v** | SH7058, 1 MB | 494 | 246 | — |
+| XV | 2016 | FB20 | CVT | not confirmed | **EP5Q500z** | SH7058, 1 MB | 471 | 246 | — |
+| XV | 2017 | FB20 | 6MT | not confirmed | **EA1Y001O** | SH72531, 1.25 MB | 837 | 186 | SUBUDS |
+| XV | 2017 | FB20 | CVT | not confirmed | **EA1Y001M** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J280k** | MPC574xR, 1.5 MB | 968 | 229 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0k** | MPC574xR, 1.5 MB | 967 | 229 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0l** | MPC574xR, 1.5 MB | 967 | 229 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J2B0m** | MPC574xR, 1.5 MB | 967 | 229 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J700w** | MPC574xR, 1.5 MB | 952 | 234 | SUBUDS |
+| XV | 2018 | FB16 | CVT | not confirmed | **EH3J900w** | MPC574xR, 1.5 MB | 952 | 234 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0S** | MPC574xR, 1.5 MB | 1319 | 229 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0W** | MPC574xR, 1.5 MB | 1296 | 234 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B0Y** | MPC574xR, 1.5 MB | 1316 | 234 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B1R** | MPC574xR, 1.5 MB | 1319 | 229 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2B2X** | MPC574xR, 1.5 MB | 1227 | 266 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0T** | MPC574xR, 1.5 MB | 1320 | 229 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0U** | MPC574xR, 1.5 MB | 1320 | 229 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J2E0V** | MPC574xR, 1.5 MB | 1320 | 229 | SUBUDS |
+| XV | 2018 | FB20 | CVT | not confirmed | **XH3J901Z** | MPC574xR, 1.5 MB | 1320 | 234 | SUBUDS |
+| XV | 2019 | FB16 | CVT | not confirmed | **EH3N400k** | MPC574xR, 1.5 MB | 962 | 240 | SUBUDS |
+| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500k** | MPC574xR, 1.5 MB | 962 | 240 | SUBUDS |
+| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500l** | MPC574xR, 1.5 MB | 977 | 240 | SUBUDS |
+| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500m** | MPC574xR, 1.5 MB | 977 | 240 | SUBUDS |
+| XV | 2019 | FB16 | CVT | not confirmed | **EH3N500q** | MPC574xR, 1.5 MB | 977 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N500S** | MPC574xR, 1.5 MB | 1326 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N500Y** | MPC574xR, 1.5 MB | 1323 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N501R** | MPC574xR, 1.5 MB | 1309 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N502X** | MPC574xR, 1.5 MB | 1237 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800T** | MPC574xR, 1.5 MB | 1327 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800U** | MPC574xR, 1.5 MB | 1327 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XH3N800V** | MPC574xR, 1.5 MB | 1327 | 240 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XHVK702I** | MPC574xR, 4 MB | 1273 | 272 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XHVK702J** | MPC574xR, 4 MB | 1277 | 272 | SUBUDS |
+| XV | 2019 | FB20 | CVT | not confirmed | **XHVN051M00G** | MPC574xR, 4 MB | 1216 | 316 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XE1M111R00G** | MPC574xR, 4 MB | 1355 | 270 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XE1M112X00G** | MPC574xR, 4 MB | 1341 | 270 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XE1M400T00G** | MPC574xR, 4 MB | 1373 | 270 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XE1M400V00G** | MPC574xR, 4 MB | 1379 | 270 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XE1N100k00G** | MPC574xR, 4 MB | 1233 | 338 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XHVK702E** | MPC574xR, 4 MB | 1282 | 272 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XHVK702F** | MPC574xR, 4 MB | 1277 | 272 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XHVN042K00G** | MPC574xR, 4 MB | 1274 | 309 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XHVN051D00G** | MPC574xR, 4 MB | 1216 | 316 | SUBUDS |
+| XV | 2020 | FB20 | CVT | not confirmed | **XHVQ200N00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XE1P101R00G** | MPC574xR, 4 MB | 1345 | 329 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XE1P400T00G** | MPC574xR, 4 MB | 1363 | 329 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XE1P400V00G** | MPC574xR, 4 MB | 1363 | 329 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XHVQ201N00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XHVR103K00G** | MPC574xR, 4 MB | 1268 | 332 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XHVR103N00G** | MPC574xR, 4 MB | 1264 | 332 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XHVR201H00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| XV | 2021 | FB20 | CVT | not confirmed | **XHVR201P00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| XV (GT7) / Impreza Sport | 2018 | FB20 | CVT | Malaysia | **XH3J900Z** | MPC574xR, 1.5 MB | 1342 | 234 | SUBUDS |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5I200B** | SH7058, 1 MB | 651 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00B** | SH7058, 1 MB | 637 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | CVT | USA | **EP5IA00D** | SH7058, 1 MB | 635 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800A** | SH7058, 1 MB | 630 | 215 | — |
+| XV / Crosstrek | 2013 | FB20 | MT | USA | **EP5I800C** | SH7058, 1 MB | 628 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L000B** | SH7058, 1 MB | 643 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L001B** | SH7058, 1 MB | 643 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301B** | SH7058, 1 MB | 646 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | CVT | USA | **EP5L301D** | SH7058, 1 MB | 644 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300A** | SH7058, 1 MB | 651 | 215 | — |
+| XV / Crosstrek | 2014 | FB20 | MT | USA | **EP5L300C** | SH7058, 1 MB | 649 | 215 | — |
+| XV / Crosstrek | 2015 | FB20 | CVT | USA | **EA1T600B** | SH72531, 1.25 MB | 861 | 186 | SUBUDS |
+| XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T300D** | SH72531, 1.25 MB | 854 | 186 | SUBUDS |
+| XV / Crosstrek | 2015 | FB20 | MT | USA | **EA1T600D** | SH72531, 1.25 MB | 858 | 186 | SUBUDS |
 
 </details>
 
@@ -404,124 +404,124 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| Forester | 2011 | not confirmed | not confirmed | not confirmed | **EP5D202X** | SH7058, 1 MB | 423 | 240 | — |
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700T** | SH7058, 1 MB | 424 | 240 | — |
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700V** | SH7058, 1 MB | 423 | 240 | — |
-| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5DB00J** | SH7058, 1 MB | 429 | 240 | — |
-| Forester | 2011 | FB20 | AT | Europe | **EP5F400c** | SH7058, 1 MB | 524 | 242 | — |
-| Forester | 2011 | FB20 | MT | Japan | **EP5D003Q** | SH7058, 1 MB | 519 | 240 | — |
-| Forester | 2011 | FB20 | MT | USA | **EP5D202A** | SH7058, 1 MB | 516 | 240 | — |
-| Forester | 2011 | FB25 | 4AT | not confirmed | **EP5DB00H** | SH7058, 1 MB | 416 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5D201D** | SH7058, 1 MB | 510 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5D202B** | SH7058, 1 MB | 516 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5D402D** | SH7058, 1 MB | 540 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5D600B** | SH7058, 1 MB | 528 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5DB00B** | SH7058, 1 MB | 522 | 240 | — |
-| Forester | 2011 | FB25 | AT | USA | **EP5DB00D** | SH7058, 1 MB | 526 | 240 | — |
-| Forester | 2011 | FB25 | MT | USA | **EP5D400C** | SH7058, 1 MB | 534 | 240 | — |
-| Forester | 2011 | FB25 | MT | USA | **EP5DA00A** | SH7058, 1 MB | 534 | 240 | — |
-| Forester | 2011 | FB25 | MT | USA | **EP5DA00C** | SH7058, 1 MB | 534 | 240 | — |
-| Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00j** | SH7058, 1 MB | 582 | 242 | — |
-| Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00n** | SH7058, 1 MB | 584 | 242 | — |
-| Forester | 2012 | FB25 | not confirmed | not confirmed | **EP5F101h** | SH7058, 1 MB | 525 | 242 | — |
-| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00h** | SH7058, 1 MB | 522 | 242 | — |
-| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00k** | SH7058, 1 MB | 522 | 242 | — |
-| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00l** | SH7058, 1 MB | 522 | 242 | — |
-| Forester | 2012 | FB25 | AT | USA | **EP5G211b** | SH7058, 1 MB | 541 | 242 | — |
-| Forester | 2012 | FB25 | AT | USA | **EP5G300b** | SH7058, 1 MB | 534 | 242 | — |
-| Forester | 2012 | FB25 | AT | USA | **EP5GC00b** | SH7058, 1 MB | 523 | 242 | — |
-| Forester | 2012 | FB25 | AT | USA | **EP5GC00d** | SH7058, 1 MB | 538 | 242 | — |
-| Forester | 2012 | FB25 | MT | Australia | **EP5D202N** | SH7058, 1 MB | 414 | 240 | — |
-| Forester | 2012 | FB25 | MT | USA | **EP5G211a** | SH7058, 1 MB | 535 | 242 | — |
-| Forester | 2012 | FB25 | MT | USA | **EP5G900a** | SH7058, 1 MB | 535 | 242 | — |
-| Forester | 2012 | FB25 | MT | USA | **EP5G900c** | SH7058, 1 MB | 526 | 242 | — |
-| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M201V** | SH72531, 1.25 MB | 794 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M202G** | SH72531, 1.25 MB | 794 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M203I** | SH72531, 1.25 MB | 794 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220K** | SH72531, 1.25 MB | 809 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220X** | SH72531, 1.25 MB | 801 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | AT | Europe | **EP5D700X** | SH7058, 1 MB | 487 | 240 | — |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202H** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202L** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M220Z** | SH72531, 1.25 MB | 805 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M221J** | SH72531, 1.25 MB | 806 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230W** | SH72531, 1.25 MB | 792 | 205 | SUBUDS |
-| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230Y** | SH72531, 1.25 MB | 803 | 205 | SUBUDS |
-| Forester | 2013 | FB25 | AT | USA | **EP5H200b** | SH7058, 1 MB | 542 | 208 | — |
-| Forester | 2013 | FB25 | AT | USA | **EP5H500b** | SH7058, 1 MB | 541 | 208 | — |
-| Forester | 2013 | FB25 | AT | USA | **EP5H500d** | SH7058, 1 MB | 529 | 208 | — |
-| Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230T** | SH72531, 1.25 MB | 792 | 205 | SUBUDS |
-| Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230U** | SH72531, 1.25 MB | 804 | 205 | SUBUDS |
-| Forester | 2013 | FB25 | MT | USA | **EP5H200a** | SH7058, 1 MB | 540 | 208 | — |
-| Forester | 2013 | FB25 | MT | USA | **EP5H500a** | SH7058, 1 MB | 524 | 208 | — |
-| Forester | 2013 | FB25 | MT | USA | **EP5H500c** | SH7058, 1 MB | 523 | 208 | — |
-| Forester | 2014 | FB20 | 6MT | not confirmed | **EA1M801I** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
-| Forester | 2014 | FB20 | CVT | not confirmed | **EA1M801J** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
-| Forester | 2014 | FB20 | CVT | not confirmed | **EA1M810W** | SH72531, 1.25 MB | 808 | 213 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220F** | SH72531, 1.25 MB | 809 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220N** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220P** | SH72531, 1.25 MB | 793 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M810T** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | USA | **EA1M500B** | SH72531, 1.25 MB | 813 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | USA | **EA1M511B** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | CVT | USA | **EA1M511D** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | MT | USA | **EA1M511A** | SH72531, 1.25 MB | 813 | 205 | SUBUDS |
-| Forester | 2014 | FB25 | MT | USA | **EA1M511C** | SH72531, 1.25 MB | 808 | 205 | SUBUDS |
-| Forester | 2015 | FB20 | CVT | not confirmed | **EA1M910Z** | SH72531, 1.25 MB | 806 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | CVT | USA | **EA1M701B** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | CVT | USA | **EA1M811B** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | CVT | USA | **EA1M811D** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | MT | USA | **EA1M701A** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | MT | USA | **EA1M702A** | SH72531, 1.25 MB | 823 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | MT | USA | **EA1M811A** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
-| Forester | 2015 | FB25 | MT | USA | **EA1M811C** | SH72531, 1.25 MB | 799 | 213 | SUBUDS |
-| Forester | 2016 | FB20 | 6MT | not confirmed | **EA1W401p** | SH72531, 1.25 MB | 833 | 213 | SUBUDS |
-| Forester | 2016 | FB20 | CVT | not confirmed | **EA1W401q** | SH72531, 1.25 MB | 725 | 213 | SUBUDS |
-| Forester | 2016 | FB20 | CVT | Malaysia | **EA1W310j** | SH72531, 1.25 MB | 831 | 205 | SUBUDS |
-| Forester | 2016 | FB25 | CVT | not confirmed | **EB4J400U** | SH72531, 1.25 MB | 854 | 244 | SUBUDS |
-| Forester | 2016 | FB25 | CVT | not confirmed | **EB4J500U** | SH72531, 1.25 MB | 854 | 244 | SUBUDS |
-| Forester | 2016 | FB25 | CVT | USA | **EA1T500V** | SH72531, 1.25 MB | 824 | 186 | SUBUDS |
-| Forester | 2016 | FB25 | CVT | USA | **EA1T500X** | SH72531, 1.25 MB | 835 | 186 | SUBUDS |
-| Forester | 2016 | FB25 | MT | USA | **EA1T500U** | SH72531, 1.25 MB | 824 | 186 | SUBUDS |
-| Forester | 2016 | FB25 | MT | USA | **EA1T500W** | SH72531, 1.25 MB | 855 | 186 | SUBUDS |
-| Forester | 2017 | FB25 | CVT | Canada | **EB4J340S** | SH72531, 1.25 MB | 830 | 244 | SUBUDS |
-| Forester | 2017 | FB25 | CVT | USA | **EB4J321R** | SH72531, 1.25 MB | 828 | 244 | SUBUDS |
-| Forester | 2017 | FB25 | CVT | USA | **EB4J340R** | SH72531, 1.25 MB | 830 | 244 | SUBUDS |
-| Forester | 2017 | FB25 | MT | Canada | **EB4L100X** | SH72531, 1.25 MB | 823 | 244 | SUBUDS |
-| Forester | 2017 | FB25 | MT | USA | **EB4L100W** | SH72531, 1.25 MB | 823 | 244 | SUBUDS |
-| Forester | 2018 | FB20 | 6MT | not confirmed | **EA1W601d** | SH72531, 1.25 MB | 836 | 213 | SUBUDS |
-| Forester | 2018 | FB20 | CVT | not confirmed | **EA1W601e** | SH72531, 1.25 MB | 836 | 213 | SUBUDS |
-| Forester | 2018 | FB25 | CVT | not confirmed | **EB4P030U** | SH72531, 1.25 MB | 855 | 244 | SUBUDS |
-| Forester | 2018 | FB25 | CVT | USA | **EB4S200R** | SH72531, 1.25 MB | 835 | 244 | SUBUDS |
-| Forester | 2018 | FB25 | MT | USA | **EB4P020W** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M302t** | MPC574xR, 1.5 MB | 1211 | 234 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M400u** | MPC574xR, 1.5 MB | 1211 | 234 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M400v** | MPC574xR, 1.5 MB | 1205 | 234 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XHVK702S** | MPC574xR, 4 MB | 1256 | 272 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XHVK702T** | MPC574xR, 4 MB | 1260 | 272 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300A** | MPC574xR, 1.5 MB | 701 | 232 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300B** | MPC574xR, 1.5 MB | 701 | 232 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300D** | MPC574xR, 1.5 MB | 702 | 232 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L301E** | MPC574xR, 1.5 MB | 702 | 232 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L301F** | MPC574xR, 1.5 MB | 701 | 232 | SUBUDS |
-| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L400C** | MPC574xR, 1.5 MB | 700 | 232 | SUBUDS |
-| Forester | 2019 | FB25 | CVT | GDM | **XE1F500D** | MPC574xR, 4 MB | 1295 | 263 | SUBUDS |
-| Forester | 2019 | FB25 | CVT | GDM | **XE1F500E** | MPC574xR, 4 MB | 1294 | 263 | SUBUDS |
-| Forester | 2019 | FB25 | CVT | GDM | **XE1F600B** | MPC574xR, 4 MB | 1299 | 263 | SUBUDS |
-| Forester | 2019 | FB25 | CVT | GDM | **XE1F700G** | MPC574xR, 4 MB | 1293 | 263 | SUBUDS |
-| Forester | 2019 | FB25 | CVT | USA | **XE1F501A** | MPC574xR, 4 MB | 1261 | 263 | SUBUDS |
-| Forester | 2020 | FB20 | CVT | not confirmed | **XHVN042U00G** | MPC574xR, 4 MB | 1257 | 309 | SUBUDS |
-| Forester | 2020 | FB20 | CVT | not confirmed | **XHVN051X00G** | MPC574xR, 4 MB | 1198 | 316 | SUBUDS |
-| Forester | 2020 | FB25 | CVT | USA | **XE1M301a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
-| Forester | 2020 | FB25 | CVT | USA | **XE1M501a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XE1N100h00G** | MPC574xR, 4 MB | 1206 | 338 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XH3S002t00G** | MPC574xR, 1.5 MB | 1205 | 330 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XHVQ201S00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR103U00G** | MPC574xR, 4 MB | 1253 | 332 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR103V00G** | MPC574xR, 4 MB | 1253 | 332 | SUBUDS |
-| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR201R00G** | MPC574xR, 4 MB | 1194 | 341 | SUBUDS |
-| Forester | 2021 | FB25 | CVT | USA | **XE1P101a00G** | MPC574xR, 4 MB | 1256 | 341 | SUBUDS |
-| Forester | not confirmed | FB25 | CVT | Europe | **EB4J320T** | SH72531, 1.25 MB | 849 | 244 | SUBUDS |
+| Forester | 2011 | not confirmed | not confirmed | not confirmed | **EP5D202X** | SH7058, 1 MB | 444 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700T** | SH7058, 1 MB | 445 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5D700V** | SH7058, 1 MB | 444 | 240 | — |
+| Forester | 2011 | FB20 | 4AT | not confirmed | **EP5DB00J** | SH7058, 1 MB | 450 | 240 | — |
+| Forester | 2011 | FB20 | AT | Europe | **EP5F400c** | SH7058, 1 MB | 545 | 242 | — |
+| Forester | 2011 | FB20 | MT | Japan | **EP5D003Q** | SH7058, 1 MB | 540 | 240 | — |
+| Forester | 2011 | FB20 | MT | USA | **EP5D202A** | SH7058, 1 MB | 537 | 240 | — |
+| Forester | 2011 | FB25 | 4AT | not confirmed | **EP5DB00H** | SH7058, 1 MB | 437 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D201D** | SH7058, 1 MB | 531 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D202B** | SH7058, 1 MB | 537 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D402D** | SH7058, 1 MB | 561 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5D600B** | SH7058, 1 MB | 549 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5DB00B** | SH7058, 1 MB | 540 | 240 | — |
+| Forester | 2011 | FB25 | AT | USA | **EP5DB00D** | SH7058, 1 MB | 547 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5D400C** | SH7058, 1 MB | 555 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5DA00A** | SH7058, 1 MB | 555 | 240 | — |
+| Forester | 2011 | FB25 | MT | USA | **EP5DA00C** | SH7058, 1 MB | 555 | 240 | — |
+| Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00j** | SH7058, 1 MB | 603 | 242 | — |
+| Forester | 2012 | FB20 | 4AT | not confirmed | **EP5GC00n** | SH7058, 1 MB | 605 | 242 | — |
+| Forester | 2012 | FB25 | not confirmed | not confirmed | **EP5F101h** | SH7058, 1 MB | 546 | 242 | — |
+| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00h** | SH7058, 1 MB | 543 | 242 | — |
+| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00k** | SH7058, 1 MB | 543 | 242 | — |
+| Forester | 2012 | FB25 | 4AT | not confirmed | **EP5GC00l** | SH7058, 1 MB | 543 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5G211b** | SH7058, 1 MB | 562 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5G300b** | SH7058, 1 MB | 555 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5GC00b** | SH7058, 1 MB | 544 | 242 | — |
+| Forester | 2012 | FB25 | AT | USA | **EP5GC00d** | SH7058, 1 MB | 559 | 242 | — |
+| Forester | 2012 | FB25 | MT | Australia | **EP5D202N** | SH7058, 1 MB | 435 | 240 | — |
+| Forester | 2012 | FB25 | MT | USA | **EP5G211a** | SH7058, 1 MB | 556 | 242 | — |
+| Forester | 2012 | FB25 | MT | USA | **EP5G900a** | SH7058, 1 MB | 556 | 242 | — |
+| Forester | 2012 | FB25 | MT | USA | **EP5G900c** | SH7058, 1 MB | 547 | 242 | — |
+| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M201V** | SH72531, 1.25 MB | 812 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M202G** | SH72531, 1.25 MB | 812 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M203I** | SH72531, 1.25 MB | 812 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220K** | SH72531, 1.25 MB | 829 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | 6MT | not confirmed | **EA1M220X** | SH72531, 1.25 MB | 821 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | AT | Europe | **EP5D700X** | SH7058, 1 MB | 504 | 240 | — |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202H** | SH72531, 1.25 MB | 815 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M202L** | SH72531, 1.25 MB | 815 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M220Z** | SH72531, 1.25 MB | 825 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M221J** | SH72531, 1.25 MB | 826 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230W** | SH72531, 1.25 MB | 810 | 205 | SUBUDS |
+| Forester | 2013 | FB20 | CVT | not confirmed | **EA1M230Y** | SH72531, 1.25 MB | 823 | 205 | SUBUDS |
+| Forester | 2013 | FB25 | AT | USA | **EP5H200b** | SH7058, 1 MB | 563 | 208 | — |
+| Forester | 2013 | FB25 | AT | USA | **EP5H500b** | SH7058, 1 MB | 562 | 208 | — |
+| Forester | 2013 | FB25 | AT | USA | **EP5H500d** | SH7058, 1 MB | 550 | 208 | — |
+| Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230T** | SH72531, 1.25 MB | 810 | 205 | SUBUDS |
+| Forester | 2013 | FB25 | CVT | not confirmed | **EA1M230U** | SH72531, 1.25 MB | 824 | 205 | SUBUDS |
+| Forester | 2013 | FB25 | MT | USA | **EP5H200a** | SH7058, 1 MB | 561 | 208 | — |
+| Forester | 2013 | FB25 | MT | USA | **EP5H500a** | SH7058, 1 MB | 545 | 208 | — |
+| Forester | 2013 | FB25 | MT | USA | **EP5H500c** | SH7058, 1 MB | 543 | 208 | — |
+| Forester | 2014 | FB20 | 6MT | not confirmed | **EA1M801I** | SH72531, 1.25 MB | 827 | 213 | SUBUDS |
+| Forester | 2014 | FB20 | CVT | not confirmed | **EA1M801J** | SH72531, 1.25 MB | 827 | 213 | SUBUDS |
+| Forester | 2014 | FB20 | CVT | not confirmed | **EA1M810W** | SH72531, 1.25 MB | 828 | 213 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220F** | SH72531, 1.25 MB | 829 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220N** | SH72531, 1.25 MB | 828 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M220P** | SH72531, 1.25 MB | 813 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | not confirmed | **EA1M810T** | SH72531, 1.25 MB | 827 | 213 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | USA | **EA1M500B** | SH72531, 1.25 MB | 833 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | USA | **EA1M511B** | SH72531, 1.25 MB | 828 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | CVT | USA | **EA1M511D** | SH72531, 1.25 MB | 828 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | MT | USA | **EA1M511A** | SH72531, 1.25 MB | 838 | 205 | SUBUDS |
+| Forester | 2014 | FB25 | MT | USA | **EA1M511C** | SH72531, 1.25 MB | 833 | 205 | SUBUDS |
+| Forester | 2015 | FB20 | CVT | not confirmed | **EA1M910Z** | SH72531, 1.25 MB | 826 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | CVT | USA | **EA1M701B** | SH72531, 1.25 MB | 848 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | CVT | USA | **EA1M811B** | SH72531, 1.25 MB | 821 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | CVT | USA | **EA1M811D** | SH72531, 1.25 MB | 821 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M701A** | SH72531, 1.25 MB | 853 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M702A** | SH72531, 1.25 MB | 853 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M811A** | SH72531, 1.25 MB | 826 | 213 | SUBUDS |
+| Forester | 2015 | FB25 | MT | USA | **EA1M811C** | SH72531, 1.25 MB | 826 | 213 | SUBUDS |
+| Forester | 2016 | FB20 | 6MT | not confirmed | **EA1W401p** | SH72531, 1.25 MB | 850 | 213 | SUBUDS |
+| Forester | 2016 | FB20 | CVT | not confirmed | **EA1W401q** | SH72531, 1.25 MB | 777 | 213 | SUBUDS |
+| Forester | 2016 | FB20 | CVT | Malaysia | **EA1W310j** | SH72531, 1.25 MB | 848 | 205 | SUBUDS |
+| Forester | 2016 | FB25 | CVT | not confirmed | **EB4J400U** | SH72531, 1.25 MB | 877 | 244 | SUBUDS |
+| Forester | 2016 | FB25 | CVT | not confirmed | **EB4J500U** | SH72531, 1.25 MB | 877 | 244 | SUBUDS |
+| Forester | 2016 | FB25 | CVT | USA | **EA1T500V** | SH72531, 1.25 MB | 849 | 186 | SUBUDS |
+| Forester | 2016 | FB25 | CVT | USA | **EA1T500X** | SH72531, 1.25 MB | 859 | 186 | SUBUDS |
+| Forester | 2016 | FB25 | MT | USA | **EA1T500U** | SH72531, 1.25 MB | 854 | 186 | SUBUDS |
+| Forester | 2016 | FB25 | MT | USA | **EA1T500W** | SH72531, 1.25 MB | 880 | 186 | SUBUDS |
+| Forester | 2017 | FB25 | CVT | Canada | **EB4J340S** | SH72531, 1.25 MB | 856 | 244 | SUBUDS |
+| Forester | 2017 | FB25 | CVT | USA | **EB4J321R** | SH72531, 1.25 MB | 853 | 244 | SUBUDS |
+| Forester | 2017 | FB25 | CVT | USA | **EB4J340R** | SH72531, 1.25 MB | 856 | 244 | SUBUDS |
+| Forester | 2017 | FB25 | MT | Canada | **EB4L100X** | SH72531, 1.25 MB | 845 | 244 | SUBUDS |
+| Forester | 2017 | FB25 | MT | USA | **EB4L100W** | SH72531, 1.25 MB | 845 | 244 | SUBUDS |
+| Forester | 2018 | FB20 | 6MT | not confirmed | **EA1W601d** | SH72531, 1.25 MB | 851 | 213 | SUBUDS |
+| Forester | 2018 | FB20 | CVT | not confirmed | **EA1W601e** | SH72531, 1.25 MB | 851 | 213 | SUBUDS |
+| Forester | 2018 | FB25 | CVT | not confirmed | **EB4P030U** | SH72531, 1.25 MB | 875 | 244 | SUBUDS |
+| Forester | 2018 | FB25 | CVT | USA | **EB4S200R** | SH72531, 1.25 MB | 855 | 244 | SUBUDS |
+| Forester | 2018 | FB25 | MT | USA | **EB4P020W** | SH72531, 1.25 MB | 842 | 244 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M302t** | MPC574xR, 1.5 MB | 1243 | 234 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M400u** | MPC574xR, 1.5 MB | 1243 | 234 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XH3M400v** | MPC574xR, 1.5 MB | 1237 | 234 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XHVK702S** | MPC574xR, 4 MB | 1273 | 272 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XHVK702T** | MPC574xR, 4 MB | 1277 | 272 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300A** | MPC574xR, 1.5 MB | 685 | 232 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300B** | MPC574xR, 1.5 MB | 685 | 232 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L300D** | MPC574xR, 1.5 MB | 686 | 232 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L301E** | MPC574xR, 1.5 MB | 686 | 232 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L301F** | MPC574xR, 1.5 MB | 685 | 232 | SUBUDS |
+| Forester | 2019 | FB20 | CVT | not confirmed | **XS1L400C** | MPC574xR, 1.5 MB | 684 | 232 | SUBUDS |
+| Forester | 2019 | FB25 | CVT | GDM | **XE1F500D** | MPC574xR, 4 MB | 1318 | 263 | SUBUDS |
+| Forester | 2019 | FB25 | CVT | GDM | **XE1F500E** | MPC574xR, 4 MB | 1317 | 263 | SUBUDS |
+| Forester | 2019 | FB25 | CVT | GDM | **XE1F600B** | MPC574xR, 4 MB | 1322 | 263 | SUBUDS |
+| Forester | 2019 | FB25 | CVT | GDM | **XE1F700G** | MPC574xR, 4 MB | 1316 | 263 | SUBUDS |
+| Forester | 2019 | FB25 | CVT | USA | **XE1F501A** | MPC574xR, 4 MB | 1282 | 263 | SUBUDS |
+| Forester | 2020 | FB20 | CVT | not confirmed | **XHVN042U00G** | MPC574xR, 4 MB | 1274 | 309 | SUBUDS |
+| Forester | 2020 | FB20 | CVT | not confirmed | **XHVN051X00G** | MPC574xR, 4 MB | 1216 | 316 | SUBUDS |
+| Forester | 2020 | FB25 | CVT | USA | **XE1M301a00G** | MPC574xR, 4 MB | 1291 | 315 | SUBUDS |
+| Forester | 2020 | FB25 | CVT | USA | **XE1M501a00G** | MPC574xR, 4 MB | 1291 | 315 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XE1N100h00G** | MPC574xR, 4 MB | 1229 | 338 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XH3S002t00G** | MPC574xR, 1.5 MB | 1237 | 330 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XHVQ201S00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR103U00G** | MPC574xR, 4 MB | 1268 | 332 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR103V00G** | MPC574xR, 4 MB | 1268 | 332 | SUBUDS |
+| Forester | 2021 | FB20 | CVT | not confirmed | **XHVR201R00G** | MPC574xR, 4 MB | 1212 | 341 | SUBUDS |
+| Forester | 2021 | FB25 | CVT | USA | **XE1P101a00G** | MPC574xR, 4 MB | 1277 | 341 | SUBUDS |
+| Forester | not confirmed | FB25 | CVT | Europe | **EB4J320T** | SH72531, 1.25 MB | 873 | 244 | SUBUDS |
 
 </details>
 
@@ -530,49 +530,49 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| Legacy | 2013 | FB20 | CVT | not confirmed | **EA1L202l** | SH72531, 1.25 MB | 772 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L202j** | SH72531, 1.25 MB | 737 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L203k** | SH72531, 1.25 MB | 737 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | USA | **EA1P100d** | SH72531, 1.25 MB | 763 | 0 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | USA | **EA1P101d** | SH72531, 1.25 MB | 763 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | USA | **EA1P300d** | SH72531, 1.25 MB | 754 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | CVT | USA | **EA1P300f** | SH72531, 1.25 MB | 760 | 203 | SUBUDS |
-| Legacy | 2013 | FB25 | MT | USA | **EA1P300e** | SH72531, 1.25 MB | 759 | 203 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01F** | SH72531, 1.25 MB | 839 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01I** | SH72531, 1.25 MB | 838 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01J** | SH72531, 1.25 MB | 816 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GB02G** | SH72531, 1.25 MB | 838 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GB02H** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00E** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00e** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | USA | **EB4G400C** | SH72531, 1.25 MB | 809 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | USA | **EB4G401C** | SH72531, 1.25 MB | 809 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00B** | SH72531, 1.25 MB | 810 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00C** | SH72531, 1.25 MB | 827 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00c** | SH72531, 1.25 MB | 826 | 244 | SUBUDS |
-| Legacy | 2015 | FB25 | MT | Canada | **EB4GE00A** | SH72531, 1.25 MB | 812 | 244 | SUBUDS |
-| Legacy | 2016 | FB25 | CVT | USA | **EB4I330B** | SH72531, 1.25 MB | 802 | 244 | SUBUDS |
-| Legacy | 2016 | FB25 | CVT | USA | **EB4I330C** | SH72531, 1.25 MB | 819 | 244 | SUBUDS |
-| Legacy | 2016 | FB25 | MT | Canada | **EB4I330A** | SH72531, 1.25 MB | 804 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4GB02E** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I501F** | SH72531, 1.25 MB | 819 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I512H** | SH72531, 1.25 MB | 823 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I600H** | SH72531, 1.25 MB | 825 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | USA | **EB4I530B** | SH72531, 1.25 MB | 787 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | CVT | USA | **EB4I530C** | SH72531, 1.25 MB | 790 | 244 | SUBUDS |
-| Legacy | 2017 | FB25 | MT | Canada | **EB4I530A** | SH72531, 1.25 MB | 790 | 244 | SUBUDS |
-| Legacy | 2018 | FB25 | CVT | not confirmed | **EB4T500E** | SH72531, 1.25 MB | 840 | 245 | SUBUDS |
-| Legacy | 2018 | FB25 | CVT | USA | **EB4S100C** | SH72531, 1.25 MB | 781 | 244 | SUBUDS |
-| Legacy | 2018 | FB25 | CVT | USA | **EB4T400C** | SH72531, 1.25 MB | 784 | 244 | SUBUDS |
-| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400H** | SH72531, 1.25 MB | 841 | 245 | SUBUDS |
-| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400Q** | SH72531, 1.25 MB | 815 | 245 | SUBUDS |
-| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V700E** | SH72531, 1.25 MB | 842 | 245 | SUBUDS |
-| Legacy | 2019 | FB25 | CVT | USA | **EB4V600C** | SH72531, 1.25 MB | 781 | 246 | SUBUDS |
-| Legacy | 2020 | FB25 | CVT | not confirmed | **EB4X100E** | SH72531, 1.25 MB | 867 | 245 | SUBUDS |
-| Legacy | 2020 | FB25 | CVT | USA | **XE1J301m00G** | MPC574xR, 4 MB | 1268 | 277 | SUBUDS |
-| Legacy | 2020 | FB25 | CVT | USA | **XE1J301n00G** | MPC574xR, 4 MB | 1268 | 277 | SUBUDS |
-| Outback | 2013 | FB25 | MT | USA | **EA1P102c** | SH72531, 1.25 MB | 763 | 203 | SUBUDS |
-| Outback | 2013 | FB25 | MT | USA | **EA1P300c** | SH72531, 1.25 MB | 760 | 203 | SUBUDS |
+| Legacy | 2013 | FB20 | CVT | not confirmed | **EA1L202l** | SH72531, 1.25 MB | 801 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L202j** | SH72531, 1.25 MB | 758 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | not confirmed | **EA1L203k** | SH72531, 1.25 MB | 758 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P100d** | SH72531, 1.25 MB | 783 | 0 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P101d** | SH72531, 1.25 MB | 783 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P300d** | SH72531, 1.25 MB | 774 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | CVT | USA | **EA1P300f** | SH72531, 1.25 MB | 780 | 203 | SUBUDS |
+| Legacy | 2013 | FB25 | MT | USA | **EA1P300e** | SH72531, 1.25 MB | 784 | 203 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01F** | SH72531, 1.25 MB | 867 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01I** | SH72531, 1.25 MB | 866 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GA01J** | SH72531, 1.25 MB | 839 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GB02G** | SH72531, 1.25 MB | 866 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GB02H** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00E** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | not confirmed | **EB4GF00e** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4G400C** | SH72531, 1.25 MB | 835 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4G401C** | SH72531, 1.25 MB | 835 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00B** | SH72531, 1.25 MB | 836 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00C** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | CVT | USA | **EB4GE00c** | SH72531, 1.25 MB | 851 | 244 | SUBUDS |
+| Legacy | 2015 | FB25 | MT | Canada | **EB4GE00A** | SH72531, 1.25 MB | 843 | 244 | SUBUDS |
+| Legacy | 2016 | FB25 | CVT | USA | **EB4I330B** | SH72531, 1.25 MB | 828 | 244 | SUBUDS |
+| Legacy | 2016 | FB25 | CVT | USA | **EB4I330C** | SH72531, 1.25 MB | 844 | 244 | SUBUDS |
+| Legacy | 2016 | FB25 | MT | Canada | **EB4I330A** | SH72531, 1.25 MB | 835 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4GB02E** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I501F** | SH72531, 1.25 MB | 847 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I512H** | SH72531, 1.25 MB | 851 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | not confirmed | **EB4I600H** | SH72531, 1.25 MB | 853 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | USA | **EB4I530B** | SH72531, 1.25 MB | 811 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | CVT | USA | **EB4I530C** | SH72531, 1.25 MB | 813 | 244 | SUBUDS |
+| Legacy | 2017 | FB25 | MT | Canada | **EB4I530A** | SH72531, 1.25 MB | 819 | 244 | SUBUDS |
+| Legacy | 2018 | FB25 | CVT | not confirmed | **EB4T500E** | SH72531, 1.25 MB | 871 | 245 | SUBUDS |
+| Legacy | 2018 | FB25 | CVT | USA | **EB4S100C** | SH72531, 1.25 MB | 801 | 244 | SUBUDS |
+| Legacy | 2018 | FB25 | CVT | USA | **EB4T400C** | SH72531, 1.25 MB | 804 | 244 | SUBUDS |
+| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400H** | SH72531, 1.25 MB | 868 | 245 | SUBUDS |
+| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V400Q** | SH72531, 1.25 MB | 835 | 245 | SUBUDS |
+| Legacy | 2019 | FB25 | CVT | not confirmed | **EB4V700E** | SH72531, 1.25 MB | 870 | 245 | SUBUDS |
+| Legacy | 2019 | FB25 | CVT | USA | **EB4V600C** | SH72531, 1.25 MB | 801 | 246 | SUBUDS |
+| Legacy | 2020 | FB25 | CVT | not confirmed | **EB4X100E** | SH72531, 1.25 MB | 889 | 245 | SUBUDS |
+| Legacy | 2020 | FB25 | CVT | USA | **XE1J301m00G** | MPC574xR, 4 MB | 1289 | 277 | SUBUDS |
+| Legacy | 2020 | FB25 | CVT | USA | **XE1J301n00G** | MPC574xR, 4 MB | 1289 | 277 | SUBUDS |
+| Outback | 2013 | FB25 | MT | USA | **EA1P102c** | SH72531, 1.25 MB | 788 | 203 | SUBUDS |
+| Outback | 2013 | FB25 | MT | USA | **EA1P300c** | SH72531, 1.25 MB | 785 | 203 | SUBUDS |
 
 </details>
 
@@ -581,61 +581,61 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700B** | SH72531, 1.25 MB | 421 | 195 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700K** | SH72531, 1.25 MB | 434 | 195 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00K** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01D** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01O** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01P** | SH72531, 1.25 MB | 437 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02A** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02B** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02P** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JD00C** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JE00I** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00A** | SH72531, 1.25 MB | 437 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00D** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF10I** | SH72531, 1.25 MB | 433 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF20Q** | SH72531, 1.25 MB | 433 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40C** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40D** | SH72531, 1.25 MB | 439 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00A** | SH72531, 1.25 MB | 407 | 198 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00C** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00D** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00G** | SH72531, 1.25 MB | 406 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00P** | SH72531, 1.25 MB | 394 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK01I** | SH72531, 1.25 MB | 406 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00B** | SH72531, 1.25 MB | 397 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00K** | SH72531, 1.25 MB | 384 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN01A** | SH72531, 1.25 MB | 397 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN10C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA00G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01J** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JK00N** | SH72531, 1.25 MB | 409 | 198 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JU01A** | SH72531, 1.25 MB | 394 | 199 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JV00C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA00F** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02I** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02K** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02O** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA00E** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02G** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02H** | SH72531, 1.25 MB | 438 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02J** | SH72531, 1.25 MB | 435 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02N** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | AT | USA | **ZA1JB01D** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2013 | FA20 | MT | USA | **ZA1J700C** | SH72531, 1.25 MB | 433 | 195 | SUBUDS |
-| BRZ | 2013 | FA20 | MT | USA | **ZA1JB01C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2014 | FA20 | MT | USA | **ZA1JB00C** | SH72531, 1.25 MB | 439 | 197 | SUBUDS |
-| BRZ | 2017 | FA20 | AT | USA | **ZA1JK01D** | SH72531, 1.25 MB | 429 | 186 | SUBUDS |
-| BRZ | 2017 | FA20 | MT | USA | **ZA1JK10C** | SH72531, 1.25 MB | 430 | 186 | SUBUDS |
-| BRZ | 2018 | FA20 | AT | USA | **ZA1JN11D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| BRZ | 2018 | FA20 | MT | USA | **ZA1JN20C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| BRZ | 2019 | FA20 | AT | USA | **ZA1JS01D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| BRZ | 2019 | FA20 | MT | USA | **ZA1JS10C** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
-| BRZ | 2020 | FA20 | AT | USA | **ZA1JV01D** | SH72531, 1.25 MB | 416 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700B** | SH72531, 1.25 MB | 490 | 195 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1J700K** | SH72531, 1.25 MB | 503 | 195 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00C** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA00K** | SH72531, 1.25 MB | 504 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01C** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01D** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01O** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA01P** | SH72531, 1.25 MB | 506 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02A** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02B** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JA02P** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JD00C** | SH72531, 1.25 MB | 522 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JE00I** | SH72531, 1.25 MB | 508 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00A** | SH72531, 1.25 MB | 506 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF00D** | SH72531, 1.25 MB | 522 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF10I** | SH72531, 1.25 MB | 524 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF20Q** | SH72531, 1.25 MB | 524 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40C** | SH72531, 1.25 MB | 522 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JF40D** | SH72531, 1.25 MB | 522 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00A** | SH72531, 1.25 MB | 508 | 198 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00C** | SH72531, 1.25 MB | 542 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00D** | SH72531, 1.25 MB | 542 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00G** | SH72531, 1.25 MB | 498 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK00P** | SH72531, 1.25 MB | 495 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JK01I** | SH72531, 1.25 MB | 498 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00B** | SH72531, 1.25 MB | 497 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN00K** | SH72531, 1.25 MB | 477 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN01A** | SH72531, 1.25 MB | 497 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **ZA1JN10C** | SH72531, 1.25 MB | 529 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA00G** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01G** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JA01J** | SH72531, 1.25 MB | 504 | 197 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JK00N** | SH72531, 1.25 MB | 494 | 198 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JU01A** | SH72531, 1.25 MB | 494 | 199 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **ZA1JV00C** | SH72531, 1.25 MB | 527 | 186 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA00F** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02I** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02K** | SH72531, 1.25 MB | 504 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6AT | not confirmed | **ZA1JA02O** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA00E** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02G** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02H** | SH72531, 1.25 MB | 507 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02J** | SH72531, 1.25 MB | 504 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | 6MT | not confirmed | **ZA1JA02N** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | AT | USA | **ZA1JB01D** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2013 | FA20 | MT | USA | **ZA1J700C** | SH72531, 1.25 MB | 502 | 195 | SUBUDS |
+| BRZ | 2013 | FA20 | MT | USA | **ZA1JB01C** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2014 | FA20 | MT | USA | **ZA1JB00C** | SH72531, 1.25 MB | 508 | 197 | SUBUDS |
+| BRZ | 2017 | FA20 | AT | USA | **ZA1JK01D** | SH72531, 1.25 MB | 542 | 186 | SUBUDS |
+| BRZ | 2017 | FA20 | MT | USA | **ZA1JK10C** | SH72531, 1.25 MB | 543 | 186 | SUBUDS |
+| BRZ | 2018 | FA20 | AT | USA | **ZA1JN11D** | SH72531, 1.25 MB | 529 | 186 | SUBUDS |
+| BRZ | 2018 | FA20 | MT | USA | **ZA1JN20C** | SH72531, 1.25 MB | 529 | 186 | SUBUDS |
+| BRZ | 2019 | FA20 | AT | USA | **ZA1JS01D** | SH72531, 1.25 MB | 527 | 186 | SUBUDS |
+| BRZ | 2019 | FA20 | MT | USA | **ZA1JS10C** | SH72531, 1.25 MB | 527 | 186 | SUBUDS |
+| BRZ | 2020 | FA20 | AT | USA | **ZA1JV01D** | SH72531, 1.25 MB | 527 | 186 | SUBUDS |
 
 </details>
 
@@ -644,36 +644,36 @@ check. "Logging: SUBUDS" means the [logger definition](#logging) covers that ROM
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2L710e00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2L710g00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2P510e00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100B00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100D00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100H00G** | MPC574xR, 4 MB | 359 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100T00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L101Z00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L300B00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L300T00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P100B00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P100T00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P300B00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P300T00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L100A00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L100X00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L101b00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L300A00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L300X00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L500A00G** | MPC574xR, 4 MB | 347 | 363 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2M300C00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P100A00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P100X00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P300A00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P300X00G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2Q200EA0G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2Q200HA0G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2T050AC0G** | MPC574xR, 4 MB | 347 | 447 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2T050CC0G** | MPC574xR, 4 MB | 347 | 447 | SUBUDS |
-| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZSUB000fz0G** | MPC574xR, 4 MB | 347 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2L710e00G** | MPC574xR, 4 MB | 436 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2L710g00G** | MPC574xR, 4 MB | 436 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | not confirmed | not confirmed | **XF2P510e00G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100B00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100D00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100H00G** | MPC574xR, 4 MB | 432 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L100T00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L101Z00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L300B00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2L300T00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P100B00G** | MPC574xR, 4 MB | 428 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P100T00G** | MPC574xR, 4 MB | 428 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P300B00G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | AT | not confirmed | **ZF2P300T00G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L100A00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L100X00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L101b00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L300A00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L300X00G** | MPC574xR, 4 MB | 428 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2L500A00G** | MPC574xR, 4 MB | 436 | 363 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2M300C00G** | MPC574xR, 4 MB | 428 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P100A00G** | MPC574xR, 4 MB | 428 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P100X00G** | MPC574xR, 4 MB | 428 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P300A00G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2P300X00G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2Q200EA0G** | MPC574xR, 4 MB | 444 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2Q200HA0G** | MPC574xR, 4 MB | 444 | 442 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2T050AC0G** | MPC574xR, 4 MB | 444 | 447 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZF2T050CC0G** | MPC574xR, 4 MB | 444 | 447 | SUBUDS |
+| BRZ / GR86 | not confirmed | FA24 | MT | not confirmed | **ZSUB000fz0G** | MPC574xR, 4 MB | 436 | 442 | SUBUDS |
 
 These ROMs carry no model year or model; their copyright years are 2021–2025. Each base calibration comes as a set of four (manual and automatic, two builds each); which builds are the BRZ and which the GR86 isn't confirmed. Transmission is from each ROM's own descriptor; the XF2… ROMs' descriptor isn't decoded yet.
 
@@ -684,53 +684,53 @@ These ROMs carry no model year or model; their copyright years are 2021–2025. 
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Entries | DTCs | Logging |
 |---|---|---|---|---|---|---|---|---|---|
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D003R** | SH7058, 1 MB | 532 | 240 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004K** | SH7058, 1 MB | 526 | 240 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004L** | SH7058, 1 MB | 529 | 240 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D202V** | SH7058, 1 MB | 416 | 240 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300W** | SH7058, 1 MB | 605 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300o** | SH7058, 1 MB | 599 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300r** | SH7058, 1 MB | 587 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300s** | SH7058, 1 MB | 466 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300v** | SH7058, 1 MB | 456 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5I500U** | SH7058, 1 MB | 604 | 215 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5L000j** | SH7058, 1 MB | 614 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200U** | SH7058, 1 MB | 609 | 215 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200v** | SH7058, 1 MB | 464 | 246 | — |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1F500A** | MPC574xR, 4 MB | 1261 | 263 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300A00G** | MPC574xR, 4 MB | 1295 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300B00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300C00G** | MPC574xR, 4 MB | 1295 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300D00G** | MPC574xR, 4 MB | 1322 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300E00G** | MPC574xR, 4 MB | 1314 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300a00G** | MPC574xR, 4 MB | 1270 | 315 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2B0J** | MPC574xR, 1.5 MB | 1296 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0A** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0C** | MPC574xR, 1.5 MB | 1137 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0D** | MPC574xR, 1.5 MB | 1138 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0E** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0F** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3JA00D** | MPC574xR, 1.5 MB | 1138 | 234 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600A** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600B** | MPC574xR, 1.5 MB | 1155 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600C** | MPC574xR, 1.5 MB | 1136 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600D** | MPC574xR, 1.5 MB | 1137 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600E** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600F** | MPC574xR, 1.5 MB | 1155 | 240 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1L201l** | SH72531, 1.25 MB | 772 | 203 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M201F** | SH72531, 1.25 MB | 797 | 205 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M202U** | SH72531, 1.25 MB | 793 | 205 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M800J** | SH72531, 1.25 MB | 807 | 213 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1W310e** | SH72531, 1.25 MB | 831 | 213 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G500E** | SH72531, 1.25 MB | 821 | 244 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G801E** | SH72531, 1.25 MB | 821 | 244 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4GA00e** | SH72531, 1.25 MB | 822 | 244 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4K010V** | SH72531, 1.25 MB | 845 | 244 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4P000T** | SH72531, 1.25 MB | 825 | 244 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4R001E** | SH72531, 1.25 MB | 840 | 245 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EM2E102N** | SH72531, 1.25 MB | 743 | 229 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1T000I** | SH72531, 1.25 MB | 822 | 186 | SUBUDS |
-| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1W400p** | SH72531, 1.25 MB | 833 | 213 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D003R** | SH7058, 1 MB | 553 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004K** | SH7058, 1 MB | 547 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D004L** | SH7058, 1 MB | 550 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5D202V** | SH7058, 1 MB | 437 | 240 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300W** | SH7058, 1 MB | 638 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300o** | SH7058, 1 MB | 620 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300r** | SH7058, 1 MB | 608 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300s** | SH7058, 1 MB | 487 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5F300v** | SH7058, 1 MB | 477 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5I500U** | SH7058, 1 MB | 640 | 215 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5L000j** | SH7058, 1 MB | 646 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200U** | SH7058, 1 MB | 660 | 215 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **EP5Q200v** | SH7058, 1 MB | 494 | 246 | — |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1F500A** | MPC574xR, 4 MB | 1282 | 263 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300A00G** | MPC574xR, 4 MB | 1324 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300B00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300C00G** | MPC574xR, 4 MB | 1324 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300D00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300E00G** | MPC574xR, 4 MB | 1343 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XE1M300a00G** | MPC574xR, 4 MB | 1291 | 315 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2B0J** | MPC574xR, 1.5 MB | 1315 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0A** | MPC574xR, 1.5 MB | 1173 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0C** | MPC574xR, 1.5 MB | 1155 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0D** | MPC574xR, 1.5 MB | 1156 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0E** | MPC574xR, 1.5 MB | 1173 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3J2C0F** | MPC574xR, 1.5 MB | 1174 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3JA00D** | MPC574xR, 1.5 MB | 1156 | 234 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600A** | MPC574xR, 1.5 MB | 1171 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600B** | MPC574xR, 1.5 MB | 1172 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600C** | MPC574xR, 1.5 MB | 1153 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600D** | MPC574xR, 1.5 MB | 1154 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600E** | MPC574xR, 1.5 MB | 1171 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | not confirmed | not confirmed | **XH3N600F** | MPC574xR, 1.5 MB | 1172 | 240 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1L201l** | SH72531, 1.25 MB | 801 | 203 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M201F** | SH72531, 1.25 MB | 815 | 205 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M202U** | SH72531, 1.25 MB | 811 | 205 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1M800J** | SH72531, 1.25 MB | 827 | 213 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EA1W310e** | SH72531, 1.25 MB | 848 | 213 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G500E** | SH72531, 1.25 MB | 849 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4G801E** | SH72531, 1.25 MB | 849 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4GA00e** | SH72531, 1.25 MB | 850 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4K010V** | SH72531, 1.25 MB | 869 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4P000T** | SH72531, 1.25 MB | 845 | 244 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EB4R001E** | SH72531, 1.25 MB | 871 | 245 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | CVT | not confirmed | **EM2E102N** | SH72531, 1.25 MB | 761 | 229 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1T000I** | SH72531, 1.25 MB | 842 | 186 | SUBUDS |
+| not confirmed | not confirmed | not confirmed | MT | not confirmed | **EA1W400p** | SH72531, 1.25 MB | 850 | 213 | SUBUDS |
 
 </details>
 

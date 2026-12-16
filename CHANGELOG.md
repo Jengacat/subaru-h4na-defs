@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.1.7-beta (2026-12-16)
+
+- **Many tables are renamed: check your favorites.** Table names now say what selects each table, instead of letters
+  or placeholders such as "A / B", "Mode Flag" or "Unused". About 890 names change across the platforms. The table
+  data and addresses are unchanged, so saved ROMs are unaffected, but RomRaider favorites and comparisons by name will
+  show the new names. Examples:
+  - sets chosen by the TGVs, the A/C relay, gear, neutral, throttle or coolant say so: "(TGV Closed)", "(A/C On)",
+    "(In Gear, Throttle Open)", "(Warm)", "(Restart)", "(Stop-Start Restart, Late)";
+  - "Cruise" / "Non-Cruise" keep their usual names; their descriptions say they are the TGV-closed and TGV-open maps;
+  - terms that are added together have names for their role, such as the after-start enrichment "Ratio Term" and
+    "Step Term";
+  - SI-Drive mode 4 is "Sport Sharp".
+- **New tables on every platform:**
+  - deceleration fuel cut: the cylinder-by-cylinder cut and restore steps by gear and rpm, the hot-catalyst hold and the
+    fuel-return timing retard;
+  - the tip-out torque ramp (torque follower): ceiling, ramp rates and transition, with the A/C-on and torque monitor
+    copies;
+  - the tip-in torque ramp;
+  - idle airflow: dashpot, coast-down, feedback, damping and stall prevention terms;
+  - the catalyst and exhaust temperature models (SH7058, SH72531 and 2013–2020 BRZ);
+  - the engine torque model (MPC574xR, 2022+ BRZ and GR86).
+
+  Definitions grow by about 30 entries per ROM on average (80 on the BRZ and GR86).
+- **Tables removed:** about 57 tables the ECU never selects, such as the unused target throttle blend, idle states that
+  are never set, and on the 2022+ BRZ and GR86 the TGV and EGR maps (the FA20D and FA24D have neither).
+- **Fix:** on 91 SH72531 ROMs, "Fuel Cut Cylinder Step Delay Gear 6 B" was on the wrong table; the fuel cut step
+  tables are now placed from the code on every ROM.
+- **ECU ID in every definition:** the RomRaider and EcuFlash files now carry each ROM's ECU ID (the ID the ECU reports
+  to a logger), which was left blank before.
+
 ## v0.1.6-beta (2026-12-14)
 
 - **Logger: much more to log.** The SH725XX protocol goes from 32 to 84 parameters and MPC574XR from 30 to 91, with

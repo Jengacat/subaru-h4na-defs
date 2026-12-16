@@ -7,7 +7,7 @@
   <xmlid>EB4GA01F</xmlid>
   <internalidaddress>8000</internalidaddress>
   <internalidstring>EB4GA01F</internalidstring>
-  <ecuid />
+  <ecuid>A06A407107</ecuid>
   <year>2015</year>
   <market />
   <make>Subaru</make>
@@ -22,7 +22,7 @@
  <table name="A/C Cut Pedal Threshold (Vehicle Speed)" address="1003c0">
   <table name="Vehicle Speed" address="100380" />
  </table>
- <table name="A/C Cut Pedal Threshold B (Vehicle Speed)" address="100420">
+ <table name="A/C Cut Pedal Threshold Long Hold-Off (Vehicle Speed)" address="100420">
   <table name="Vehicle Speed" address="1003e0" />
  </table>
  <table name="A/F Sensor Heater Duty Multiplier (Battery Voltage)" address="1004a8">
@@ -220,7 +220,7 @@
  <table name="Engine Load Limit (RPM)" address="107b28">
   <table name="Engine Speed" address="107adc" />
  </table>
- <table name="Engine Load Limit (RPM) B" address="107b9c">
+ <table name="Engine Load Limit (RPM) (Intake Cam Control)" address="107b9c">
   <table name="Engine Speed" address="107b50" />
  </table>
  <table name="Engine Load Limit Compensation (IAT)" address="107c04">
@@ -253,12 +253,16 @@
  <table name="Engine Load Compensation Cruise (MP)" category="Mass Airflow / Engine Load" address="10870c" type="3D" level="2" scaling="multiplier uint8 122fcd">
   <table name="Manifold Pressure" type="X Axis" address="108690" elements="13" scaling="kPa float 0cbb45" />
   <table name="Engine Speed" type="Y Axis" address="1086c4" elements="18" scaling="RPM float 5b8451" />
-  <description>This is the compensation of engine load based on RPM and manifold pressure. On these engines the Cruise maps are used while the tumble generator valves (TGVs) are closed and the Non-Cruise maps while they are open. The valves close on the ECU's close request (at low load, judged from engine speed, accelerator position, vehicle speed, MAF and coolant temperature, and after start), and the ECU ramps between the cruise and non-cruise map values as they move.</description>
+  <description>This is the compensation of engine load based on RPM and manifold pressure. On these engines the Cruise maps are used while the tumble generator valves (TGVs) are closed and the Non-Cruise maps while they are open. The valves close on the ECU's close request (at low load, judged from engine speed, accelerator position, vehicle speed, MAF and coolant temperature, and after start), and the ECU ramps between the cruise and non-cruise map values as they move.
+
+Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while the TGVs are closed and the Non-Cruise table while they are open, blending the two as the valves move.</description>
  </table>
  <table name="Engine Load Compensation Non-Cruise (MP)" category="Mass Airflow / Engine Load" address="108880" type="3D" level="2" scaling="multiplier uint8 122fcd">
   <table name="Manifold Pressure" type="X Axis" address="1087f8" elements="13" scaling="kPa float 0cbb45" />
   <table name="Engine Speed" type="Y Axis" address="10882c" elements="21" scaling="RPM float 5b8451" />
-  <description>This is the compensation of engine load based on RPM and manifold pressure. On these engines the Cruise maps are used while the tumble generator valves (TGVs) are closed and the Non-Cruise maps while they are open. The valves close on the ECU's close request (at low load, judged from engine speed, accelerator position, vehicle speed, MAF and coolant temperature, and after start), and the ECU ramps between the cruise and non-cruise map values as they move.</description>
+  <description>This is the compensation of engine load based on RPM and manifold pressure. On these engines the Cruise maps are used while the tumble generator valves (TGVs) are closed and the Non-Cruise maps while they are open. The valves close on the ECU's close request (at low load, judged from engine speed, accelerator position, vehicle speed, MAF and coolant temperature, and after start), and the ECU ramps between the cruise and non-cruise map values as they move.
+
+Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while the TGVs are closed and the Non-Cruise table while they are open, blending the two as the valves move.</description>
  </table>
  <table name="Engine Load Compensation Cruise (Throttle)" address="1089dc">
   <table name="Throttle Opening" address="108994" />
@@ -268,12 +272,12 @@
   <table name="Throttle Opening" address="108a20" />
   <table name="Engine Speed" address="108a34" />
  </table>
- <table name="Engine Load Decel Smoothing A (MP x RPM)" category="Mass Airflow / Engine Load" address="108abc" type="3D" level="4" scaling="multiplier uint8 ae3bb4">
+ <table name="Engine Load Decel Smoothing (MP x RPM) (TGV Open)" category="Mass Airflow / Engine Load" address="108abc" type="3D" level="4" scaling="multiplier uint8 ae3bb4">
   <table name="Manifold Pressure" type="X Axis" address="108aac" elements="2" scaling="kPa float 0cbb45" />
   <table name="Engine Speed" type="Y Axis" address="108ab4" elements="2" scaling="rpm float ce021b" />
   <description>Smoothing of engine load while manifold pressure falls, tumble valves open.</description>
  </table>
- <table name="Engine Load Decel Smoothing B (MP x RPM)" category="Mass Airflow / Engine Load" address="108ad0" type="3D" level="4" scaling="multiplier uint8 ae3bb4">
+ <table name="Engine Load Decel Smoothing (MP x RPM) (TGV Closed)" category="Mass Airflow / Engine Load" address="108ad0" type="3D" level="4" scaling="multiplier uint8 ae3bb4">
   <table name="Manifold Pressure" type="X Axis" address="108ac0" elements="2" scaling="kPa float 0cbb45" />
   <table name="Engine Speed" type="Y Axis" address="108ac8" elements="2" scaling="rpm float ce021b" />
   <description>Smoothing of engine load while manifold pressure falls, tumble valves closed.</description>
@@ -330,29 +334,46 @@
  <table name="Catalyst Temperature Steady State Cold Start (MAF)" address="10bc68">
   <table name="Mass Airflow" address="10bc34" />
  </table>
+ <table name="Catalyst Temperature Airflow Accumulation Weight (MAF)" address="10bca4">
+  <table name="Mass Airflow" address="10bc84" />
+ </table>
  <table name="Catalyst Temperature Speed Factor (Vehicle Speed)" address="10bcd4">
   <table name="Vehicle Speed" address="10bcb4" />
  </table>
- <table name="Catalyst Temperature Stage 1 Filter Rising (MAF)" address="10bd24">
+ <table name="Catalyst Temperature Stage 1 Filter Falling (MAF)" address="10bd24">
   <table name="Mass Airflow" address="10bce4" />
  </table>
- <table name="Catalyst Temperature Stage 1 Filter Falling (MAF)" address="10bd84">
+ <table name="Catalyst Temperature Stage 1 Filter Rising (MAF)" address="10bd84">
   <table name="Mass Airflow" address="10bd44" />
  </table>
- <table name="Catalyst Temperature Stage 2 Filter (MAF)" address="10bea4">
+ <table name="Catalyst Temperature Fuel Cut Entry Rise (MAF)" address="10bde4">
+  <table name="Mass Airflow" address="10bda4" />
+ </table>
+ <table name="Catalyst Temperature Fuel Cut Rise Decay (MAF)" address="10be44">
+  <table name="Mass Airflow" address="10be04" />
+ </table>
+ <table name="Catalyst Temperature Stage 2 Filter Rising (MAF)" address="10bea4">
   <table name="Mass Airflow" address="10be64" />
  </table>
- <table name="Catalyst Temperature Stage 3 Filter (MAF)" address="10bf04">
+ <table name="Catalyst Temperature Stage 3 Filter Rising (MAF)" address="10bf04">
   <table name="Mass Airflow" address="10bec4" />
  </table>
  <table name="Idle Airflow Drive Load Slip Threshold (ECT)" category="Idle Control" address="10c434" type="2D" level="4" scaling="rpm uint16 13b82f">
   <table name="Coolant Temperature" type="Y Axis" address="10c3f4" elements="16" scaling="C float 704322" />
   <description>Converter slip above this marks the load as taken up (10 rpm hysteresis).</description>
  </table>
- <table name="Catalyst Temperature Steady State (RPM x Load)" category="Catalyst Temperature Model" address="10d784" type="3D" level="4" scaling="C uint16 bb7984">
+ <table name="Catalyst Temperature Steady State (RPM x Load)" category="Catalyst Temperature Model" address="10d784" type="3D" level="3" scaling="C uint16 bb7984">
   <table name="Engine Speed" type="X Axis" address="10d718" elements="15" scaling="rpm float ce021b" />
   <table name="Engine Load" type="Y Axis" address="10d754" elements="12" scaling="g/rev float 94a01e" />
-  <description>Target temperature in normal running without cold-start retard.</description>
+  <description>Steady-state catalyst temperature target in normal running (no fuel cut, no cold-start retard).</description>
+ </table>
+ <table name="Catalyst Temperature Warm-Up Factor (Accumulated Airflow x Start Coolant)" address="10d96c">
+  <table name="Accumulated Airflow" address="10d8ec" />
+  <table name="Coolant Temperature at Start" address="10d92c" />
+ </table>
+ <table name="Catalyst Temperature Heat Loss Factor (Ambient x Stage 1)" address="10dbdc">
+  <table name="Ambient Temperature Estimate" address="10db6c" />
+  <table name="Stage 1 Temperature" address="10dbac" />
  </table>
  <table name="Catalyst Temperature Exotherm (MAF x Temperature)" address="10ddcc">
   <table name="Mass Airflow" address="10dd5c" />
@@ -409,7 +430,7 @@
  <table name="Cranking Fuel IPW Compensation (IAT)" address="1139c8">
   <table name="Intake Temperature" address="1139b4" />
  </table>
- <table name="After-Start Enrichment A Cold Start Multiplier (ECT)" address="113a58">
+ <table name="After-Start Enrichment Ratio Term Cold Start Multiplier (ECT)" address="113a58">
   <table name="Coolant Temperature" address="113a50" />
  </table>
  <table name="Warm-Up Enrichment Cold Start Adder (ECT)" address="113a5a">
@@ -452,34 +473,34 @@
   <table name="Engine Speed" type="Y Axis" address="113c58" elements="16" scaling="RPM float 5b8451" />
   <description>When the closed loop delay value is non-zero, this table will be used to determine the transition from closed loop to open loop and back again. When accelerator pedal opening % is equal to or rises above the threshold in this table, the process to exit closed loop begins. The current delay value is a counter threshold for which the accelerator or base pulse width threshold must be continuously exceeded (otherwise counter is reset to zero and CL to OL transition does not take place). When accelerator pedal opening % drops below the threshold (and below a predetermined delta), fueling will transition from open loop to closed loop.</description>
  </table>
- <table name="CL Delay Maximum (Throttle) B (ECT)" category="Fueling - CL/OL Transition" address="113cb0" type="2D" level="3" scaling="Accelerator Pedal Angle (%) uint8 94b31b">
+ <table name="CL Delay Maximum (Throttle) (ECT)" category="Fueling - CL/OL Transition" address="113cb0" type="2D" level="3" scaling="Accelerator Pedal Angle (%) uint8 94b31b">
   <table name="Coolant Temperature" type="Y Axis" address="113ca8" elements="2" scaling="C float 704322" />
   <description>When the accelerator pedal opening % is the same or greater than this table's value, the closed loop delay value is set to zero which can result in switching from closed loop to open loop depending on the current enrichment value as determined by the 'Primary Open Loop Fueling' map. Below it, other specific closed loop triggers are reviewed. If all these triggers are below their thresholds, then the closed loop delay is determined from the 'CL to OL Delay' table. In this case, depending on the delay value, the 'CL to OL Transition with Delay (Base Pulse Width)' and 'CL to OL Transition with Delay (Accelerator)' are used to determine the open loop to closed loop transition and vice versa.</description>
  </table>
- <table name="Exhaust Temperature 1 Retard Factor A" address="113d00">
+ <table name="Exhaust Temperature 1 Retard Factor (Open Loop)" address="113d00">
   <table name="Timing Retard" address="113cd4" />
  </table>
- <table name="Exhaust Temperature 1 Retard Factor B" address="113d38">
+ <table name="Exhaust Temperature 1 Retard Factor" address="113d38">
   <table name="Timing Retard" address="113d0c" />
  </table>
- <table name="Exhaust Temperature 2 Retard Factor A" address="113d70">
+ <table name="Exhaust Temperature 2 Retard Factor (Open Loop)" address="113d70">
   <table name="Timing Retard" address="113d44" />
  </table>
- <table name="Exhaust Temperature 2 Retard Factor B" address="113da8">
+ <table name="Exhaust Temperature 2 Retard Factor" address="113da8">
   <table name="Timing Retard" address="113d7c" />
  </table>
  <table name="Gear Engagement Enrichment (ECT)" address="113db3">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Idle Speed Fuel Feedback I Gain A (ECT)" category="Fueling - Idle Speed Feedback" address="113de8" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Idle Speed Fuel Feedback I Gain (ECT)" category="Fueling - Idle Speed Feedback" address="113de8" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float e5d836" />
   <description>Multiplies I Step CVT / MT.</description>
  </table>
- <table name="Idle Speed Fuel Feedback I Gain C (ECT)" category="Fueling - Idle Speed Feedback" address="113df8" type="2D" level="4" scaling="multiplier uint8 f168d4">
+ <table name="Idle Speed Fuel Feedback I Gain (ECT) (Airflow Feedback High)" category="Fueling - Idle Speed Feedback" address="113df8" type="2D" level="4" scaling="multiplier uint8 f168d4">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float e5d836" />
   <description>Multiplies I Step C.</description>
  </table>
- <table name="Idle Speed Fuel Feedback P Gain A (ECT)" category="Fueling - Idle Speed Feedback" address="113e08" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Idle Speed Fuel Feedback P Gain (ECT)" category="Fueling - Idle Speed Feedback" address="113e08" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 408b13" />
   <description>Multiplies P A.</description>
  </table>
@@ -510,13 +531,13 @@
  <table name="Tip-in Enrichment Compensation (MRP)" address="113fa8">
   <table name="Manifold Relative Pressure" address="113f84" />
  </table>
- <table name="Tip-in Enrichment Compensation A (ECT)" address="113fb1">
+ <table name="Tip-in Enrichment Compensation (ECT) (Cold Start)" address="113fb1">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Tip-in Enrichment Disable Applied Counter Threshold A (ECT)" address="113fc1">
+ <table name="Tip-in Enrichment Disable Applied Counter Threshold (ECT) (In Gear, Throttle Open)" address="113fc1">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Tip-in Enrichment Disable Applied Counter Threshold B (ECT)" address="113fd1">
+ <table name="Tip-in Enrichment Disable Applied Counter Threshold (ECT) (Neutral or Closed Throttle)" address="113fd1">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
  <table name="Tip-in Enrichment Reset Delay (RPM)" address="113ff8">
@@ -550,105 +571,105 @@
  <table name="Cranking Fuel Restart Count Threshold (ECT)" address="1141e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Initial (ECT) (Stop-Start Restart, Blend A)" address="114204">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT) (Stop-Start Restart, Late)" address="114204">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Initial (ECT) (Stop-Start Restart, Blend A, CVT Neutral)" address="114224">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT) (Stop-Start Restart, Late, CVT Neutral)" address="114224">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Initial (ECT) (Stop-Start Restart, Blend B)" address="114244">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT) (Stop-Start Restart, Early)" address="114244">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Initial (ECT) (Stop-Start Restart, Blend B, CVT Neutral)" address="114264">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT) (Stop-Start Restart, Early, CVT Neutral)" address="114264">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Initial 1 (ECT) (First Start)" address="1142e4">
+ <table name="After-Start Enrichment Step Term Initial 1 (ECT) (First Start)" address="1142e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Initial 2 (ECT) (First Start)" address="114304">
+ <table name="After-Start Enrichment Step Term Initial 2 (ECT) (First Start)" address="114304">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Initial 3 (ECT) (First Start)" address="114324">
+ <table name="After-Start Enrichment Step Term Initial 3 (ECT) (First Start)" address="114324">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Initial 4 (ECT) (First Start)" address="114344">
+ <table name="After-Start Enrichment Step Term Initial 4 (ECT) (First Start)" address="114344">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay Start (ECT) (Key Start)" address="114364">
+ <table name="After-Start Enrichment Step Term Decay Start (ECT) (Key Start)" address="114364">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="After-Start Enrichment B Decay Start (ECT) (CVT Neutral)" address="114384">
+ <table name="After-Start Enrichment Step Term Decay Start (ECT) (CVT Neutral)" address="114384">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay Start (ECT) (Stop-Start Restart)" address="1143a4">
+ <table name="After-Start Enrichment Step Term Decay Start (ECT) (Stop-Start Restart)" address="1143a4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 1 (ECT) (Key Start)" address="1143c4">
+ <table name="After-Start Enrichment Step Term Decay 1 (ECT) (Key Start)" address="1143c4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 1 (ECT) (CVT Neutral)" address="1143e4">
+ <table name="After-Start Enrichment Step Term Decay 1 (ECT) (CVT Neutral)" address="1143e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 1 (ECT) (Stop-Start Restart)" address="114404">
+ <table name="After-Start Enrichment Step Term Decay 1 (ECT) (Stop-Start Restart)" address="114404">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 2 (ECT) (Key Start)" address="114424">
+ <table name="After-Start Enrichment Step Term Decay 2 (ECT) (Key Start)" address="114424">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 2 (ECT) (CVT Neutral)" address="114444">
+ <table name="After-Start Enrichment Step Term Decay 2 (ECT) (CVT Neutral)" address="114444">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 2 (ECT) (Stop-Start Restart)" address="114464">
+ <table name="After-Start Enrichment Step Term Decay 2 (ECT) (Stop-Start Restart)" address="114464">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 3 (ECT) (Key Start)" address="114484">
+ <table name="After-Start Enrichment Step Term Decay 3 (ECT) (Key Start)" address="114484">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 3 (ECT) (CVT Neutral)" address="1144a4">
+ <table name="After-Start Enrichment Step Term Decay 3 (ECT) (CVT Neutral)" address="1144a4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 3 (ECT) (Stop-Start Restart)" address="1144c4">
+ <table name="After-Start Enrichment Step Term Decay 3 (ECT) (Stop-Start Restart)" address="1144c4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 4 (ECT) (Key Start)" address="1144e4">
+ <table name="After-Start Enrichment Step Term Decay 4 (ECT) (Key Start)" address="1144e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 4 (ECT) (CVT Neutral)" address="114504">
+ <table name="After-Start Enrichment Step Term Decay 4 (ECT) (CVT Neutral)" address="114504">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Decay 4 (ECT) (Stop-Start Restart)" address="114524">
+ <table name="After-Start Enrichment Step Term Decay 4 (ECT) (Stop-Start Restart)" address="114524">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Cold Start Adder 1 Decay (ECT)" category="Fueling - After-Start Enrichment" address="114544" type="2D" level="1" scaling="fraction uint16 56c43e">
+ <table name="After-Start Enrichment Step Term Cold Start Adder 1 Decay (ECT)" category="Fueling - After-Start Enrichment" address="114544" type="2D" level="1" scaling="fraction uint16 56c43e">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Taken off cold-start adder 1 at every decay step.</description>
  </table>
- <table name="After-Start Enrichment B Cold Start Adder 2 Decay (ECT)" category="Fueling - After-Start Enrichment" address="114564" type="2D" level="1" scaling="fraction uint16 2b43aa">
+ <table name="After-Start Enrichment Step Term Cold Start Adder 2 Decay (ECT)" category="Fueling - After-Start Enrichment" address="114564" type="2D" level="1" scaling="fraction uint16 2b43aa">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Taken off cold-start adder 2 at every decay step.</description>
  </table>
- <table name="After-Start Enrichment B Cold Start Multiplier 1 (ECT)" address="114584">
+ <table name="After-Start Enrichment Step Term Cold Start Multiplier 1 (ECT)" address="114584">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Cold Start Multiplier 2 (ECT)" address="1145a4">
+ <table name="After-Start Enrichment Step Term Cold Start Multiplier 2 (ECT)" address="1145a4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Cold Start Adder 1 Initial (ECT)" address="1145c4">
+ <table name="After-Start Enrichment Step Term Cold Start Adder 1 Initial (ECT)" address="1145c4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment B Cold Start Adder 2 Initial (ECT)" address="1145e4">
+ <table name="After-Start Enrichment Step Term Cold Start Adder 2 Initial (ECT)" address="1145e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open A" address="114604">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" address="114604">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open B" address="114624">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" address="114624">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed A" address="114644">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" address="114644">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed B" address="114664">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" address="114664">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
  <table name="Transient Fuel MP Rate Decel Gain (ECT) TGV Open" address="114684">
@@ -663,16 +684,16 @@
  <table name="Transient Fuel Slow Term Decel Gain (ECT) TGV Closed" address="1146e4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open A" address="114704">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" address="114704">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open B" address="114724">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" address="114724">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed A" address="114744">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" address="114744">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed B" address="114764">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" address="114764">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
  <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Open" address="114784">
@@ -681,10 +702,10 @@
  <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Closed" address="1147a4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel MP Rate Curve A" address="1147f8">
+ <table name="Transient Fuel MP Rate Curve (In Gear, Throttle Open)" address="1147f8">
   <table name="MP Change (x0.01 per step)" address="1147c4" />
  </table>
- <table name="Transient Fuel MP Rate Curve B" address="114848">
+ <table name="Transient Fuel MP Rate Curve (Neutral or Closed Throttle)" address="114848">
   <table name="MP Change (x0.01 per step)" address="114814" />
  </table>
  <table name="Transient Fuel MP Rate Deadband (RPM)" address="114884">
@@ -705,22 +726,22 @@
  <table name="Transient Fuel Filter Hold (ECT)" address="114954">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier A Decay (ECT)" address="114974">
+ <table name="Transient Fuel After-Start Multiplier Base Decay (ECT)" address="114974">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier B Decay (ECT)" address="114994">
+ <table name="Transient Fuel After-Start Multiplier Adder Decay (ECT)" address="114994">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier A Initial (ECT)" address="1149b4">
+ <table name="Transient Fuel After-Start Multiplier Base Initial (ECT)" address="1149b4">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier B Initial (ECT)" address="1149d4">
+ <table name="Transient Fuel After-Start Multiplier Adder Initial (ECT)" address="1149d4">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier A Initial (ECT) (Restart)" address="1149f4">
+ <table name="Transient Fuel After-Start Multiplier Base Initial (ECT) (Restart)" address="1149f4">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Transient Fuel After-Start Multiplier B Initial (ECT) (Restart)" address="114a14">
+ <table name="Transient Fuel After-Start Multiplier Adder Initial (ECT) (Restart)" address="114a14">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
  <table name="Transient Fuel Quick Enable Slow Term Threshold (ECT)" address="114a34">
@@ -738,17 +759,20 @@
  <table name="CL to OL Transition with Delay (Base Pulse Width)" address="114c9c">
   <table name="Engine Speed" address="114c5c" />
  </table>
- <table name="CL to OL Delay A (Atm. Pressure)" address="114cc4">
+ <table name="CL to OL Delay (Atm. Pressure) (CVT)" address="114cc4">
   <table name="Atmospheric Pressure" address="114cbc" />
  </table>
- <table name="CL to OL Delay B (Atm. Pressure)" address="114cd0">
+ <table name="CL to OL Delay (Atm. Pressure) (Manual)" address="114cd0">
   <table name="Atmospheric Pressure" address="114cc8" />
  </table>
  <table name="Primary Open Loop Fueling Compensation (ECT)" address="114cd4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Primary Open Loop Fueling Compensation (ECT) B" address="114cf4">
+ <table name="Primary Open Loop Fueling Compensation (ECT) (Accelerator Minimum)" address="114cf4">
   <table name="Coolant Temperature" address="1136a8" />
+ </table>
+ <table name="Exhaust Temperature Fuel Cut Rise Decay" address="114d48">
+  <table name="Mass Airflow" address="114d14" />
  </table>
  <table name="Purge Fuel Compensation Filter (Load Change)" address="114e30">
   <table name="Engine Load Change" address="114e14" />
@@ -756,10 +780,10 @@
  <table name="Open Loop Enrichment Pulse Factor (ECT)" address="114e3e">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Lean Sensor Enrichment (ECT) B" address="114ea0">
+ <table name="Lean Sensor Enrichment (ECT) (Pedal Released)" address="114ea0">
   <table name="Coolant Temperature" address="114e60" />
  </table>
- <table name="Lean Sensor Enrichment (ECT) A" address="114f00">
+ <table name="Lean Sensor Enrichment (ECT) (Pedal Pressed)" address="114f00">
   <table name="Coolant Temperature" address="114ec0" />
  </table>
  <table name="Warm-Up Retard Enrichment Maximum (ECT)" address="114f60">
@@ -780,25 +804,31 @@
  <table name="Warm-Up Retard Enrichment MP Limit (ECT)" address="115140">
   <table name="Coolant Temperature" address="115100" />
  </table>
- <table name="Throttle Tip-in Enrichment A" address="1151a8">
+ <table name="Throttle Tip-in Enrichment (In Gear, Throttle Open)" address="1151a8">
   <table name="Throttle Angle Change" address="115160" />
  </table>
- <table name="Throttle Tip-in Enrichment B" address="115214">
+ <table name="Throttle Tip-in Enrichment (Neutral or Closed Throttle)" address="115214">
   <table name="Throttle Angle Change" address="1151cc" />
  </table>
- <table name="Tip-in Enrichment Compensation B (ECT)" address="115238">
+ <table name="Tip-in Enrichment Compensation (ECT) (In Gear, Throttle Open)" address="115238">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Tip-in Enrichment Compensation C (ECT)" address="115258">
+ <table name="Tip-in Enrichment Compensation (ECT) (Neutral or Closed Throttle)" address="115258">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Tip-in Enrichment Compensation D (ECT)" address="115298">
+ <table name="Tip-in Enrichment Compensation (ECT) (After Start)" address="115298">
   <table name="Coolant Temperature" address="1136e8" />
  </table>
- <table name="Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT)" address="1152b8">
+ <table name="Tip-in Enrichment Disable Throttle Cumulative Threshold (ECT) (In Gear, Throttle Open)" address="1152b8">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT)" address="1152d8">
+ <table name="Tip-in Enrichment Disable Throttle Cumulative Threshold (ECT) (Neutral or Closed Throttle)" address="1152d8">
+  <table name="Coolant Temperature" address="1136a8" />
+ </table>
+ <table name="Fuel Cut Resume Speed Above Idle" address="1152f8">
+  <table name="Coolant Temperature" address="1136a8" />
+ </table>
+ <table name="Fuel Cut Resume Speed Above Idle (Low Vehicle Speed)" address="115318">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
  <table name="Fuel Cut Cylinder Step Delay Neutral (Vehicle Speed)" address="1153b8">
@@ -910,18 +940,18 @@
  <table name="Idle Speed Fuel Feedback I Step MT (RPM Error)" address="115d5c">
   <table name="Engine Speed Error" address="115d28" />
  </table>
- <table name="Idle Speed Fuel Feedback I Step C (RPM Error)" category="Fueling - Idle Speed Feedback" address="115dbc" type="2D" level="4" scaling="per step float f0106c">
+ <table name="Idle Speed Fuel Feedback I Step (RPM Error) (Airflow Feedback High)" category="Fueling - Idle Speed Feedback" address="115dbc" type="2D" level="4" scaling="per step float f0106c">
   <table name="Engine Speed Error" type="Y Axis" address="115d90" elements="11" scaling="rpm float ce021b" />
   <description>Integral step while the idle feedback term is above the I switch threshold.</description>
  </table>
  <table name="Idle Speed Fuel Feedback P Switch Threshold (ECT)" address="115de8">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="Idle Speed Fuel Feedback P A (RPM Error)" category="Fueling - Idle Speed Feedback" address="115e5c" type="2D" level="4" scaling="fraction float 63b3e9">
+ <table name="Idle Speed Fuel Feedback P (RPM Error)" category="Fueling - Idle Speed Feedback" address="115e5c" type="2D" level="4" scaling="fraction float 63b3e9">
   <table name="Engine Speed Error" type="Y Axis" address="115e28" elements="13" scaling="rpm float ce021b" />
   <description>Proportional term by rpm error, while the idle feedback term is below the P switch threshold.</description>
  </table>
- <table name="Idle Speed Fuel Feedback P B (RPM Error)" category="Fueling - Idle Speed Feedback" address="115ebc" type="2D" level="4" scaling="fraction float 63b3e9">
+ <table name="Idle Speed Fuel Feedback P (RPM Error) (Airflow Feedback High)" category="Fueling - Idle Speed Feedback" address="115ebc" type="2D" level="4" scaling="fraction float 63b3e9">
   <table name="Engine Speed Error" type="Y Axis" address="115e90" elements="11" scaling="rpm float ce021b" />
   <description>Proportional term otherwise.</description>
  </table>
@@ -937,11 +967,11 @@
   <table name="Engine Load" address="115fd8" />
   <table name="Engine Speed" address="115fe4" />
  </table>
- <table name="Cranking Fuel IPW Compensation A (RPM)" address="11601c">
+ <table name="Cranking Fuel IPW Compensation (RPM) (TGV Open)" address="11601c">
   <table name="Engine Speed" address="115ffc" />
   <table name="Coolant Temperature" address="116010" />
  </table>
- <table name="Cranking Fuel IPW Compensation B (RPM)" address="11604c">
+ <table name="Cranking Fuel IPW Compensation (RPM) (TGV Closed)" address="11604c">
   <table name="Engine Speed" address="11602c" />
   <table name="Coolant Temperature" address="116040" />
  </table>
@@ -949,16 +979,16 @@
   <table name="Manifold Pressure" address="11605c" />
   <table name="Crank Count" address="116074" />
  </table>
- <table name="After-Start Enrichment A Multiplier (Atm. Pressure x ECT)" address="1160c4">
+ <table name="After-Start Enrichment Ratio Term Multiplier (Atm. Pressure x ECT)" address="1160c4">
   <table name="Atmospheric Pressure" address="1160a8" />
   <table name="Coolant Temperature" address="1160bc" />
  </table>
- <table name="After-Start Enrichment A Overspeed Multiplier" category="Fueling - After-Start Enrichment" address="1160e0" type="3D" level="1" scaling="multiplier uint8 8d3067">
+ <table name="After-Start Enrichment Ratio Term Overspeed Multiplier" category="Fueling - After-Start Enrichment" address="1160e0" type="3D" level="1" scaling="multiplier uint8 8d3067">
   <table name="Engine Speed Over Target" type="X Axis" address="1160d0" elements="2" scaling="rpm float ce021b" />
   <table name="Coolant Temperature" type="Y Axis" address="1160d8" elements="2" scaling="C float 704322" />
   <description>Multiplies enrichment A when the engine runs well over its idle target after an invalid start coolant reading.</description>
  </table>
- <table name="After-Start Enrichment B Multiplier (Atm. Pressure x ECT)" address="1160f4">
+ <table name="After-Start Enrichment Step Term Multiplier (Atm. Pressure x ECT)" address="1160f4">
   <table name="Atmospheric Pressure" address="1160e4" />
   <table name="Coolant Temperature" address="1160ec" />
  </table>
@@ -990,12 +1020,12 @@
   <table name="Engine Load" address="1165e0" />
   <table name="Engine Speed" address="116600" />
  </table>
- <table name="Primary Open Loop Fueling A" category="Fueling - Primary Open Loop" address="1167b8" type="3D" level="4" scaling="fraction uint8 230081">
+ <table name="Primary Open Loop Fueling (TGV Closed)" category="Fueling - Primary Open Loop" address="1167b8" type="3D" level="4" scaling="fraction uint8 230081">
   <table name="Engine Load" type="X Axis" address="116764" elements="13" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="116798" elements="8" scaling="RPM float 5b8451" />
   <description>This is the open loop fuel map. Because there is no feedback in open loop, the actual AFR may differ from the values presented in this table. In addition, the ECU applies a long-term correction (A/F Learning) to open loop fueling from patterns it recognizes in closed loop fueling. Other compensations and minimum enrichment factors exist as well. Because the underlying values of this table are enrichment offsets relative to stoichiometric, AFRs leaner than 14.7, as presented, are not valid. Map A is used while the TGVs are closed and map B while they are open; the ECU ramps between them as the valves move.</description>
  </table>
- <table name="Primary Open Loop Fueling B" category="Fueling - Primary Open Loop" address="11688c" type="3D" level="4" scaling="fraction uint8 230081">
+ <table name="Primary Open Loop Fueling (TGV Open)" category="Fueling - Primary Open Loop" address="11688c" type="3D" level="4" scaling="fraction uint8 230081">
   <table name="Engine Load" type="X Axis" address="116820" elements="13" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="116854" elements="14" scaling="RPM float 5b8451" />
   <description>This is the open loop fuel map. Because there is no feedback in open loop, the actual AFR may differ from the values presented in this table. In addition, the ECU applies a long-term correction (A/F Learning) to open loop fueling from patterns it recognizes in closed loop fueling. Other compensations and minimum enrichment factors exist as well. Because the underlying values of this table are enrichment offsets relative to stoichiometric, AFRs leaner than 14.7, as presented, are not valid. Map A is used while the TGVs are closed and map B while they are open; the ECU ramps between them as the valves move.</description>
@@ -1060,11 +1090,11 @@
   <table name="Coolant Temperature" address="1136e8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="11774c" />
  </table>
- <table name="Cranking Fuel Pulse Width (Stop-Start Restart, Blend A)" address="11782c">
+ <table name="Cranking Fuel Pulse Width (Stop-Start Restart, Late)" address="11782c">
   <table name="Coolant Temperature" address="117800" />
   <table name="Crank Count" address="117820" />
  </table>
- <table name="Cranking Fuel Pulse Width (Stop-Start Restart, Blend B)" address="117888">
+ <table name="Cranking Fuel Pulse Width (Stop-Start Restart, Early)" address="117888">
   <table name="Coolant Temperature" address="11785c" />
   <table name="Crank Count" address="11787c" />
  </table>
@@ -1072,62 +1102,62 @@
   <table name="Battery Voltage" address="117bf4" />
   <table name="Manifold Relative Pressure" address="117c08" />
  </table>
- <table name="After-Start Enrichment A Initial (ECT x Start Type) (Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="117c48" type="3D" level="1" scaling="fraction uint16 627961">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT x Start Type) (Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="117c48" type="3D" level="1" scaling="fraction uint16 627961">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="117c34" elements="5" scaling="type float 5b5d03" />
   <description>As above, Set 2.</description>
  </table>
- <table name="After-Start Enrichment A Initial (ECT x Start Type)" address="117cf4">
+ <table name="After-Start Enrichment Ratio Term Initial (ECT x Start Type)" address="117cf4">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="117ce8" />
  </table>
- <table name="After-Start Enrichment B Initial 1 (ECT x Start Type) (Restart, CVT Neutral)" address="117e58">
+ <table name="After-Start Enrichment Step Term Initial 1 (ECT x Start Type) (Restart, CVT Neutral)" address="117e58">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="117e50" />
  </table>
- <table name="After-Start Enrichment B Initial 1 (ECT x Start Type) (Restart)" address="117ea8">
+ <table name="After-Start Enrichment Step Term Initial 1 (ECT x Start Type) (Restart)" address="117ea8">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="117e98" />
  </table>
- <table name="After-Start Enrichment B Initial 2 (ECT x Start Type) (Restart, CVT Neutral)" address="117f30">
+ <table name="After-Start Enrichment Step Term Initial 2 (ECT x Start Type) (Restart, CVT Neutral)" address="117f30">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="117f28" />
  </table>
- <table name="After-Start Enrichment B Initial 2 (ECT x Start Type) (Restart)" category="Fueling - After-Start Enrichment" address="117f80" type="3D" level="1" scaling="fraction uint16 3fb069">
+ <table name="After-Start Enrichment Step Term Initial 2 (ECT x Start Type) (Restart)" category="Fueling - After-Start Enrichment" address="117f80" type="3D" level="1" scaling="fraction uint16 3fb069">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="117f70" elements="4" scaling="type float 5b5d03" />
   <description>Starting value of part 2 after a hot restart.</description>
  </table>
- <table name="After-Start Enrichment B Initial 3 (ECT x Start Type) (Restart, CVT Neutral)" address="118008">
+ <table name="After-Start Enrichment Step Term Initial 3 (ECT x Start Type) (Restart, CVT Neutral)" address="118008">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="118000" />
  </table>
- <table name="After-Start Enrichment B Initial 3 (ECT x Start Type) (Restart)" address="118058">
+ <table name="After-Start Enrichment Step Term Initial 3 (ECT x Start Type) (Restart)" address="118058">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="118048" />
  </table>
- <table name="After-Start Enrichment B Initial 4 (ECT x Start Type) (Restart, CVT Neutral)" address="1180e0">
+ <table name="After-Start Enrichment Step Term Initial 4 (ECT x Start Type) (Restart, CVT Neutral)" address="1180e0">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="1180d8" />
  </table>
- <table name="After-Start Enrichment B Initial 4 (ECT x Start Type) (Restart)" category="Fueling - After-Start Enrichment" address="118130" type="3D" level="1" scaling="fraction uint16 3fb069">
+ <table name="After-Start Enrichment Step Term Initial 4 (ECT x Start Type) (Restart)" category="Fueling - After-Start Enrichment" address="118130" type="3D" level="1" scaling="fraction uint16 3fb069">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="118120" elements="4" scaling="type float 5b5d03" />
   <description>Starting value of part 4 after a hot restart.</description>
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Open A" address="1181b8">
+ <table name="Transient Fuel Slow Term Accel Gain TGV Open (In Gear, Throttle Open)" address="1181b8">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Manifold Pressure" address="1181b0" />
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Open B" address="118200">
+ <table name="Transient Fuel Slow Term Accel Gain TGV Open (Neutral or Closed Throttle)" address="118200">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Manifold Pressure" address="1181f8" />
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Closed A" address="118248">
+ <table name="Transient Fuel Slow Term Accel Gain TGV Closed (In Gear, Throttle Open)" address="118248">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Manifold Pressure" address="118240" />
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Closed B" address="118294">
+ <table name="Transient Fuel Slow Term Accel Gain TGV Closed (Neutral or Closed Throttle)" address="118294">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Manifold Pressure" address="118288" />
  </table>
@@ -1191,75 +1221,113 @@
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Engine Load" address="1191c8" />
  </table>
- <table name="CL Fueling Target Compensation A (ECT)" address="119240">
+ <table name="CL Fueling Target Compensation (ECT) (TGV Open)" address="119240">
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Engine Load" address="119234" />
  </table>
- <table name="CL Fueling Target Compensation C (Load)" category="Fueling - Closed Loop" address="119318" type="3D" level="4" scaling="fraction uint16 fc1fa4">
+ <table name="CL Fueling Target Compensation (Load) (EGR Active, Catalyst Monitor)" category="Fueling - Closed Loop" address="119318" type="3D" level="4" scaling="fraction uint16 fc1fa4">
   <table name="Engine Load" type="X Axis" address="1192a0" elements="11" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="1192cc" elements="19" scaling="RPM float 5b8451" />
   <description>This is the compensation to the closed loop base fueling target based on load and engine speed. Other compensations (some undefined), are also applied. One of the four tables is used, chosen by two engine state flags.</description>
  </table>
- <table name="CL Fueling Target Compensation D (Load)" category="Fueling - Closed Loop" address="119534" type="3D" level="4" scaling="fraction uint16 fc1fa4">
+ <table name="CL Fueling Target Compensation (Load) (Catalyst Monitor)" category="Fueling - Closed Loop" address="119534" type="3D" level="4" scaling="fraction uint16 fc1fa4">
   <table name="Engine Load" type="X Axis" address="1194bc" elements="11" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="1194e8" elements="19" scaling="RPM float 5b8451" />
   <description>This is the compensation to the closed loop base fueling target based on load and engine speed. Other compensations (some undefined), are also applied. One of the four tables is used, chosen by two engine state flags.</description>
  </table>
- <table name="CL Fueling Target Compensation A (Load)" category="Fueling - Closed Loop" address="119750" type="3D" level="4" scaling="fraction uint16 fc1fa4">
+ <table name="CL Fueling Target Compensation (Load) (EGR Active)" category="Fueling - Closed Loop" address="119750" type="3D" level="4" scaling="fraction uint16 fc1fa4">
   <table name="Engine Load" type="X Axis" address="1196d8" elements="11" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="119704" elements="19" scaling="RPM float 5b8451" />
   <description>This is the compensation to the closed loop base fueling target based on load and engine speed. Other compensations (some undefined), are also applied. One of the four tables is used, chosen by two engine state flags.</description>
  </table>
- <table name="CL Fueling Target Compensation B (Load)" category="Fueling - Closed Loop" address="11996c" type="3D" level="4" scaling="fraction uint16 fc1fa4">
+ <table name="CL Fueling Target Compensation (Load)" category="Fueling - Closed Loop" address="11996c" type="3D" level="4" scaling="fraction uint16 fc1fa4">
   <table name="Engine Load" type="X Axis" address="1198f4" elements="11" scaling="g/rev float fd1c58" />
   <table name="Engine Speed" type="Y Axis" address="119920" elements="19" scaling="RPM float 5b8451" />
   <description>This is the compensation to the closed loop base fueling target based on load and engine speed. Other compensations (some undefined), are also applied. One of the four tables is used, chosen by two engine state flags.</description>
  </table>
- <table name="Exhaust Temperature Estimate 1 A" address="119b7c">
+ <table name="Exhaust Temperature Estimate 1 (Open Loop)" address="119b7c">
   <table name="Engine Load" address="119b10" />
   <table name="Engine Speed" address="119b40" />
  </table>
- <table name="Exhaust Temperature Estimate 1 B" category="Fueling - Exhaust Temperature Model" address="119d50" type="3D" level="4" scaling="C uint16 c0d024">
+ <table name="Exhaust Temperature Estimate 1" category="Fueling - Exhaust Temperature Model" address="119d50" type="3D" level="3" scaling="C uint16 87b993">
   <table name="Engine Load" type="X Axis" address="119ce4" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="119d14" elements="15" scaling="rpm float ce021b" />
-  <description>Steady-state temperature 1, set B.</description>
+  <description>Steady-state temperature 1 without open-loop enrichment.</description>
  </table>
- <table name="Exhaust Temperature 1 Filter Rising" category="Fueling - Exhaust Temperature Model" address="119f1c" type="3D" level="4" scaling="coefficient uint16 e8bce3">
+ <table name="Exhaust Temperature 1 Filter Rising" category="Fueling - Exhaust Temperature Model" address="119f1c" type="3D" level="3" scaling="filter gain uint16 056a54">
   <table name="Engine Load" type="X Axis" address="119eb8" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="119ee8" elements="13" scaling="rpm float ce021b" />
-  <description>Filter coefficient while the estimate rises (by more than 20).</description>
+  <description>Estimate 1 filter gain per run once the target has risen more than 20 C (kept until it falls more than 20 C).</description>
  </table>
- <table name="Exhaust Temperature 1 Filter Falling" category="Fueling - Exhaust Temperature Model" address="11a0b8" type="3D" level="4" scaling="coefficient uint16 e8bce3">
+ <table name="Exhaust Temperature 1 Filter Falling" category="Fueling - Exhaust Temperature Model" address="11a0b8" type="3D" level="3" scaling="filter gain uint16 056a54">
   <table name="Engine Load" type="X Axis" address="11a054" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="11a084" elements="13" scaling="rpm float ce021b" />
-  <description>Filter coefficient while the estimate falls.</description>
+  <description>Estimate 1 filter gain per run once the target has fallen more than 20 C.</description>
  </table>
- <table name="Exhaust Temperature Estimate 2 A" address="11a25c">
+ <table name="Exhaust Temperature Estimate 2 (Open Loop)" address="11a25c">
   <table name="Engine Load" address="11a1f0" />
   <table name="Engine Speed" address="11a220" />
  </table>
- <table name="Exhaust Temperature Estimate 2 B" category="Fueling - Exhaust Temperature Model" address="11a430" type="3D" level="4" scaling="C uint16 c0d024">
+ <table name="Exhaust Temperature Estimate 2" category="Fueling - Exhaust Temperature Model" address="11a430" type="3D" level="3" scaling="C uint16 c0d024">
   <table name="Engine Load" type="X Axis" address="11a3c4" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" address="11a3f4" elements="15" scaling="rpm float ce021b" />
-  <description>Set B.</description>
+  <description>Steady-state temperature 2 without open-loop enrichment; its rise over estimate 1 (plus the fuel cut rise) is filtered and added to estimate 1.</description>
  </table>
- <table name="Exhaust Temperature 2 Filter Rising" category="Fueling - Exhaust Temperature Model" address="11a5fc" type="3D" level="4" scaling="coefficient uint16 e8bce3">
+ <table name="Exhaust Temperature 2 Filter Rising" category="Fueling - Exhaust Temperature Model" address="11a5fc" type="3D" level="3" scaling="filter gain uint16 056a54">
   <table name="Lambda" type="X Axis" address="11a598" elements="12" scaling="lambda float 9e4dce" />
   <table name="Mass Airflow" type="Y Axis" address="11a5c8" elements="13" scaling="g/s float b8a1ab" />
-  <description>Filter coefficient while estimate 1 rises, by lambda (0.75-2) and airflow.</description>
+  <description>Estimate 2 filter gain per run while estimate 1 rises (by more than 20 C), by lambda and airflow.</description>
  </table>
- <table name="Exhaust Temperature 2 Filter Falling" category="Fueling - Exhaust Temperature Model" address="11a798" type="3D" level="4" scaling="coefficient uint16 e8bce3">
+ <table name="Exhaust Temperature 2 Filter Falling" category="Fueling - Exhaust Temperature Model" address="11a798" type="3D" level="3" scaling="filter gain uint16 056a54">
   <table name="Lambda" type="X Axis" address="11a734" elements="12" scaling="lambda float 9e4dce" />
   <table name="Mass Airflow" type="Y Axis" address="11a764" elements="13" scaling="g/s float b8a1ab" />
-  <description>While estimate 1 falls.</description>
+  <description>Estimate 2 filter gain per run while estimate 1 falls.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 6 B" address="11ac7c">
-  <table name="Cylinders Cut" address="11ac54" />
-  <table name="RPM Band" address="11ac64" />
+ <table name="Exhaust Temperature Fuel Cut Entry Rise" address="11a934">
+  <table name="Lambda" address="11a8d0" />
+  <table name="Mass Airflow" address="11a900" />
  </table>
- <table name="Fuel Cut Cylinder Step Delay Other B" address="11acd4">
+ <table name="Fuel Cut Cylinder Step Delay Gear 1 B" address="11ab74">
+  <table name="Cylinders Cut" address="11ab4c" />
+  <table name="RPM Band" address="11ab5c" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 2 B" address="11abcc">
+  <table name="Cylinders Cut" address="11aba4" />
+  <table name="RPM Band" address="11abb4" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 3 B" address="11ac24">
+  <table name="Cylinders Cut" address="11abfc" />
+  <table name="RPM Band" address="11ac0c" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 4 B" category="Fueling - Fuel Cut" address="11ac7c" type="3D" level="3" scaling="ms uint16 28961e">
+  <table name="Cylinders Cut" type="X Axis" address="11ac54" elements="4" scaling="cylinders float 89705f" />
+  <table name="RPM Band" type="Y Axis" address="11ac64" elements="6" scaling="band float a3b340" />
+  <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gear 4 (CVT: gears 4 and above while the CVT state is zero), set B (flag set).</description>
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 5-6 / Other B" address="11acd4">
   <table name="Cylinders Cut" address="11acac" />
   <table name="RPM Band" address="11acbc" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 1 A" address="11ad2c">
+  <table name="Cylinders Cut" address="11ad04" />
+  <table name="RPM Band" address="11ad14" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 2 A" address="11ad84">
+  <table name="Cylinders Cut" address="11ad5c" />
+  <table name="RPM Band" address="11ad6c" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 3 A" address="11addc">
+  <table name="Cylinders Cut" address="11adb4" />
+  <table name="RPM Band" address="11adc4" />
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 4 A" category="Fueling - Fuel Cut" address="11ae34" type="3D" level="3" scaling="ms uint16 28961e">
+  <table name="Cylinders Cut" type="X Axis" address="11ae0c" elements="4" scaling="cylinders float 89705f" />
+  <table name="RPM Band" type="Y Axis" address="11ae1c" elements="6" scaling="band float a3b340" />
+  <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gear 4 (CVT: gears 4 and above while the CVT state is zero), set A (flag clear).</description>
+ </table>
+ <table name="Fuel Cut Cylinder Step Delay Gear 5-6 / Other A" address="11ae8c">
+  <table name="Cylinders Cut" address="11ae64" />
+  <table name="RPM Band" address="11ae74" />
  </table>
  <table name="Rear O2 Feedback Enable Airflow Total" address="11af04">
   <table name="Coolant Temperature" address="11aebc" />
@@ -1328,16 +1396,16 @@
  <table name="Idle Timing Adder TGV Open Drive Load (Load)" address="11cb14">
   <table name="Engine Load" address="11caf0" />
  </table>
- <table name="Start Ignition Offset B Initial (ECT) (Stop-Start Restart)" address="11cb1d">
+ <table name="Start Ignition Offset Cranking Initial (ECT) (Stop-Start Restart)" address="11cb1d">
   <table name="Coolant Temperature" address="11c5dc" />
  </table>
- <table name="Start Ignition Offset B Initial (ECT)" address="11cb2d">
+ <table name="Start Ignition Offset Cranking Initial (ECT)" address="11cb2d">
   <table name="Coolant Temperature" address="11c5dc" />
  </table>
- <table name="Start Ignition Offset B Multiplier (Atm. Pressure)" address="11cb50">
+ <table name="Start Ignition Offset Cranking Multiplier (Atm. Pressure)" address="11cb50">
   <table name="Atmospheric Pressure" address="11cb40" />
  </table>
- <table name="Start Ignition Offset C Multiplier (Atm. Pressure)" address="11cb64">
+ <table name="Start Ignition Offset Run-Up Multiplier (Atm. Pressure)" address="11cb64">
   <table name="Atmospheric Pressure" address="11cb54" />
  </table>
  <table name="Base Timing Coolant Reduction Multiplier (TGV Open, EGR Active, AVCS Inactive)" address="11cba8">
@@ -1349,50 +1417,50 @@
  <table name="Base Timing Minimum" address="11cc08">
   <table name="Coolant Temperature" address="11c59c" />
  </table>
- <table name="Timing Compensation Imm. Non-Cruise B (ECT)" address="11cc68">
+ <table name="Timing Compensation Imm. Non-Cruise (ECT) (Idle)" address="11cc68">
   <table name="Coolant Temperature" address="11c59c" />
  </table>
- <table name="Timing Compensation Imm. Non-Cruise A (ECT)" address="11cc78">
+ <table name="Timing Compensation Imm. Non-Cruise (ECT)" address="11cc78">
   <table name="Coolant Temperature" address="11c59c" />
  </table>
- <table name="Timing Compensation Imm. Cruise B (ECT)" address="11cc88">
+ <table name="Timing Compensation Imm. Cruise (ECT) (Idle)" address="11cc88">
   <table name="Coolant Temperature" address="11c59c" />
  </table>
- <table name="Timing Compensation Imm. Cruise A (ECT)" address="11cc98">
+ <table name="Timing Compensation Imm. Cruise (ECT)" address="11cc98">
   <table name="Coolant Temperature" address="11c59c" />
  </table>
  <table name="Timing Compensation (IAT)" address="11cce8">
   <table name="Intake Temperature" address="11cca8" />
  </table>
- <table name="Cold Start Retard Limit Start Drive A" category="Ignition Timing - Cold Start Retard" address="11cd30" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" address="11cd30" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cd18" elements="6" scaling="rpm float ce021b" />
   <description>Limit base by rpm just after start.</description>
  </table>
- <table name="Cold Start Retard Limit Start A" category="Ignition Timing - Cold Start Retard" address="11cd50" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start (TGV Closed)" category="Ignition Timing - Cold Start Retard" address="11cd50" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cd38" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard just after start, by rpm; set A.</description>
  </table>
- <table name="Cold Start Retard Limit Start Drive B" category="Ignition Timing - Cold Start Retard" address="11cd70" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" address="11cd70" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cd58" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard just after start while driving, by rpm; set B.</description>
  </table>
- <table name="Cold Start Retard Limit Start B" category="Ignition Timing - Cold Start Retard" address="11cd90" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start (TGV Open)" category="Ignition Timing - Cold Start Retard" address="11cd90" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cd78" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard just after start, by rpm; set B.</description>
  </table>
- <table name="Cold Start Retard Limit Drive A" category="Ignition Timing - Cold Start Retard" address="11cdb0" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" address="11cdb0" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cd98" elements="6" scaling="rpm float ce021b" />
   <description>Limit base by rpm once running.</description>
  </table>
- <table name="Cold Start Retard Limit A" category="Ignition Timing - Cold Start Retard" address="11cdd0" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit (TGV Closed)" category="Ignition Timing - Cold Start Retard" address="11cdd0" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cdb8" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard, by rpm; set A.</description>
  </table>
- <table name="Cold Start Retard Limit Drive B" category="Ignition Timing - Cold Start Retard" address="11cdf0" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" address="11cdf0" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cdd8" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard while driving, by rpm; set B.</description>
  </table>
- <table name="Cold Start Retard Limit B" category="Ignition Timing - Cold Start Retard" address="11ce10" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit (TGV Open)" category="Ignition Timing - Cold Start Retard" address="11ce10" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" address="11cdf8" elements="6" scaling="rpm float ce021b" />
   <description>Largest cold-start retard, by rpm; set B.</description>
  </table>
@@ -1413,6 +1481,9 @@
  </table>
  <table name="Warm-Up Retard Multiplier (RPM) Cold Start" address="11cec0">
   <table name="Engine Speed" address="11cea4" />
+ </table>
+ <table name="Fuel Cut Return Timing Retard" address="11cec7">
+  <table name="Coolant Temperature" address="11c59c" />
  </table>
  <table name="Torque Reduction Retard (Request)" address="11cef4">
   <table name="Torque Reduction Request" address="11ced8" />
@@ -1459,7 +1530,7 @@
  <table name="Tip-in Retard End Load (RPM)" address="11d188">
   <table name="Engine Speed" address="11d180" />
  </table>
- <table name="Feedback Correction Retard Value B" address="11d218">
+ <table name="Feedback Correction Retard Value (TGV Fault)" address="11d218">
   <table name="Engine Speed" address="11d1e4" />
  </table>
  <table name="Idle Speed Timing Feedback Start Delay (ECT)" address="11d300">
@@ -1532,7 +1603,7 @@
  <table name="Fine Correction Total Step (RPM)" address="11edfc">
   <table name="Engine Speed" address="11edc8" />
  </table>
- <table name="Start Ignition Offset C Initial" address="11efec">
+ <table name="Start Ignition Offset Run-Up Initial" address="11efec">
   <table name="Coolant Temperature" address="11ef88" />
   <table name="Axis" address="11efc8" />
  </table>
@@ -1622,7 +1693,7 @@
   <table name="Target Idle Speed" type="Y Axis" address="11fd58" elements="5" scaling="rpm float ce021b" />
   <description>Timing correction for a sudden rpm drop, states 3-4, tumble valves closed.</description>
  </table>
- <table name="Warm-Up Retard Base A" address="11fdec">
+ <table name="Warm-Up Retard Base" address="11fdec">
   <table name="Coolant Temperature" address="11fda4" />
   <table name="Engine Load" address="11fde4" />
  </table>
@@ -1630,7 +1701,7 @@
   <table name="Throttle Opening" address="11fe0c" />
   <table name="After-Start Time" address="11fe2c" />
  </table>
- <table name="Warm-Up Retard Base B" address="11fe8c">
+ <table name="Warm-Up Retard Base (A/C On)" address="11fe8c">
   <table name="Coolant Temperature" address="11fe44" />
   <table name="Engine Load" address="11fe84" />
  </table>
@@ -1737,28 +1808,28 @@
  <table name="Idle Airflow Fault Limit (Accelerator)" address="1236c4">
   <table name="Accelerator Pedal Angle" address="123698" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Closing CVT Drive" address="1237ba">
+ <table name="Idle Airflow Base (Warm) TGV Closing CVT Drive" address="1237ba">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Closing CVT" address="1237da">
+ <table name="Idle Airflow Base (Warm) TGV Closing CVT" address="1237da">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Closing CVT Drive" address="12381a">
+ <table name="Idle Airflow Base (Warm-Up) TGV Closing CVT Drive" address="12381a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Closing CVT" address="12383a">
+ <table name="Idle Airflow Base (Warm-Up) TGV Closing CVT" address="12383a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Open CVT Drive" address="12393a">
+ <table name="Idle Airflow Base (Warm) TGV Open CVT Drive" address="12393a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Open CVT" address="12395a">
+ <table name="Idle Airflow Base (Warm) TGV Open CVT" address="12395a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Open CVT Drive" address="12399a">
+ <table name="Idle Airflow Base (Warm-Up) TGV Open CVT Drive" address="12399a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Open CVT" address="1239ba">
+ <table name="Idle Airflow Base (Warm-Up) TGV Open CVT" address="1239ba">
   <table name="Coolant Temperature" address="123314" />
  </table>
  <table name="Idle Airflow Neutral Coasting (Vehicle Speed)" address="123a00">
@@ -1767,25 +1838,19 @@
  <table name="Idle Warm Coolant Temperature (Start Coolant)" address="123a54">
   <table name="Coolant Temperature" address="123a14" />
  </table>
- <table name="Idle Speed Target (Start, State 1)" address="123a74">
+ <table name="Idle Speed Target (Start)" address="123a74">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (After Start, State 2)" address="123a94">
+ <table name="Idle Speed Target (After Start)" address="123a94">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (Below -40C, State 3)" address="123ab4">
+ <table name="Idle Speed Target (Below -40 C)" address="123ab4">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (Warm, State 4 / 7)" address="123ad4">
+ <table name="Idle Speed Target (Warm)" address="123ad4">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (Warm, State 4 / 7, Drive)" address="123af4">
-  <table name="Coolant Temperature" address="123314" />
- </table>
- <table name="Idle Speed Target F" address="123b14">
-  <table name="Coolant Temperature" address="123314" />
- </table>
- <table name="Idle Speed Target G" address="123b34">
+ <table name="Idle Speed Target (Warm, Drive)" address="123af4">
   <table name="Coolant Temperature" address="123314" />
  </table>
  <table name="Idle Speed Target Fall Rate (ECT)" address="123b54">
@@ -1797,10 +1862,10 @@
  <table name="Idle Speed Target Fall Rate (ECT) (Drive)" address="123b94">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (Warm-Up, State 8)" address="123bb4">
+ <table name="Idle Speed Target (Warm-Up)" address="123bb4">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Speed Target (Warm-Up, State 8, Drive)" address="123bd4">
+ <table name="Idle Speed Target (Warm-Up, Drive)" address="123bd4">
   <table name="Coolant Temperature" address="123314" />
  </table>
  <table name="Idle Speed Target Minimum (Intake Cam Angle)" address="123c10">
@@ -1901,16 +1966,16 @@
  <table name="Idle Airflow Speed Drop Adder" address="124120">
   <table name="Engine Speed Rate" address="124118" />
  </table>
- <table name="Idle Airflow Coast-Down Adder A" address="124148">
-  <table name="Engine Speed Above Reference" address="124124" />
+ <table name="Idle Airflow Coast-Down Adder (Engine Speed Rising)" address="124148">
+  <table name="Engine Speed Below Target" address="124124" />
  </table>
- <table name="Idle Airflow Coast-Down Adder B" address="124180">
-  <table name="Engine Speed Above Reference" address="12415c" />
+ <table name="Idle Airflow Coast-Down Adder (Engine Speed Not Rising)" address="124180">
+  <table name="Engine Speed Below Target" address="12415c" />
  </table>
- <table name="Idle Airflow Damping (RPM Rate) A" address="124270">
+ <table name="Idle Airflow Damping Decay (RPM Rate, Adding Air)" address="124270">
   <table name="Engine Speed Rate" address="124240" />
  </table>
- <table name="Idle Airflow Damping (RPM Rate) B" address="1242b8">
+ <table name="Idle Airflow Damping Decay (RPM Rate, Removing Air)" address="1242b8">
   <table name="Engine Speed Rate" address="124288" />
  </table>
  <table name="Idle Airflow Return Reduction RPM Threshold (ECT)" address="1242d0">
@@ -1919,7 +1984,7 @@
  <table name="Idle Airflow Return Reduction Initial (ECT)" address="1242f0">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Return Reduction Initial (ECT) B" address="124310">
+ <table name="Idle Airflow Return Reduction Initial (ECT) (Warm-Up)" address="124310">
   <table name="Coolant Temperature" address="123314" />
  </table>
  <table name="Idle Airflow Learning Step A/C Off" address="1243c0">
@@ -1931,28 +1996,37 @@
  <table name="Idle Airflow Learning Step Initial" address="124420">
   <table name="Learn Count" address="124408" />
  </table>
- <table name="Idle Airflow Learning Offset B" address="124490">
+ <table name="Idle Airflow Learning Offset (Warm Driving Count)" address="124490">
   <table name="Vehicle Speed" address="124478" />
  </table>
- <table name="Requested Torque Rise Step 1 Multiplier (Accelerator)" address="1244bc">
+ <table name="Tip-In Torque Ramp Rate Factor (Pedal, Below Transition)" address="1244bc">
   <table name="Accelerator Pedal Angle" address="1244a8" />
  </table>
- <table name="Requested Torque Rise Step 2 Multiplier (Accelerator)" address="1244e4">
+ <table name="Tip-In Torque Ramp Rate Factor (Pedal, Above Transition)" address="1244e4">
   <table name="Accelerator Pedal Angle" address="1244d0" />
  </table>
  <table name="Idle Speed Feedback RPM Filter (RPM Error)" address="1245d4">
   <table name="Engine Speed Error" address="1245b0" />
  </table>
- <table name="Idle Speed Feedback Table A (RPM)" address="124620">
+ <table name="Idle Speed Feedback Table (RPM) (Manual)" address="124620">
   <table name="Engine Speed" address="1245f8" />
  </table>
- <table name="Idle Speed Feedback Table B (RPM)" address="124670">
+ <table name="Idle Speed Feedback Table (RPM) (CVT)" address="124670">
   <table name="Engine Speed" address="124648" />
+ </table>
+ <table name="Idle Airflow Stall Prevention Prediction Limit (RPM)" address="1247e8">
+  <table name="Engine Speed" address="1247d0" />
+ </table>
+ <table name="Idle Airflow Stall Prevention Prediction Offset (RPM)" address="124818">
+  <table name="Engine Speed" address="124800" />
+ </table>
+ <table name="Idle Airflow Stall Prevention (Predicted Shortfall)" address="124858">
+  <table name="Predicted Speed Shortfall" address="124830" />
  </table>
  <table name="Idle Airflow Return Reduction Gain (ECT)" address="1248ac">
   <table name="Coolant Temperature" address="124880" />
  </table>
- <table name="Idle Airflow Return Reduction Gain (ECT) B" address="124904">
+ <table name="Idle Airflow Return Reduction Gain (ECT) (Warm-Up)" address="124904">
   <table name="Coolant Temperature" address="1248d8" />
  </table>
  <table name="Requested Torque Limit (Load x RPM)" address="12499c">
@@ -1967,26 +2041,23 @@
   <table name="Intake Temperature" address="124ba4" />
   <table name="Engine Speed" address="124bac" />
  </table>
- <table name="Idle Airflow Dashpot Factor Minimum" category="Idle Control" address="124c3c" type="3D" level="1" scaling="multiplier uint16 1b2d24">
-  <table name="Engine Speed" type="X Axis" address="124bbc" elements="16" scaling="rpm float ce021b" />
-  <table name="Coolant Temperature" type="Y Axis" address="124bfc" elements="16" scaling="C float 704322" />
-  <description>Lower limit of the dashpot factor.</description>
+ <table name="Idle Airflow Dashpot" address="124c3c">
+  <table name="Engine Speed" address="124bbc" />
+  <table name="Coolant Temperature" address="124bfc" />
  </table>
- <table name="Idle Airflow Dashpot Factor Decrease" category="Idle Control" address="124ebc" type="3D" level="1" scaling="per step uint16 bb04e9">
-  <table name="Engine Speed" type="X Axis" address="124e3c" elements="16" scaling="rpm float ce021b" />
-  <table name="Coolant Temperature" type="Y Axis" address="124e7c" elements="16" scaling="C float 704322" />
-  <description>How fast the dashpot factor decreases.</description>
+ <table name="Idle Airflow Dashpot (Fuel Cut)" address="124ebc">
+  <table name="Engine Speed" address="124e3c" />
+  <table name="Coolant Temperature" address="124e7c" />
  </table>
- <table name="Idle Airflow Dashpot Factor Increase" category="Idle Control" address="12513c" type="3D" level="1" scaling="per step uint16 bb04e9">
-  <table name="Engine Speed" type="X Axis" address="1250bc" elements="16" scaling="rpm float ce021b" />
-  <table name="Coolant Temperature" type="Y Axis" address="1250fc" elements="16" scaling="C float 704322" />
-  <description>How fast the factor returns, up to 1.</description>
+ <table name="Idle Airflow Dashpot (Fuel Cut Pending)" address="12513c">
+  <table name="Engine Speed" address="1250bc" />
+  <table name="Coolant Temperature" address="1250fc" />
  </table>
- <table name="Idle Speed Feedback P Airflow A" address="1253ac">
+ <table name="Idle Speed Feedback P Airflow (CVT)" address="1253ac">
   <table name="Engine Speed Error" address="12533c" />
   <table name="Engine Speed Rate" address="12537c" />
  </table>
- <table name="Idle Speed Feedback P Airflow B" address="12559c">
+ <table name="Idle Speed Feedback P Airflow (Manual)" address="12559c">
   <table name="Engine Speed Error" address="12552c" />
   <table name="Engine Speed Rate" address="12556c" />
  </table>
@@ -2074,7 +2145,7 @@
   <table name="Coolant Temperature (X)" address="12625c" />
   <table name="Coolant Temperature (Y)" address="126288" />
  </table>
- <table name="Idle Airflow External Request (RPM x Request)" address="126424">
+ <table name="Idle Throttle Minimum (External Request)" address="126424">
   <table name="Engine Speed" address="1263a8" />
   <table name="External Request" address="1263e0" />
  </table>
@@ -2113,21 +2184,13 @@
   <table name="IAM" address="13aa14" />
   <table name="Engine Speed" address="13aa1c" />
  </table>
- <table name="Target Throttle Plate Position A (Requested Torque)" address="13ab1c">
+ <table name="Target Throttle Plate Position (Requested Torque) (TGV Closed)" address="13ab1c">
   <table name="Requested Torque" address="13aa2c" />
   <table name="Engine Speed" address="13aaec" />
  </table>
- <table name="Target Throttle Plate Position B (Requested Torque)" address="13b0a4">
+ <table name="Target Throttle Plate Position (Requested Torque) (TGV Open)" address="13b0a4">
   <table name="Requested Torque" address="13af9c" />
   <table name="Engine Speed" address="13b05c" />
- </table>
- <table name="Target Throttle Plate Position Unused 1" address="13b854">
-  <table name="Torque Ratio" address="13b764" />
-  <table name="Engine Speed" address="13b824" />
- </table>
- <table name="Target Throttle Plate Position Unused 2" address="13bddc">
-  <table name="Torque Ratio" address="13bcd4" />
-  <table name="Engine Speed" address="13bd94" />
  </table>
  <table name="Target Throttle Plate Position (TGV Closed, EGR Off, EyeSight Cruise)" address="13c58c">
   <table name="Torque Ratio" address="13c49c" />
@@ -2149,35 +2212,35 @@
   <table name="Torque Ratio" address="13df0c" />
   <table name="Engine Speed" address="13df14" />
  </table>
- <table name="Requested Torque Fall Upper Threshold A (RPM x Gear)" address="13e4c0">
+ <table name="Tip-Out Torque Ceiling (A/C On)" address="13e4c0">
   <table name="Engine Speed" address="13e484" />
   <table name="Gear" address="13e4ac" />
  </table>
- <table name="Requested Torque Fall Lower Threshold A (RPM x Gear)" address="13e5c4">
+ <table name="Tip-Out Torque Ramp Transition (A/C On)" address="13e5c4">
   <table name="Engine Speed" address="13e588" />
   <table name="Gear" address="13e5b0" />
  </table>
- <table name="Requested Torque Fall Step 1 A (RPM x Gear)" address="13e6c8">
+ <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On)" address="13e6c8">
   <table name="Engine Speed" address="13e68c" />
   <table name="Gear" address="13e6b4" />
  </table>
- <table name="Requested Torque Fall Step 2 A (RPM x Gear)" address="13e7cc">
+ <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On)" address="13e7cc">
   <table name="Engine Speed" address="13e790" />
   <table name="Gear" address="13e7b8" />
  </table>
- <table name="Requested Torque Fall Upper Threshold B (RPM x Gear)" address="13e8d0">
+ <table name="Tip-Out Torque Ceiling" address="13e8d0">
   <table name="Engine Speed" address="13e894" />
   <table name="Gear" address="13e8bc" />
  </table>
- <table name="Requested Torque Fall Lower Threshold B (RPM x Gear)" address="13e9d4">
+ <table name="Tip-Out Torque Ramp Transition" address="13e9d4">
   <table name="Engine Speed" address="13e998" />
   <table name="Gear" address="13e9c0" />
  </table>
- <table name="Requested Torque Fall Step 1 B (RPM x Gear)" address="13ead8">
+ <table name="Tip-Out Torque Ramp Rate (Fast)" address="13ead8">
   <table name="Engine Speed" address="13ea9c" />
   <table name="Gear" address="13eac4" />
  </table>
- <table name="Requested Torque Fall Step 2 B (RPM x Gear)" address="13ebdc">
+ <table name="Tip-Out Torque Ramp Rate (Slow)" address="13ebdc">
   <table name="Engine Speed" address="13eba0" />
   <table name="Gear" address="13ebc8" />
  </table>
@@ -2220,16 +2283,16 @@
   <table name="Coolant Temperature" type="Y Axis" address="12b4cc" elements="16" scaling="C float 704322" />
   <description>Intake cam target during warm-up, by coolant temperature.</description>
  </table>
- <table name="Intake Cam Feedback Compensation A (Oil Temp)" address="12b620">
+ <table name="Intake Cam Feedback Compensation (Oil Temp) (Positive Error)" address="12b620">
   <table name="Engine Oil Temperature" address="12b5e0" />
  </table>
- <table name="Intake Cam Feedback Compensation B (Oil Temp)" address="12b670">
+ <table name="Intake Cam Feedback Compensation (Oil Temp) (Negative Error)" address="12b670">
   <table name="Engine Oil Temperature" address="12b630" />
  </table>
- <table name="Intake Cam Feedback Compensation C (Oil Temp)" address="12b6c0">
+ <table name="Intake Cam Feedback Compensation (Oil Temp) (Positive Error, Pedal Released, Stationary)" address="12b6c0">
   <table name="Engine Oil Temperature" address="12b680" />
  </table>
- <table name="Intake Cam Feedback Compensation D (Oil Temp)" address="12b710">
+ <table name="Intake Cam Feedback Compensation (Oil Temp) (Negative Error, Pedal Released, Stationary)" address="12b710">
   <table name="Engine Oil Temperature" address="12b6d0" />
  </table>
  <table name="Intake Cam Feedback Multiplier Bank 1" address="12b728">
@@ -2259,7 +2322,7 @@
  <table name="Intake Cam Duty Oil Temperature Factor" address="12baa4">
   <table name="Engine Oil Temperature" address="12ba98" />
  </table>
- <table name="Intake Cam Duty Oil Temperature Factor B" address="12babc">
+ <table name="Intake Cam Duty Oil Temperature Factor (Cam Control Started)" address="12babc">
   <table name="Engine Oil Temperature" address="12bab0" />
  </table>
  <table name="Intake Cam Duty Battery Voltage Factor" address="12bae4">
@@ -2354,10 +2417,10 @@
   <table name="CVT State" type="Y Axis" address="1376e4" elements="4" scaling="raw float 81064a" />
   <description>Pedal limit factor used in one CVT transmission state.</description>
  </table>
- <table name="Self-Test Reference: Accelerator Limit Factor A" address="10ce04">
+ <table name="Self-Test Reference: Accelerator Limit Factor (Vehicle Speed)" address="10ce04">
   <table name="Vehicle Speed" address="10cdfc" />
  </table>
- <table name="Self-Test Reference: Accelerator Limit Factor B" address="10ce14">
+ <table name="Self-Test Reference: Accelerator Limit Factor (CVT State)" address="10ce14">
   <table name="CVT State" address="10ce0c" />
  </table>
  <table name="Self-Test Reference: Requested Torque Scaling (RPM)" address="10ce24">
@@ -2368,6 +2431,9 @@
  </table>
  <table name="Self-Test Reference: Idle Throttle Atmospheric Factor" address="10ce44">
   <table name="Atmospheric Pressure" address="10ce3c" />
+ </table>
+ <table name="Self-Test Reference: Idle Throttle Intake Temp Factor" address="10ce54">
+  <table name="Intake Air Temperature" address="10ce4c" />
  </table>
  <table name="Self-Test Reference: Requested Torque Limit (Gear)" address="10ce64">
   <table name="Gear" address="10ce5c" />
@@ -2389,37 +2455,37 @@
   <table name="Throttle Opening" address="110d70" />
   <table name="Engine Speed" address="110d78" />
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (Key Start, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="1139ed" type="2D" level="1" scaling="count uint8 f27e7f">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (Key Start, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="1139ed" type="2D" level="1" scaling="count uint8 f27e7f">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, Start Mode 0-2, Set 2.</description>
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (CVT Neutral, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="1139fd" type="2D" level="1" scaling="count uint8 f27e7f">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (CVT Neutral, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="1139fd" type="2D" level="1" scaling="count uint8 f27e7f">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, CVT Neutral, Set 2.</description>
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (Stop-Start Restart, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="113a0d" type="2D" level="1" scaling="count uint8 f27e7f">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (Stop-Start Restart, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" address="113a0d" type="2D" level="1" scaling="count uint8 f27e7f">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, Start Mode 3-4, Set 2.</description>
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (Key Start)" category="Fueling - After-Start Enrichment" address="113a1d" type="2D" level="1" scaling="count uint8 f27e7f">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (Key Start)" category="Fueling - After-Start Enrichment" address="113a1d" type="2D" level="1" scaling="count uint8 f27e7f">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, Start Mode 0-2.</description>
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (CVT Neutral)" category="Fueling - After-Start Enrichment" address="113a2d" type="2D" level="1" scaling="count uint8 f27e7f">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (CVT Neutral)" category="Fueling - After-Start Enrichment" address="113a2d" type="2D" level="1" scaling="count uint8 f27e7f">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, CVT Neutral.</description>
  </table>
- <table name="After-Start Enrichment A Decay Interval (ECT) (Stop-Start Restart)" category="Fueling - After-Start Enrichment" address="113a3d" type="2D" level="1" scaling="count uint8 abd225">
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT) (Stop-Start Restart)" category="Fueling - After-Start Enrichment" address="113a3d" type="2D" level="1" scaling="count uint8 abd225">
   <table name="Coolant Temperature" type="Y Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <description>Steps between decay steps of enrichment A, Start Mode 3-4.</description>
  </table>
- <table name="After-Start Enrichment A Decay Factor (ECT) (Key Start)" address="114284">
+ <table name="After-Start Enrichment Ratio Term Decay Factor (ECT) (Key Start)" address="114284">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Decay Factor (ECT) (CVT Neutral)" address="1142a4">
+ <table name="After-Start Enrichment Ratio Term Decay Factor (ECT) (CVT Neutral)" address="1142a4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
- <table name="After-Start Enrichment A Decay Factor (ECT) (Stop-Start Restart)" address="1142c4">
+ <table name="After-Start Enrichment Ratio Term Decay Factor (ECT) (Stop-Start Restart)" address="1142c4">
   <table name="Coolant Temperature" address="1136a8" />
  </table>
  <table name="Cranking Fuel Pulse Width (First Start)" address="1178cc">
@@ -2464,17 +2530,17 @@
   <table name="Coolant Temperature" address="1136a8" />
   <table name="Crank Count" address="117bac" />
  </table>
- <table name="After-Start Enrichment A Decay Start (ECT x Start Type) (Key Start)" category="Fueling - After-Start Enrichment" address="117d60" type="3D" level="1" scaling="fraction uint16 0767b3">
+ <table name="After-Start Enrichment Ratio Term Decay Start (ECT x Start Type) (Key Start)" category="Fueling - After-Start Enrichment" address="117d60" type="3D" level="1" scaling="fraction uint16 0767b3">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="117d54" elements="3" scaling="type float 5b5d03" />
   <description>Time after start before enrichment A starts to decay, Start Mode 0-2.</description>
  </table>
- <table name="After-Start Enrichment A Decay Start (ECT x Start Type) (CVT Neutral)" category="Fueling - After-Start Enrichment" address="117dc8" type="3D" level="1" scaling="fraction uint16 a6e041">
+ <table name="After-Start Enrichment Ratio Term Decay Start (ECT x Start Type) (CVT Neutral)" category="Fueling - After-Start Enrichment" address="117dc8" type="3D" level="1" scaling="fraction uint16 a6e041">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="117dc0" elements="2" scaling="type float 5b5d03" />
   <description>Time after start before enrichment A starts to decay, CVT Neutral.</description>
  </table>
- <table name="After-Start Enrichment A Decay Start (ECT x Start Type) (Stop-Start Restart)" category="Fueling - After-Start Enrichment" address="117e10" type="3D" level="1" scaling="fraction uint16 a6e041">
+ <table name="After-Start Enrichment Ratio Term Decay Start (ECT x Start Type) (Stop-Start Restart)" category="Fueling - After-Start Enrichment" address="117e10" type="3D" level="1" scaling="fraction uint16 a6e041">
   <table name="Coolant Temperature" type="X Axis" address="1136a8" elements="16" scaling="C float 704322" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="117e08" elements="2" scaling="type float 5b5d03" />
   <description>Time after start before enrichment A starts to decay, Start Mode 3-4.</description>
@@ -2509,106 +2575,113 @@
   <table name="Engine Speed" address="11ef20" />
   <table name="Coolant Temperature" address="11ef60" />
  </table>
- <table name="Requested Torque Rise Threshold 1 (Drive Mode 1, Default)" address="126794">
+ <table name="Idle Airflow Coast-Down Adder Decay" address="1241bc">
+  <table name="Engine Speed Below Target" address="124194" />
+ </table>
+ <table name="Idle Airflow Coast-Down Floor (Speed Drop Easing)" address="1241f4">
+  <table name="Engine Speed Change" address="1241d0" />
+ </table>
+ <table name="Idle Airflow Coast-Down Floor (Speed Drop Steepening)" address="12422c">
+  <table name="Engine Speed Change" address="124208" />
+ </table>
+ <table name="Tip-In Torque Initial Step (Drive Mode 1, Default)" address="126794">
   <table name="Engine Speed" address="126750" />
   <table name="Gear" address="126780" />
  </table>
- <table name="Requested Torque Rise Threshold 1 (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="1268c8" type="3D" level="1" scaling="Nm float 706f79">
+ <table name="Tip-In Torque Initial Step (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="1268c8" type="3D" level="3" scaling="Nm float 706f79">
   <table name="Engine Speed" type="X Axis" address="126884" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" address="1268b4" elements="5" scaling="gear float 49c24c" />
-  <description>Rise limiting applies once the torque limit is at or above this (drive mode 2, Sport).</description>
+  <description>On tip-in the limited requested torque may jump at once to this torque and then ramps up to the pedal request; a request below it passes unlimited. Engine speed x gear. Drive mode 2 (Sport).</description>
  </table>
- <table name="Requested Torque Rise Threshold 1 (Drive Mode 3, Intelligent)" address="1269fc">
+ <table name="Tip-In Torque Initial Step (Drive Mode 3, Intelligent)" address="1269fc">
   <table name="Engine Speed" address="1269b8" />
   <table name="Gear" address="1269e8" />
  </table>
- <table name="Requested Torque Rise Threshold 2 (Drive Mode 1, Default)" address="126b30">
+ <table name="Tip-In Torque Ramp Transition (Drive Mode 1, Default)" address="126b30">
   <table name="Engine Speed" address="126aec" />
   <table name="Gear" address="126b1c" />
  </table>
- <table name="Requested Torque Rise Threshold 2 (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="126c64" type="3D" level="1" scaling="Nm float 706f79">
+ <table name="Tip-In Torque Ramp Transition (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="126c64" type="3D" level="3" scaling="Nm float 706f79">
   <table name="Engine Speed" type="X Axis" address="126c20" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" address="126c50" elements="5" scaling="gear float 49c24c" />
-  <description>Second rise limiting threshold (drive mode 2, Sport).</description>
+  <description>The tip-in torque ramp rises at the below-transition rate up to this torque, then at the above-transition rate until it meets the pedal request. Drive mode 2 (Sport).</description>
  </table>
- <table name="Requested Torque Rise Threshold 2 (Drive Mode 3, Intelligent)" address="126d98">
+ <table name="Tip-In Torque Ramp Transition (Drive Mode 3, Intelligent)" address="126d98">
   <table name="Engine Speed" address="126d54" />
   <table name="Gear" address="126d84" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 1, Default, CVT B)" address="126ecc">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 1, Default, CVT)" address="126ecc">
   <table name="Engine Speed" address="126e88" />
   <table name="Gear" address="126eb8" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 2, Sport, CVT B)" category="Drive-by-Wire Throttle (DBW)" address="126fe8" type="3D" level="1" scaling="Nm per step float f8d2f4">
-  <table name="Engine Speed" type="X Axis" address="126fbc" elements="6" scaling="rpm float ce021b" />
-  <table name="Gear" type="Y Axis" address="126fd4" elements="5" scaling="gear float 49c24c" />
-  <description>CVT with the CVT state at or above 28 (drive mode 2, Sport).</description>
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 2, Sport, CVT)" address="126fe8">
+  <table name="Engine Speed" address="126fbc" />
+  <table name="Gear" address="126fd4" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 3, Intelligent, CVT B)" category="Drive-by-Wire Throttle (DBW)" address="12708c" type="3D" level="1" scaling="Nm per step float f8d2f4">
-  <table name="Engine Speed" type="X Axis" address="127060" elements="6" scaling="rpm float ce021b" />
-  <table name="Gear" type="Y Axis" address="127078" elements="5" scaling="gear float 49c24c" />
-  <description>CVT with the CVT state at or above 28 (drive mode 3, Intelligent).</description>
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 3, Intelligent, CVT)" address="12708c">
+  <table name="Engine Speed" address="127060" />
+  <table name="Gear" address="127078" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 1, Default)" address="127148">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 1, Default)" address="127148">
   <table name="Engine Speed" address="127104" />
   <table name="Gear" address="127134" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="12727c" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="12727c" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" address="127238" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" address="127268" elements="5" scaling="gear float 49c24c" />
-  <description>x the pedal multiplier 1. MT, or CVT with the CVT state below 28 (drive mode 2, Sport).</description>
+  <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 2 (Sport).</description>
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 3, Intelligent)" address="1273b0">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 3, Intelligent)" address="1273b0">
   <table name="Engine Speed" address="12736c" />
   <table name="Gear" address="12739c" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 1, Default, CVT B)" address="1274e4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 1, Default, CVT)" address="1274e4">
   <table name="Engine Speed" address="1274a0" />
   <table name="Gear" address="1274d0" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 2, Sport, CVT B)" address="127618">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 2, Sport, CVT)" address="127618">
   <table name="Engine Speed" address="1275d4" />
   <table name="Gear" address="127604" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 3, Intelligent, CVT B)" address="12774c">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 3, Intelligent, CVT)" address="12774c">
   <table name="Engine Speed" address="127708" />
   <table name="Gear" address="127738" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 1, Default)" address="127880">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 1, Default)" address="127880">
   <table name="Engine Speed" address="12783c" />
   <table name="Gear" address="12786c" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="1279b4" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" address="1279b4" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" address="127970" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" address="1279a0" elements="5" scaling="gear float 49c24c" />
-  <description>x the pedal multiplier 2. MT, or CVT with the CVT state below 28 (drive mode 2, Sport).</description>
+  <description>Torque added per 8 ms run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 2 (Sport).</description>
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 3, Intelligent)" address="127ae8">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 3, Intelligent)" address="127ae8">
   <table name="Engine Speed" address="127aa4" />
   <table name="Gear" address="127ad4" />
  </table>
- <table name="Requested Torque Rise Threshold 1 (Drive Mode 4)" address="127dc8">
+ <table name="Tip-In Torque Initial Step (Drive Mode 4, Sport Sharp)" address="127dc8">
   <table name="Engine Speed" address="127d84" />
   <table name="Gear" address="127db4" />
  </table>
- <table name="Requested Torque Rise Threshold 2 (Drive Mode 4)" address="127efc">
+ <table name="Tip-In Torque Ramp Transition (Drive Mode 4, Sport Sharp)" address="127efc">
   <table name="Engine Speed" address="127eb8" />
   <table name="Gear" address="127ee8" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 4)" address="128030">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 4, Sport Sharp)" address="128030">
   <table name="Engine Speed" address="127fec" />
   <table name="Gear" address="12801c" />
  </table>
- <table name="Requested Torque Rise Step 1 (Drive Mode 4, CVT B)" category="Drive-by-Wire Throttle (DBW)" address="128164" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 4, Sport Sharp, CVT)" category="Drive-by-Wire Throttle (DBW)" address="128164" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" address="128120" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" address="128150" elements="5" scaling="gear float 49c24c" />
-  <description>CVT with the CVT state at or above 28 (drive mode 4 or 7).</description>
+  <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is at or above 28. Drive mode 4.</description>
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 4)" address="128298">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 4, Sport Sharp)" address="128298">
   <table name="Engine Speed" address="128254" />
   <table name="Gear" address="128284" />
  </table>
- <table name="Requested Torque Rise Step 2 (Drive Mode 4, CVT B)" address="1283cc">
+ <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 4, Sport Sharp, CVT)" address="1283cc">
   <table name="Engine Speed" address="128388" />
   <table name="Gear" address="1283b8" />
  </table>
@@ -2627,9 +2700,8 @@
  <table name="Idle Throttle Airflow Atmospheric Factor" address="1390dc">
   <table name="Atmospheric Pressure" address="1390c0" />
  </table>
- <table name="Idle Throttle Airflow Map" category="Drive-by-Wire Throttle (DBW)" address="139114" type="2D" level="1" scaling="raw uint16 a7eeac">
-  <table name="Throttle Opening" type="Y Axis" address="1390ec" elements="10" scaling="% float 4527a7" />
-  <description>Airflow by throttle opening and rpm; read backwards to turn the idle airflow into an idle throttle opening.</description>
+ <table name="Idle Throttle Airflow Intake Temp Factor" address="139114">
+  <table name="Intake Air Temperature" address="1390ec" />
  </table>
  <table name="Requested Torque Limit (Gear) MT" address="139134">
   <table name="Gear" address="139128" />
@@ -2662,56 +2734,60 @@
   <table name="Engine Speed" address="13a9fc" />
   <table name="Gear" address="13aa04" />
  </table>
- <table name="Requested Torque (Drive Mode 4, MT)" category="Drive-by-Wire Throttle (DBW)" address="13dfc0" type="3D" level="4" scaling="Nm uint16 1844d7">
+ <table name="Requested Torque (Drive Mode 4, Sport Sharp, MT)" category="Drive-by-Wire Throttle (DBW)" address="13dfc0" type="3D" level="4" scaling="Nm uint16 1844d7">
   <table name="Accelerator Pedal Angle" type="X Axis" address="13df3c" elements="16" scaling="% float f2307c" />
   <table name="Engine Speed" type="Y Axis" address="13df7c" elements="17" scaling="rpm float ce021b" />
   <description>Engine torque requested for this pedal angle and rpm. Drive mode 4. Manual-transmission ROMs, and CVT ROMs in transmission state 4 or above.</description>
  </table>
- <table name="Requested Torque (Drive Mode 4, CVT)" category="Drive-by-Wire Throttle (DBW)" address="13e264" type="3D" level="4" scaling="Nm uint16 1844d7">
+ <table name="Requested Torque (Drive Mode 4, Sport Sharp, CVT)" category="Drive-by-Wire Throttle (DBW)" address="13e264" type="3D" level="4" scaling="Nm uint16 1844d7">
   <table name="Accelerator Pedal Angle" type="X Axis" address="13e1e0" elements="16" scaling="% float f2307c" />
   <table name="Engine Speed" type="Y Axis" address="13e220" elements="17" scaling="rpm float ce021b" />
   <description>Engine torque requested for this pedal angle and rpm. Drive mode 4 (the fourth SI-DRIVE position; Sport Sharp on the FA20DIT), CVT.</description>
  </table>
- <table name="Idle Airflow Base After Start (State 2) TGV Closing MT" address="12371a">
+ <table name="Idle Throttle Airflow Map" address="13ed04">
+  <table name="Throttle Opening" address="13eca4" />
+  <table name="Engine Speed" address="13ece4" />
+ </table>
+ <table name="Idle Airflow Base (After Start) TGV Closing MT" address="12371a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base After Start (State 2) TGV Closing CVT" address="12373a">
+ <table name="Idle Airflow Base (After Start) TGV Closing CVT" address="12373a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Below -40C (State 3) TGV Closing MT" address="12375a">
+ <table name="Idle Airflow Base (Below -40 C) TGV Closing MT" address="12375a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Below -40C (State 3) TGV Closing CVT" address="12377a">
+ <table name="Idle Airflow Base (Below -40 C) TGV Closing CVT" address="12377a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Closing MT" address="12379a">
+ <table name="Idle Airflow Base (Warm) TGV Closing MT" address="12379a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Closing MT" address="1237fa">
+ <table name="Idle Airflow Base (Warm-Up) TGV Closing MT" address="1237fa">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Start (State 1) TGV Open MT" address="12385a">
+ <table name="Idle Airflow Base (Start) TGV Open MT" address="12385a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Start (State 1) TGV Open CVT" address="12387a">
+ <table name="Idle Airflow Base (Start) TGV Open CVT" address="12387a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base After Start (State 2) TGV Open MT" address="12389a">
+ <table name="Idle Airflow Base (After Start) TGV Open MT" address="12389a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base After Start (State 2) TGV Open CVT" address="1238ba">
+ <table name="Idle Airflow Base (After Start) TGV Open CVT" address="1238ba">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Below -40C (State 3) TGV Open MT" address="1238da">
+ <table name="Idle Airflow Base (Below -40 C) TGV Open MT" address="1238da">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Below -40C (State 3) TGV Open CVT" address="1238fa">
+ <table name="Idle Airflow Base (Below -40 C) TGV Open CVT" address="1238fa">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm (State 4 / 7) TGV Open MT" address="12391a">
+ <table name="Idle Airflow Base (Warm) TGV Open MT" address="12391a">
   <table name="Coolant Temperature" address="123314" />
  </table>
- <table name="Idle Airflow Base Warm-Up (State 8) TGV Open MT" address="12397a">
+ <table name="Idle Airflow Base (Warm-Up) TGV Open MT" address="12397a">
   <table name="Coolant Temperature" address="123314" />
  </table>
  <table name="Coolant Temp Sensor Scaling" address="129e50">
@@ -2781,6 +2857,11 @@
  <table name="Timing Comp Minimum Load (Per Cylinder)" address="11c440" />
  <table name="Timing Comp Minimum Coolant Temp (Per Cylinder)" address="11c444" />
  <table name="Base Timing Idle Vehicle Speed Threshold" address="11c098" />
+ <table name="Fuel Cut Resume Low Vehicle Speed" address="1132d4" />
+ <table name="Fuel Cut Resume Fast Deceleration Threshold" address="1132e8" />
+ <table name="Fuel Cut Entry Above Resume Speed" address="113308" />
+ <table name="Fuel Cut Re-Entry Above Resume Speed" address="11330c" />
+ <table name="Fuel Cut Re-Entry Above Resume Speed (Initial)" address="113310" />
  <table name="Stationary Rev Limit Speed A Reset" address="1133d0" />
  <table name="Stationary Rev Limit Speed B" address="1133d4" />
  <table name="Stationary Rev Limit Speed B Reset" address="1133d8" />
@@ -2791,6 +2872,7 @@
  <table name="Stationary Rev Limit Time B" address="112d3a" />
  <table name="Stationary Rev Limit Time C" address="112d3c" />
  <table name="Stationary Rev Limit Cut Resume" address="1133ec" />
+ <table name="Fuel Cut Resume Speed Fast Deceleration Adder" address="1132e4" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED" address="128d20" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED (2)" address="128d2c" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="128d38" />
