@@ -1137,25 +1137,35 @@
   <table name="Coolant Temperature" type="Y Axis" elements="12" scaling="C float 704322" />
   <description>Time after start that selects duty B over the fixed 17 %.</description>
  </table>
- <table name="Accelerator Limit Factor (RPM) A" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (RPM)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Pedal limit factor by rpm, limiter state 0.</description>
+  <description>Multiplier on the accelerator pedal position by engine speed, used instead of the vehicle speed table while a vehicle speed signal fault is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (RPM) B" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (RPM) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Pedal limit factor by rpm, limiter state set.</description>
+  <description>Used instead of Accelerator Limit Factor (RPM) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) B" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
-  <description>limiter state 0, drive mode 3 (Intelligent).</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) in drive mode 3 (Intelligent).
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) C" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
-  <description>limiter state set, drive mode other than 3.</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) D" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag, Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
-  <description>limiter state set, drive mode 3 (Intelligent).</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) while the VDC flag is set, in drive mode 3 (Intelligent).
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
  <table name="Advance Multiplier (Initial)" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="multiplier float c38733">
   <description>IAM value after a reset and at the start of a re-evaluation.</description>
@@ -1187,13 +1197,13 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>As Set 1, when the coolant was outside -50..120 C at start.</description>
  </table>
+ <table name="After-Start Enrichment Ratio Term Initial (ECT) (Coolant Sensor Fault, Restart)" category="Fueling - After-Start Enrichment" type="2D" level="4" scaling="fraction uint16 627961">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>As Set 1 Hot, when the coolant was outside -50..120 C at start.</description>
+ </table>
  <table name="After-Start Enrichment Ratio Term Initial (ECT) (Restart)" category="Fueling - After-Start Enrichment" type="2D" level="4" scaling="fraction uint16 627961">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Starting value of enrichment A when after a hot restart.</description>
- </table>
- <table name="After-Start Enrichment Ratio Term Initial (ECT) (Restart, Coolant Sensor Fault)" category="Fueling - After-Start Enrichment" type="2D" level="4" scaling="fraction uint16 627961">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>As Set 1 Hot, when the coolant was outside -50..120 C at start.</description>
  </table>
  <table name="After-Start Enrichment Ratio Term Initial (ECT) (Stop-Start Restart)" category="Fueling - After-Start Enrichment" type="2D" level="4" scaling="fraction uint16 627961">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
@@ -1337,17 +1347,17 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>This is a minimum for the base timing in idle mode, by coolant temperature: when the switch that enables it is set, the idle base timing is not allowed below this value (it is ramped in). With the switch off, this table has no effect.</description>
  </table>
+ <table name="Base Timing Idle (In Gear, TGV Closed, Above Speed Threshold)" category="Ignition Timing - Advance" type="2D" level="1" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
+  <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
+  <description>This is the base timing in idle mode when vehicle speed is greater than the 'Base Timing Idle Vehicle Speed Threshold' and transmission is not in neutral. The B tables are used while the TGVs are open, the A tables while they are closed.</description>
+ </table>
+ <table name="Base Timing Idle (In Gear, TGV Open, Above Speed Threshold)" category="Ignition Timing - Advance" type="2D" level="1" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
+  <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
+  <description>This is the base timing in idle mode when vehicle speed is greater than the 'Base Timing Idle Vehicle Speed Threshold' and transmission is not in neutral. The B tables are used while the TGVs are open, the A tables while they are closed.</description>
+ </table>
  <table name="Base Timing Idle (In-Gear)(Below Speed Threshold)" category="Ignition Timing - Advance" type="2D" level="1" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
   <table name="Engine Speed" type="Y Axis" elements="9" scaling="RPM float 5b8451" />
   <description>This is the base timing in idle mode when the vehicle is stopped (vehicle speed below a fixed threshold) and the transmission is not in neutral.</description>
- </table>
- <table name="Base Timing Idle (In-Gear, TGV Closed)(Above Speed Threshold)" category="Ignition Timing - Advance" type="2D" level="1" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
-  <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
-  <description>This is the base timing in idle mode when vehicle speed is greater than the 'Base Timing Idle Vehicle Speed Threshold' and transmission is not in neutral. The B tables are used while the TGVs are open, the A tables while they are closed.</description>
- </table>
- <table name="Base Timing Idle (In-Gear, TGV Open)(Above Speed Threshold)" category="Ignition Timing - Advance" type="2D" level="1" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
-  <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
-  <description>This is the base timing in idle mode when vehicle speed is greater than the 'Base Timing Idle Vehicle Speed Threshold' and transmission is not in neutral. The B tables are used while the TGVs are open, the A tables while they are closed.</description>
  </table>
  <table name="Base Timing Idle (Neutral)" category="Ignition Timing - Advance" type="2D" level="3" scaling="Base Ignition Timing (degrees BTDC) uint8 7b3592">
   <table name="Engine Speed" type="Y Axis" elements="9" scaling="rpm float ce021b" />
@@ -1439,6 +1449,14 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>No steps until the after-start counter reaches this.</description>
  </table>
+ <table name="Cold Start Retard Limit (Drive, TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
+  <description>Limit base by rpm once running.</description>
+ </table>
+ <table name="Cold Start Retard Limit (Drive, TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
+  <description>Largest cold-start retard while driving, by rpm; set B.</description>
+ </table>
  <table name="Cold Start Retard Limit (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Largest cold-start retard, by rpm; set A.</description>
@@ -1447,17 +1465,17 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Largest cold-start retard, by rpm; set B.</description>
  </table>
- <table name="Cold Start Retard Limit Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
-  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
-  <description>Limit base by rpm once running.</description>
- </table>
- <table name="Cold Start Retard Limit Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
-  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
-  <description>Largest cold-start retard while driving, by rpm; set B.</description>
- </table>
  <table name="Cold Start Retard Limit Multiplier (MRP)" category="Ignition Timing - Cold Start Retard" type="2D" level="1" scaling="multiplier uint8 f314e9">
   <table name="Manifold Relative Pressure + 160" type="Y Axis" elements="7" scaling="raw float 81064a" />
   <description>Filtered.</description>
+ </table>
+ <table name="Cold Start Retard Limit Start (Drive, TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
+  <description>Limit base by rpm just after start.</description>
+ </table>
+ <table name="Cold Start Retard Limit Start (Drive, TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
+  <description>Largest cold-start retard just after start while driving, by rpm; set B.</description>
  </table>
  <table name="Cold Start Retard Limit Start (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
@@ -1467,19 +1485,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Largest cold-start retard just after start, by rpm; set B.</description>
  </table>
- <table name="Cold Start Retard Limit Start Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
-  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
-  <description>Limit base by rpm just after start.</description>
- </table>
- <table name="Cold Start Retard Limit Start Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
-  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
-  <description>Largest cold-start retard just after start while driving, by rpm; set B.</description>
- </table>
  <table name="Cold Start Retard Step Below Target (ECT)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Added while engine speed is between target - 75 and - 50 rpm.</description>
  </table>
- <table name="Cold Start Retard Step Below Target (ECT) Drive" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
+ <table name="Cold Start Retard Step Below Target (ECT) (Drive)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>As Below Target, drive states (target - 300 rpm).</description>
  </table>
@@ -1487,7 +1497,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Added while engine speed is above the idle target - 50 rpm.</description>
  </table>
- <table name="Coolant Temperature Sensor Scaling" category="Miscellaneous - Sensor Scalings" type="2D" level="1" scaling="C float 704322">
+ <table name="Coolant Temp Sensor Scaling" category="Miscellaneous - Sensor Scalings" type="2D" level="1" scaling="C float 704322">
   <table name="Coolant Temperature Sensor Voltage" type="Y Axis" elements="28" scaling="V float 2654e4" />
   <description>Coolant temperature by sensor voltage.</description>
  </table>
@@ -1557,12 +1567,12 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Cranking Count" type="Y Axis" elements="2" scaling="count float d18694" />
   <description>This is the injector pulse width when cranking the motor, by coolant temperature and the cranking count. Compensation tables may impact the final pulse width. The ECU chooses the map by fuel set (Set 1 or Set 2), by restart state (first start, Restart 1, Restart 2 or Mode 3) and, for the restart maps, by whether the cranking count has reached a coolant-dependent value ('Above Count' maps).</description>
  </table>
- <table name="Cranking Fuel Pulse Width Multiplier (MP) (Stop-Start Restart)" category="Fueling - Cranking" type="3D" level="4" scaling="multiplier uint8 f9e10b">
+ <table name="Cranking Fuel Pulse Width Multiplier (MAP) (Stop-Start Restart)" category="Fueling - Cranking" type="3D" level="4" scaling="multiplier uint8 f9e10b">
   <table name="Manifold Pressure" type="X Axis" elements="6" scaling="kPa float 0cbb45" />
   <table name="Cranking Count" type="Y Axis" elements="5" scaling="count float d18694" />
   <description>Multiplies the Mode 3 cranking pulse width, by manifold pressure and the cranking count.</description>
  </table>
- <table name="EGR High Altitude Blend (Atmospheric Pressure)" category="Exhaust Gas Recirculation (EGR)" type="2D" level="4" scaling="weight uint8 1c860d">
+ <table name="EGR High Altitude Blend (Atm. Pressure)" category="Exhaust Gas Recirculation (EGR)" type="2D" level="4" scaling="weight uint8 1c860d">
   <table name="Atmospheric Pressure" type="Y Axis" elements="11" scaling="kPa float 0cbb45" />
   <description>0 = normal maps only, 1 = high-altitude maps only.</description>
  </table>
@@ -1831,7 +1841,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Feedback Correction Retard Limit" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
   <description>Most retard feedback knock correction can apply.</description>
  </table>
- <table name="Feedback Correction Retard Limit B" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
+ <table name="Feedback Correction Retard Limit (Rich Advance Active)" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
   <description>Retard limit used instead while the separate engine-speed-scheduled retard term is active.</description>
  </table>
  <table name="Feedback Correction Retard Value" category="Ignition Timing - Knock Control" type="2D" level="1" scaling="deg float cc824e">
@@ -2219,7 +2229,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Idle Target Difference" type="Y Axis" elements="9" scaling="rpm float ce021b" />
   <description>Drive load not applied (no drive load).</description>
  </table>
- <table name="Idle Airflow Target Change Adder Drive" category="Idle Control" type="2D" level="4" scaling="g/s uint16 619678">
+ <table name="Idle Airflow Target Change Adder (Drive)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 619678">
   <table name="Idle Target Difference" type="Y Axis" elements="9" scaling="rpm float ce021b" />
   <description>Drive load applied.</description>
  </table>
@@ -2239,7 +2249,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Feedback Time x8" type="Y Axis" elements="20" scaling="count float a83519" />
   <description>The feedback counts as settled while the rpm error is inside this.</description>
  </table>
- <table name="Idle Speed Feedback Table (RPM) (Manual)" category="Idle Control" type="2D" level="1" scaling="raw float c478b4">
+ <table name="Idle Speed Feedback Table (RPM) (MT)" category="Idle Control" type="2D" level="1" scaling="raw float c478b4">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Read by the idle speed feedback term in the driving state on manual-transmission cars.</description>
  </table>
@@ -2259,7 +2269,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed Error" type="Y Axis" elements="11" scaling="rpm float ce021b" />
   <description>Integral step while the idle feedback term is above the I switch threshold.</description>
  </table>
- <table name="Idle Speed Fuel Feedback I Step MT (RPM Error)" category="Fueling - Idle Speed Feedback" type="2D" level="4" scaling="per step float f0106c">
+ <table name="Idle Speed Fuel Feedback I Step (RPM Error) (MT)" category="Fueling - Idle Speed Feedback" type="2D" level="4" scaling="per step float f0106c">
   <table name="Engine Speed Error" type="Y Axis" elements="13" scaling="rpm float ce021b" />
   <description>As I Step CVT, on manual-transmission ROMs.</description>
  </table>
@@ -2343,28 +2353,28 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Atmospheric Pressure" type="Y Axis" elements="5" scaling="kPa float 0cbb45" />
   <description>x the map airflow of the idle throttle, by barometric pressure (mmHg): above 1 at altitude, so the idle throttle opens further.</description>
  </table>
- <table name="Idle Timing Adder TGV Closed (Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 8f0b4c">
+ <table name="Idle Timing Adder (Load) (TGV Closed)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 8f0b4c">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Added to idle timing by load, warm and stopped, tumble valves closed, no drive load.</description>
  </table>
- <table name="Idle Timing Adder TGV Closed Drive Load (Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Adder (Load) (TGV Closed, Drive Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
   <description>Added to idle timing by load, warm and stopped, tumble valves closed, with drive load.</description>
  </table>
- <table name="Idle Timing Adder TGV Open (Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Adder (Load) (TGV Open)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
   <description>Added to idle timing by load, warm and stopped, tumble valves open, no drive load.</description>
  </table>
- <table name="Idle Timing Adder TGV Open Drive Load (Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Adder (Load) (TGV Open, Drive Load)" category="Ignition Timing - Idle" type="2D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
   <description>Added to idle timing by load, warm and stopped, tumble valves open, with drive load.</description>
  </table>
- <table name="Idle Timing Target MT TGV Closed (RPM x ECT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Target (RPM x ECT) (TGV Closed, MT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Speed" type="X Axis" elements="16" scaling="rpm float ce021b" />
   <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="C float 704322" />
   <description>Idle timing target while moving on MT ROMs, by rpm and coolant temperature, tumble valves closed.</description>
  </table>
- <table name="Idle Timing Target MT TGV Open (RPM x ECT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Target (RPM x ECT) (TGV Open, MT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Speed" type="X Axis" elements="16" scaling="rpm float ce021b" />
   <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="C float 704322" />
   <description>Idle timing target while moving on MT ROMs, by rpm and coolant temperature, tumble valves open.</description>
@@ -2484,7 +2494,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Oil Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Second set, negative cam error.</description>
  </table>
- <table name="Intake Temperature Sensor Scaling" category="Miscellaneous - Sensor Scalings" type="2D" level="1" scaling="C float 704322">
+ <table name="Intake Temp Sensor Scaling" category="Miscellaneous - Sensor Scalings" type="2D" level="1" scaling="C float 704322">
   <table name="Intake Temperature Sensor Voltage" type="Y Axis" elements="30" scaling="V float 2654e4" />
   <description>Intake air temperature by sensor voltage.</description>
  </table>
@@ -2593,7 +2603,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Upper limit (x coolant factor A, within +-4000) the crank-time figure is checked against; detector 2.</description>
  </table>
- <table name="Misfire Threshold 1 (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 0fd558">
+ <table name="Misfire Threshold 1 (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 0fd558">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Upper limit (x coolant factor A, within +-4000) the crank-time figure is checked against; variant set; detector 2.</description>
@@ -2602,7 +2612,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Upper limit (x coolant factor A, within +-4000) the crank-time figure is checked against; light-load condition, by engine speed only; detector 2.</description>
  </table>
- <table name="Misfire Threshold 1 Light Load (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 0fd558">
+ <table name="Misfire Threshold 1 Light Load (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 0fd558">
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Upper limit (x coolant factor A, within +-4000) the crank-time figure is checked against; light-load condition, by engine speed only; variant set; detector 2.</description>
  </table>
@@ -2620,7 +2630,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Lower limit (x coolant factor A, within +-4000) the crank-time figure is checked against; detector 2.</description>
  </table>
- <table name="Misfire Threshold 2 (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 ea2862">
+ <table name="Misfire Threshold 2 (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 ea2862">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Lower limit (x coolant factor A, within +-4000) the crank-time figure is checked against; variant set; detector 2.</description>
@@ -2638,7 +2648,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Lower limit (x coolant factor A, within +-4000) the crank-time figure is checked against; light-load condition, by engine speed only; detector 2.</description>
  </table>
- <table name="Misfire Threshold 2 Light Load (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 ea2862">
+ <table name="Misfire Threshold 2 Light Load (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 ea2862">
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Lower limit (x coolant factor A, within +-4000) the crank-time figure is checked against; light-load condition, by engine speed only; variant set; detector 2.</description>
  </table>
@@ -2656,7 +2666,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Third limit (x coolant factor B, 0..8000); detector 2.</description>
  </table>
- <table name="Misfire Threshold 3 (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 6c375d">
+ <table name="Misfire Threshold 3 (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 6c375d">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Third limit (x coolant factor B, 0..8000); variant set; detector 2.</description>
@@ -2674,7 +2684,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Third limit (x coolant factor B, 0..8000); light-load condition, by engine speed only; detector 2.</description>
  </table>
- <table name="Misfire Threshold 3 Light Load (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 6c375d">
+ <table name="Misfire Threshold 3 Light Load (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 6c375d">
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Third limit (x coolant factor B, 0..8000); light-load condition, by engine speed only; variant set; detector 2.</description>
  </table>
@@ -2692,7 +2702,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Fourth limit (x coolant factor C, 0..8000); detector 2.</description>
  </table>
- <table name="Misfire Threshold 4 (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 6c375d">
+ <table name="Misfire Threshold 4 (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="3D" level="1" scaling="us uint16 6c375d">
   <table name="Engine Load" type="X Axis" elements="8" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Fourth limit (x coolant factor C, 0..8000); variant set; detector 2.</description>
@@ -2710,7 +2720,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Fourth limit (x coolant factor C, 0..8000); light-load condition, by engine speed only; detector 2.</description>
  </table>
- <table name="Misfire Threshold 4 Light Load (Detector 2) (Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 6c375d">
+ <table name="Misfire Threshold 4 Light Load (Detector 2, Switch Input Variant)" category="Miscellaneous - Misfire Detection" type="2D" level="1" scaling="us uint16 6c375d">
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Fourth limit (x coolant factor C, 0..8000); light-load condition, by engine speed only; variant set; detector 2.</description>
  </table>
@@ -2883,13 +2893,13 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Rev Limit (Fuel Cut)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>All cylinders are cut at or above this engine speed.</description>
  </table>
- <table name="Rev Limit (Fuel Cut) Failsafe" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+ <table name="Rev Limit (Fuel Cut, Failsafe)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Used instead of the rev limit while certain faults are set.</description>
  </table>
  <table name="Rev Limit Resume" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>After a rev limit cut, fuel returns below this engine speed.</description>
  </table>
- <table name="Rev Limit Resume Failsafe" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+ <table name="Rev Limit Resume (Failsafe)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Resume speed that goes with the failsafe rev limit.</description>
  </table>
  <table name="Rough Correction Learning Delay (Increasing)" category="Ignition Timing - Knock Control" type="2D" level="1" scaling="count uint16 11a8fc">
@@ -2917,12 +2927,12 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   </table>
   <description>Rough correction (IAM) runs above value 2 (off below value 1) and below value 3 (off at value 4 and above).</description>
  </table>
- <table name="Self-Test Reference: Accelerator Limit Factor (Vehicle Speed)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
-  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
+ <table name="Self-Test Reference: Accelerator Limit Factor (CVT Reverse)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
+  <table name="Accelerator Pedal Angle" type="Y Axis" elements="2" scaling="% float f2307c" />
   <description>Self-test reference of the torque monitor; not a tuning table.</description>
  </table>
- <table name="Self-Test Reference: Accelerator Limit Factor B" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
-  <table name="CVT State" type="Y Axis" elements="2" scaling="raw float 81064a" />
+ <table name="Self-Test Reference: Accelerator Limit Factor (Vehicle Speed)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
+  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
   <description>Self-test reference of the torque monitor; not a tuning table.</description>
  </table>
  <table name="Self-Test Reference: Idle Throttle Atmospheric Factor" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="3" scaling="multiplier float c93d99">
@@ -2950,51 +2960,51 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Self-test reference of the torque monitor; not a tuning table.</description>
  </table>
- <table name="Shift Timing Limit Gear 1 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 1 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 1, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 1 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 1 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 1, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 2 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 2 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 2, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 2 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 2 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 2, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 3 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 3 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 3, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 3 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 3 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 3, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 4 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 4 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 4, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 4 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 4 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 4, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 5 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 5 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 5, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 5 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 5 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 5, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 6 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 6 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 6, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 6 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 6 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 6, MT, by the largest throttle opening.</description>
  </table>
@@ -3085,19 +3095,19 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="C float 704322" />
   <description>Fuel compensation applied when the tumble valves start to open or close, fourth gain, by coolant temperature.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Max 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Maximum 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="C float 704322" />
   <description>Upper limit of parts 1 + 2.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Max 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Maximum 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="C float 704322" />
   <description>Upper limit of parts 3 + 4.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Min 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Minimum 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="C float 704322" />
   <description>Lower limit of parts 1 + 2.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Min 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Minimum 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="C float 704322" />
   <description>Lower limit of parts 3 + 4.</description>
  </table>
@@ -3154,6 +3164,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Load" type="Y Axis" elements="7" scaling="g/rev float fd1c58" />
   <description>This is the change in total ignition timing per cylinder based on RPM and engine load. It is not currently known which table corresponds to which cylinder, however it is suspected that table A corresponds to cylinder #1. When logging 'ignition timing' only cylinder A is monitored. The tables are active only below a fixed engine speed and above fixed minimum load and coolant temperature.</description>
  </table>
+ <table name="Tip-In Retard Multiplier (ECT x IAT)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
+  <table name="Coolant Temperature" type="X Axis" elements="2" scaling="C float 704322" />
+  <table name="Intake Temperature" type="Y Axis" elements="2" scaling="C float 704322" />
+  <description>Scales the tip-in retard by coolant and intake temperature.</description>
+ </table>
  <table name="Tip-In Torque Initial Step" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm float 706f79">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
@@ -3179,37 +3194,37 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 24.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 1 (Default): any drive mode without its own tables.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 1, Default, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 1, Default, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 1 (Default): any drive mode without its own tables.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 2 (Sport).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 2, Sport, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 2, Sport, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 2 (Sport).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 3 (Intelligent).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Drive Mode 3, Intelligent, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Drive Mode 3, Intelligent, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 3 (Intelligent).</description>
@@ -3219,37 +3234,37 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 24.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 1 (Default): any drive mode without its own tables.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 1, Default, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 1, Default, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 1 (Default): any drive mode without its own tables.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 2 (Sport).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 2, Sport, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 2, Sport, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 2 (Sport).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies. Drive mode 3 (Intelligent).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Drive Mode 3, Intelligent, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Drive Mode 3, Intelligent, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62. Drive mode 3 (Intelligent).</description>
@@ -3341,11 +3356,6 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="5" scaling="rpm float ce021b" />
   <description>Number of control steps after the last tip-in application before the applied counter and the cumulative throttle value can be cleared.</description>
  </table>
- <table name="Tip-in Retard Multiplier (ECT x IAT)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
-  <table name="Coolant Temperature" type="X Axis" elements="2" scaling="C float 704322" />
-  <table name="Intake Temperature" type="Y Axis" elements="2" scaling="C float 704322" />
-  <description>Scales the tip-in retard by coolant and intake temperature.</description>
- </table>
  <table name="Torque Reduction Retard (Request)" category="Ignition Timing - Compensation" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Torque Reduction Request" type="Y Axis" elements="7" scaling="% float f2307c" />
   <description>Timing change by the requested torque reduction.</description>
@@ -3386,19 +3396,19 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>After start the whole compensation is multiplied by (A + B) x this, limited to 1-8, with the TGVs closed; with them open by A + B, limited to 8.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Closed, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while positive, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while positive, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Open, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while positive, TGV open.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Open, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while positive, TGV open.</description>
  </table>
@@ -3420,11 +3430,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>The fast term (MP minus fast-filtered MP) is zero between the lower and upper band.</description>
  </table>
- <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while negative, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Fast term gain while negative, TGV open.</description>
  </table>
@@ -3442,19 +3452,19 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>In fuel cut, the manifold pressure filters only follow for this many counts.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Closed, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP rises, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP rises, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Open, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP rises, TGV open.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Open, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP rises, TGV open.</description>
  </table>
@@ -3476,11 +3486,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>A manifold-pressure change per step smaller than this gives no rate term.</description>
  </table>
- <table name="Transient Fuel MP Rate Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP falls, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Rate term gain while MP falls, TGV open.</description>
  </table>
@@ -3493,7 +3503,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Extra multiplier on the decel rate term while filtered manifold pressure is high.</description>
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="3D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Accel Gain (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="3D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="C float 704322" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="kPa float ade3f5" />
   <description>Slow term gain while positive, TGV closed.</description>
@@ -3516,11 +3526,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>The slow term (MP minus slow-filtered MP) is zero between the lower and upper band.</description>
  </table>
- <table name="Transient Fuel Slow Term Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Slow term gain while negative, TGV closed.</description>
  </table>
- <table name="Transient Fuel Slow Term Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Slow term gain while negative, TGV open.</description>
  </table>

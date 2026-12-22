@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.1.7.1-beta (2026-12-21)
+
+- **Tables are renamed again: check your favorites.** The same idea is now worded the same way on every platform,
+  with the community names where they exist. About 640 names change; table data and addresses do not, so saved ROMs are unaffected.
+  - "(TGV Closed)" / "(TGV Open)" maps are "Cruise" / "Non-Cruise" again for base timing, primary open loop fueling,
+    knock correction advance, engine load compensation and target throttle. The descriptions say which TGV state it is.
+  - One spelling for inputs and gearboxes: ECT, IAT, MAP, RPM, "Atm. Pressure", (MT), (AT), (CVT).
+  - Conditions now sit inside the brackets: "Injection Timing Cruise (Low IAM)", "Idle Airflow Base (Warm, TGV Closing,
+    CVT)", "Rev Limit Resume (Neutral)", "Transient Fuel MP Rate Accel Gain (ECT) (In Gear)".
+  - One name per target: "Idle Speed Target" (was "Target Idle Speed" on the 2022+ BRZ and GR86) and "Fuel Rail Pressure
+    Target" (was "Target Fuel Rail Pressure" or "Target Fuel Pressure").
+  - More letters are replaced by the condition that selects the table: the fuel cut step delays "(A/C On)", the restore
+    delays "(CVT, Cruise Active)", the pedal torque signal "(EyeSight)", the A/F sensor heater "(Cold Start)" /
+    "(Warm Start)", cruise control "(Adaptive)".
+- **"Top Speed Limit" on the 2013–2020 BRZ is "Accelerator Limit Factor (Vehicle Speed)",** the name the other platforms
+  use: it scales the accelerator pedal position down, it does not cut fuel. The B and D copies, which the ECU never
+  selects, are removed, and the RPM and reverse tables are added.
+- **Intake Cam Duty Oil Temperature Factor on MPC574xR ECUs: check which table you edit.** The plain name has moved. The
+  table used once cam control has started now says "(Cam Control Started)"; the table used before that, formerly "B", has
+  the plain name. This matches SH7058 and SH72531.
+- **Logger fix: Requested Torque (H07) on MPC574xR ECUs.** The ECU holds this value in Nm, but the logger showed the
+  number as ft-lb, about 36% too high, and the Nm option was too high by the same factor. Both units are now right.
+  Logs already taken: a value logged as ft-lb is Nm.
+- **Logger: Requested Torque on SH72531 and 2013–2020 BRZ, and Requested Torque Ratio (H83) on the 2013–2020 BRZ:** the
+  inputs of the target throttle tables, so those tables can show the live cell.
+- **Logger: Gear (Calculated)** on 19 more 2013–2020 BRZ ROMs, and the radiator fan values on one more.
+
 ## v0.1.7-beta (2026-12-16)
 
 - **Many tables are renamed: check your favorites.** Table names now say what selects each table, instead of letters

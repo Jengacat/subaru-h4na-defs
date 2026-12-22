@@ -1488,7 +1488,7 @@
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="rpm float ce021b" />
   <description>Base ignition timing while the cam controls are in control.</description>
  </table>
- <table name="Base Timing (TGV Open, EGR Active, AVCS Inactive)" category="Ignition Timing" type="3D" level="3" scaling="deg BTDC uint8 247e83">
+ <table name="Base Timing B" category="Ignition Timing" type="3D" level="3" scaling="deg BTDC uint8 247e83">
   <table name="Engine Load" type="X Axis" elements="18" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="20" scaling="rpm float ce021b" />
   <description>Second base timing set, cam controls in control; blended in by the Base Timing B Weight.</description>
@@ -1939,82 +1939,88 @@
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Weight of the secondary exhaust cam terms.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay AT A" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
-  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
-  <description>As MT, automatic (first mode).</description>
- </table>
- <table name="Fuel Cut Cylinder Restore Delay AT B" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (AT)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
   <description>As MT, automatic (second mode).</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay AT C" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (AT, Cruise Active)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
-  <description>As MT, automatic with the pedal released under the cruise-type conditions, variant 0.</description>
+  <description>As MT, automatic with the pedal released under the cruise-type conditions, variant 0.
+
+Cruise Active: cruise-type conditions with the pedal released, and the EyeSight bit clear. The flags are read as cruise by analogy with the FB CVT sets; not confirmed on this ECU.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay AT D" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
+ <table name="Fuel Cut Cylinder Restore Delay (AT, EyeSight, Cruise Active)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
-  <description>As AT C, other variants.</description>
+  <description>As AT C, other variants.
+
+As the Cruise Active set, with the EyeSight bit set: a configuration bit kept once seen in 10 CAN frames (same latch as the FB meter's EyeSight bit; the frame is not yet known on this ECU).</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay MT" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (AT, TCU Flag)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
+  <description>As MT, automatic (first mode).
+
+TCU Flag: a status code the transmission controller sends on CAN (frame 0x149 byte 1, bits 0x02 / 0x04); it is not decoded. With the flag set the fuel-cut step delays use the actual gear, which fits a torque-converter lock-up status, but that is not confirmed.</description>
+ </table>
+ <table name="Fuel Cut Cylinder Restore Delay (MT)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="raw float 81064a" />
   <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, manual transmission. All zero returns all four at once.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 1 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 1" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gear 1, set A (flag clear).</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 1 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 1 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gear 1, set B (flag set).</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 2 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 2" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, gear 2.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 2 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 2 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, gear 2.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 3 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 3" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, gear 3.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 3 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 3 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, gear 3.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 4 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 4" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, gear 4.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 4 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 4 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, gear 4.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 5 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 5" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, gear 5.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 5 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 5 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, gear 5.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 6 A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 6" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, gear 6 and above.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 6 B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 6 (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, gear 6 and above.</description>
@@ -2023,12 +2029,12 @@
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="km/h float 8e20fa" />
   <description>In neutral, every cut step uses this value, so all four cylinders are cut together this long after the cut starts.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Other A" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Other" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 A, no gear.</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Other B" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Other (A/C On)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="raw float 81064a" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="raw float 81064a" />
   <description>As gear 1 B, no gear.</description>
@@ -2186,6 +2192,42 @@
  <table name="Idle Airflow Stall Prevention Prediction Offset (RPM)" category="Idle Speed" type="2D" level="3" scaling="rpm float c24838">
   <table name="Engine Speed" type="Y Axis" elements="6" scaling="rpm float ce021b" />
   <description>Manual: offset in the predicted engine speed for stall prevention.</description>
+ </table>
+ <table name="Idle Speed Target (After Start)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Idle speed target after a normal start until the coolant reaches the warm-up threshold.</description>
+ </table>
+ <table name="Idle Speed Target (Just Started)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Idle speed target early after a start, until the intake air summed since the start reaches its threshold. Manual cars always use this one.</description>
+ </table>
+ <table name="Idle Speed Target (Just Started, AT Stationary)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Automatic only: early-after-start idle target while stationary in gear (or in P/N before driving).</description>
+ </table>
+ <table name="Idle Speed Target (Starting)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Idle speed target while starting, and after a start below -15 C until the warm-up threshold.</description>
+ </table>
+ <table name="Idle Speed Target (Stopped, Not Warm)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Idle speed target when stopped again after driving with the coolant below 70 C.</description>
+ </table>
+ <table name="Idle Speed Target (Warm or Driving)" category="Idle Speed" type="2D" level="4" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Idle speed target once warmed up, and while driving before warm-up ends. Manual cars always use this one; automatics use it except while stationary.</description>
+ </table>
+ <table name="Idle Speed Target (Warm or Driving, AT Stationary)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Automatic only: idle speed target while stationary in gear (or in P/N before driving), once warmed up or after driving before warm-up ends.</description>
+ </table>
+ <table name="Idle Speed Target Step (Falling)" category="Idle Speed" type="2D" level="2" scaling="rpm per step uint16 064595">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Step by which the idle target falls toward a lower target.</description>
+ </table>
+ <table name="Idle Speed Target Step (Rising)" category="Idle Speed" type="2D" level="2" scaling="rpm per step uint16 064595">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
+  <description>Step by which the idle target rises toward a higher target.</description>
  </table>
  <table name="Idle Throttle Airflow Atmospheric Factor" category="Throttle - Target Throttle" type="2D" level="3" scaling="multiplier uint16 761edb">
   <table name="Atmospheric Pressure" type="Y Axis" elements="7" scaling="kPa float 0cbb45" />
@@ -2697,12 +2739,6 @@
  <table name="Rev Limit (Fuel Cut, Neutral)" category="Rev Limit" type="1D" level="3" scaling="rpm float ce021b">
   <description>Rev limit with the transmission in neutral (neutral switch and gear position, or either signal faulted).</description>
  </table>
- <table name="Rev Limit (Resume)" category="Rev Limit" type="1D" level="4" scaling="rpm float ce021b">
-  <description>Engine speed below which fuel returns after the rev limit.</description>
- </table>
- <table name="Rev Limit (Resume, Neutral)" category="Rev Limit" type="1D" level="3" scaling="rpm float ce021b">
-  <description>Resume speed for the neutral rev limit.</description>
- </table>
  <table name="Rev Limit Cold or Sensor Fault (Fuel Cut)" category="Rev Limit" type="1D" level="3" scaling="rpm float ce021b">
   <description>Rev limit while the cold or fault condition is active (on at or below 0 C, off above 5 C, of the temperature input the limiter reads, or while that sensor is faulted).</description>
  </table>
@@ -2720,6 +2756,12 @@
  </table>
  <table name="Rev Limit Neutral Speed Threshold (On)" category="Rev Limit" type="1D" level="1" scaling="km/h float f423bd">
   <description>At or below this vehicle speed the neutral rev limit pair applies in neutral.</description>
+ </table>
+ <table name="Rev Limit Resume" category="Rev Limit" type="1D" level="4" scaling="rpm float ce021b">
+  <description>Engine speed below which fuel returns after the rev limit.</description>
+ </table>
+ <table name="Rev Limit Resume (Neutral)" category="Rev Limit" type="1D" level="3" scaling="rpm float ce021b">
+  <description>Resume speed for the neutral rev limit.</description>
  </table>
  <table name="Stationary Limiter Band 1 (Off)" category="Rev Limit - Stationary" type="1D" level="3" scaling="rpm float ce021b">
   <description>Engine speed below which the band 1 timer resets.</description>
@@ -2763,42 +2805,6 @@
  <table name="Stationary Limiter Cut Speed (On)" category="Rev Limit - Stationary" type="1D" level="2" scaling="rpm float ce021b">
   <description>With a band timer expired, fuel is cut at or above this engine speed.</description>
  </table>
- <table name="Target Idle Speed (After Start)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Idle speed target after a normal start until the coolant reaches the warm-up threshold.</description>
- </table>
- <table name="Target Idle Speed (Just Started)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Idle speed target early after a start, until the intake air summed since the start reaches its threshold. Manual cars always use this one.</description>
- </table>
- <table name="Target Idle Speed (Just Started, AT Stationary)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Automatic only: early-after-start idle target while stationary in gear (or in P/N before driving).</description>
- </table>
- <table name="Target Idle Speed (Starting)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Idle speed target while starting, and after a start below -15 C until the warm-up threshold.</description>
- </table>
- <table name="Target Idle Speed (Stopped, Not Warm)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Idle speed target when stopped again after driving with the coolant below 70 C.</description>
- </table>
- <table name="Target Idle Speed (Warm or Driving)" category="Idle Speed" type="2D" level="4" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Idle speed target once warmed up, and while driving before warm-up ends. Manual cars always use this one; automatics use it except while stationary.</description>
- </table>
- <table name="Target Idle Speed (Warm or Driving, AT Stationary)" category="Idle Speed" type="2D" level="3" scaling="rpm uint16 8dd299">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Automatic only: idle speed target while stationary in gear (or in P/N before driving), once warmed up or after driving before warm-up ends.</description>
- </table>
- <table name="Target Idle Speed Step (Falling)" category="Idle Speed" type="2D" level="2" scaling="rpm per step uint16 064595">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Step by which the idle target falls toward a lower target.</description>
- </table>
- <table name="Target Idle Speed Step (Rising)" category="Idle Speed" type="2D" level="2" scaling="rpm per step uint16 064595">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
-  <description>Step by which the idle target rises toward a higher target.</description>
- </table>
  <table name="Timing Compensation by Coolant" category="Ignition Timing - Compensations" type="2D" level="3" scaling="deg uint8 cd5635">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="C float 704322" />
   <description>Timing added by coolant temperature with the throttle open.</description>
@@ -2839,17 +2845,17 @@
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per step once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (AT)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, AT)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per step once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on automatic builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (AT, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, AT, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy of the tip-in ramp, which bounds the requested torque. Torque added per step once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on automatic builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is at or above 504. Equal to the main table on the readings; change both together.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy of the tip-in ramp, which bounds the requested torque. Torque added per step once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies. Equal to the main table on the readings; change both together.</description>
@@ -2859,12 +2865,12 @@
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per step while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (AT)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, AT)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per step while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on automatic builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy of the tip-in ramp, which bounds the requested torque. Torque added per step while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies. Equal to the main table on the readings; change both together.</description>
@@ -2873,7 +2879,7 @@
   <table name="Accelerator Pedal Angle" type="Y Axis" elements="5" scaling="% float f2307c" />
   <description>Multiplies the above-transition tip-in ramp rate, by accelerator pedal angle (the pedal angle the requested torque corresponds to).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate Factor (Pedal, Above Transition) (Monitor)" category="Torque Monitor" type="2D" level="1" scaling="multiplier float c93d99">
+ <table name="Tip-In Torque Ramp Rate Factor (Pedal, Above Transition, Monitor)" category="Torque Monitor" type="2D" level="1" scaling="multiplier float c93d99">
   <table name="Accelerator Pedal Angle" type="Y Axis" elements="5" scaling="% float f2307c" />
   <description>Torque monitor's own copy. Multiplies the above-transition tip-in ramp rate, by accelerator pedal angle (the pedal angle the requested torque corresponds to). Equal to the main table on the readings; change both together.</description>
  </table>
@@ -2881,7 +2887,7 @@
   <table name="Accelerator Pedal Angle" type="Y Axis" elements="5" scaling="% float f2307c" />
   <description>Multiplies the below-transition tip-in ramp rate, by accelerator pedal angle (the pedal angle the requested torque corresponds to).</description>
  </table>
- <table name="Tip-In Torque Ramp Rate Factor (Pedal, Below Transition) (Monitor)" category="Torque Monitor" type="2D" level="1" scaling="multiplier float c93d99">
+ <table name="Tip-In Torque Ramp Rate Factor (Pedal, Below Transition, Monitor)" category="Torque Monitor" type="2D" level="1" scaling="multiplier float c93d99">
   <table name="Accelerator Pedal Angle" type="Y Axis" elements="5" scaling="% float f2307c" />
   <description>Torque monitor's own copy. Multiplies the below-transition tip-in ramp rate, by accelerator pedal angle (the pedal angle the requested torque corresponds to). Equal to the main table on the readings; change both together.</description>
  </table>
@@ -2935,37 +2941,37 @@
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used with the A/C compressor off.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, A/C On)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used while the A/C compressor is on (latched while the ramp is idle).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, A/C On, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used while the A/C compressor is on (latched while the ramp is idle). Stock a quarter of the main fast rate (the monitor ramp falls more slowly). Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, A/C On, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used while the A/C compressor is on (latched while the ramp is idle). Sport copy: used in its place while Sport mode is selected.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, A/C On, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used in Sport mode while the A/C compressor is on. Stock a quarter of the main fast rate (the monitor ramp falls more slowly). Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used with the A/C compressor off. Stock a quarter of the main fast rate (the monitor ramp falls more slowly). Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used with the A/C compressor off. Sport copy: used in its place while Sport mode is selected.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Fast, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step while the tip-out ramp is above the transition torque (a large value drops it to the transition torque at once). Set used in Sport mode (A/C compressor off). Stock a quarter of the main fast rate (the monitor ramp falls more slowly). Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
@@ -2975,37 +2981,37 @@
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step once the tip-out ramp is below the transition torque. Set used with the A/C compressor off.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, A/C On)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step once the tip-out ramp is below the transition torque. Set used while the A/C compressor is on (latched while the ramp is idle).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, A/C On, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step once the tip-out ramp is below the transition torque. Set used while the A/C compressor is on (latched while the ramp is idle). Stock equal to the main table. Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, A/C On, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step once the tip-out ramp is below the transition torque. Set used while the A/C compressor is on (latched while the ramp is idle). Sport copy: used in its place while Sport mode is selected.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, A/C On, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step once the tip-out ramp is below the transition torque. Set used in Sport mode while the A/C compressor is on. Stock equal to the main table. Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step once the tip-out ramp is below the transition torque. Set used with the A/C compressor off. Stock equal to the main table. Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, Sport Mode)" category="Requested Torque" type="3D" level="3" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step once the tip-out ramp is below the transition torque. Set used with the A/C compressor off. Sport copy: used in its place while Sport mode is selected.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
+ <table name="Tip-Out Torque Ramp Rate (Slow, Sport Mode, Monitor)" category="Torque Monitor" type="3D" level="1" scaling="Nm per step float f8d2f4">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque monitor's own copy, which bounds the requested torque with its own tip-out ramp. Torque removed per step once the tip-out ramp is below the transition torque. Set used in Sport mode (A/C compressor off). Stock equal to the main table. Keep the monitor ramp at or above the main one when editing (ceiling and transition no lower, rates no faster).</description>

@@ -81,6 +81,7 @@ are looked up with, so the editor shows the live value on those tables while you
 | H03 | Engine Oil Temperature | F, C | 192 | 195 | Engine oil temperature. |
 | H04 | Ambient Air Temperature | F, C | 192 | 195 | Ambient air temperature. |
 | H05 | Target Idle Speed | rpm | 192 | 189 | Idle speed target. |
+| H07 | Requested Torque | ft-lb, Nm | 188 | 134 | Torque requested from the engine; the target throttle tables are looked up with it (2013-2020 BRZ: with its ratio, H83). |
 | H08 | Torque Reduction Request | % | 120 | 30 | Torque reduction requested from the engine. |
 | H09 | Exhaust Temperature (Estimated) | F, C | 15 | 144 | Modelled exhaust temperature. |
 | H10 | Port Injection Ratio | % | 55 | — | Share of the fuel delivered by the port injectors. |
@@ -93,7 +94,7 @@ are looked up with, so the editor shows the live value on those tables while you
 | H21 | Throttle Plate Angle | degrees | 116 | 157 | Throttle plate angle. MPC574xR (FB): the angle its Throttle Above Offset is worked out from, with the ECU's fail-safe value (7 or 9 deg) in its place on a throttle sensor fault. |
 | H22 | Battery Temperature | F, C | 111 | — | Battery temperature. |
 | H23 | Cold Start Timing Retard | degrees | 122 | — | Ignition timing retard applied for catalyst warm-up after a cold start. |
-| H36 | Gear (Calculated) | gear | 108 | 187 | Gear the ECU has worked out (0 = neutral), from the transmission or from engine speed over vehicle speed. MPC574xR: the gear its Gear-axis tables (torque limits, cruise) are looked up with. |
+| H36 | Gear (Calculated) | gear | 127 | 187 | Gear the ECU has worked out (0 = neutral), from the transmission or from engine speed over vehicle speed. MPC574xR: the gear its Gear-axis tables (torque limits, cruise) are looked up with. |
 | H38 | TGVs Closed | state | 137 | — | Both tumble generator valves closed (1), from the TGV switches or position sensors (under 20 %). The ECU uses the TGV Closed fuel tables while this is 1 and the TGV Open tables otherwise. |
 | H39 | TGVs Open | state | 134 | — | Both tumble generator valves open (1): switches, or position sensors at 80 % or over. 0 for both flags while the valves move. |
 | H40 | TGV Position Right | % | 48 | — | Right (bank 1, cylinders 1 and 3) TGV position sensor (% open), on images with TGV position sensors. Side from the A/D channels (tgv_sides.py): the left sensor is on the channel the SH7058 code reads as "TGV Left". |
@@ -106,7 +107,7 @@ are looked up with, so the editor shows the live value on those tables while you
 | H63 | A/F Sensor #1 (Filtered) | lambda, AFR | 112 | 144 | The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with (EA1T500W DAT_ab14 from DAT_89758; XH3J900Z DAT_5080209c = filter(DAT_508009b4)). |
 | H69 | Fuel Injector Pulse Width (Before Low Pulse Width Compensation) | us, ms | 137 | 28 | Injector pulse width before "Low Pulse Width Fuel Injector Compensation", which is looked up with it (its Injector Pulse Width axis, 300-650 us). P21 is this times that compensation. |
 | H70 | Manifold Vacuum | mmHg, kPa, inHg, psi | 179 | 159 | Atmospheric pressure less manifold absolute pressure, as the Manifold Vacuum axis tables (Airflow Adder, purge flow and duty, tip-in) are looked up with it. Positive is vacuum. |
-| H76 | Radiator Fan Command | state | 154 | 183 | Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR images fault and after-run branches also set 3 or 4. |
+| H76 | Radiator Fan Command | state | 155 | 183 | Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR images fault and after-run branches also set 3 or 4. |
 | H79 | Fuel Injector Pulse Width Cylinder 1 | ms, us | 192 | — | Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4). |
 | H80 | Fuel Injector Pulse Width Cylinder 2 | ms, us | 192 | — | Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4). |
 | H81 | Fuel Injector Pulse Width Cylinder 3 | ms, us | 192 | — | Pulse width the cylinder 3 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4). |
@@ -116,7 +117,7 @@ are looked up with, so the editor shows the live value on those tables while you
 | H73 | Stop Light Switch | state | 192 | 193 | Stop light switch (SSM 0x121 bit 6 on the SH7058 code this comes from). P0504 compares it with H72. |
 | H74 | Neutral Position Switch | state | 192 | 193 | Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check (SSM 0x62 bit 7 on the SH7058 code this comes from). |
 | H75 | A/C Switch | state | 192 | 193 | A/C switch: the A/C request input, or a second request the ECU receives (SSM 0x62 bit 1 on the SH7058 code this comes from). |
-| H65 | Radiator Fan Stage (Coolant Request) | stage | 154 | 183 | Radiator fan stage the coolant temperature asks for: 0 off, 1 stage 1, 2 stage 2, with the on/off hysteresis of the Radiator Fan Stage constants. Other requests (vehicle speed, A/C) are combined with it afterwards, so the fan can run when this reads 0. |
+| H65 | Radiator Fan Stage (Coolant Request) | stage | 155 | 183 | Radiator fan stage the coolant temperature asks for: 0 off, 1 stage 1, 2 stage 2, with the on/off hysteresis of the Radiator Fan Stage constants. Other requests (vehicle speed, A/C) are combined with it afterwards, so the fan can run when this reads 0. |
 | H24 | Intake Cam Angle (Bank 1) | degrees | 190 | 159 | Intake camshaft (AVCS) angle, bank 1, as the cam control uses it. |
 | H25 | Intake Cam Angle (Bank 2) | degrees | 191 | 159 | Intake camshaft (AVCS) angle, bank 2, as the cam control uses it. |
 | H26 | Intake Cam Target (Bank 1) | degrees | 190 | 159 | Intake camshaft (AVCS) target angle, bank 1. |
@@ -136,8 +137,8 @@ are looked up with, so the editor shows the live value on those tables while you
 | H16 | Throttle Position B | % | 192 | 195 | Second throttle position sensor, as reported for OBD. |
 | H17 | Accelerator Pedal Position D | % | 192 | 195 | First accelerator pedal position sensor, as reported for OBD. |
 | H18 | Accelerator Pedal Position E | % | 192 | 195 | Second accelerator pedal position sensor, as reported for OBD. |
+| H83 | Requested Torque Ratio | ratio | 55 | — | 2013-2020 BRZ: requested torque over Requested Torque Ratio Reference; the target throttle table is looked up with it. |
 | H06 | Battery State of Charge | % | — | 140 | Estimated battery state of charge. |
-| H07 | Requested Torque | ft-lb, Nm | — | 134 | Torque requested from the engine. |
 | H42 | TGV Position | % | — | 163 | TGV position (% open), as the TGV-position tables are looked up with. |
 | H43 | EGR Rate | % | — | 6 | EGR rate (%), as the EGR-rate tables are looked up with. |
 | H49 | Catalyst Temperature | C, F | — | 195 | Catalyst temperature, bank 1 sensor 1, as reported for OBD (an ECU estimate). |

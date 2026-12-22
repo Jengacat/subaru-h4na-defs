@@ -1062,17 +1062,23 @@
   <table name="Intake Air Temperature at Start" type="Y Axis" elements="12" scaling="F float 1503f6" />
   <description>Upper limit of the dew-point delay.</description>
  </table>
- <table name="A/F Sensor Heater Duty After Dew Point A" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 86365e">
+ <table name="A/F Sensor Heater Duty After Dew Point (Cold Start)" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 86365e">
   <table name="Time Since Start" type="Y Axis" elements="4" scaling="count float 1f3908" />
-  <description>Duty once the delay has passed (one start state).</description>
+  <description>Duty once the delay has passed (one start state).
+
+Cold Start: the dew-point delay (from coolant and intake temperature at start, plus any delay left over from the last drive) was not zero, and it has now passed.</description>
  </table>
- <table name="A/F Sensor Heater Duty After Dew Point B" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 2919a1">
+ <table name="A/F Sensor Heater Duty After Dew Point (Warm Start)" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 2919a1">
   <table name="Time Since Start" type="Y Axis" elements="4" scaling="count float a83519" />
-  <description>As A, a cold-start state.</description>
+  <description>As A, the other start states.
+
+Warm Start: the dew-point delay is zero and the coolant stayed warm through the previous drive. Also used in the factory service mode.</description>
  </table>
- <table name="A/F Sensor Heater Duty After Dew Point C" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 2919a1">
+ <table name="A/F Sensor Heater Duty After Dew Point (Warm Start, Coolant Dropped Last Drive)" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 2919a1">
   <table name="Time Since Start" type="Y Axis" elements="4" scaling="count float a83519" />
-  <description>As A, the other start states.</description>
+  <description>As A, a cold-start state.
+
+Warm Start: the dew-point delay is zero. Coolant Dropped Last Drive: a flag kept in backup RAM that is set when the coolant fell below the warm level (87 C on SH72531 ROMs, 75 C on MPC ROMs) at some point during the previous drive. Used once the warm-up time by coolant has passed.</description>
  </table>
  <table name="A/F Sensor Heater Duty Before Dew Point (Delay)" category="Sensors - A/F Sensor Heater" type="2D" level="4" scaling="% uint16 86365e">
   <table name="Dew-Point Delay" type="Y Axis" elements="8" scaling="count float a83519" />
@@ -1099,33 +1105,45 @@
   <table name="Coolant Temperature" type="Y Axis" elements="12" scaling="F float 1503f6" />
   <description>Time after start that selects duty B over the fixed 17 %.</description>
  </table>
- <table name="Accelerator Limit Factor (CVT Reverse)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="1" scaling="multiplier float c93d99">
-  <table name="CVT State" type="Y Axis" elements="4" scaling="raw float 81064a" />
-  <description>Pedal limit factor used in one CVT transmission state.</description>
+ <table name="Accelerator Limit Factor (CVT Reverse)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier float c93d99">
+  <table name="Accelerator Pedal Angle" type="Y Axis" elements="4" scaling="% float f2307c" />
+  <description>Identified from the code.</description>
  </table>
- <table name="Accelerator Limit Factor (RPM) A" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (RPM)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Pedal limit factor by rpm, limiter state 0.</description>
+  <description>Multiplier on the accelerator pedal position by engine speed, used instead of the vehicle speed table while a vehicle speed signal fault is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (RPM) B" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (RPM) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Pedal limit factor by rpm, limiter state set.</description>
+  <description>Used instead of Accelerator Limit Factor (RPM) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) A" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Speed limiter: factor 1 to 0.1 between 205 and 215 km/h (limiter state 0, drive mode other than 3).</description>
+  <description>Multiplier on the accelerator pedal position by vehicle speed (pedal x factor), used at or above a minimum engine speed: the factory speed limiter. Stock: factor 1 to 0.1 between 205 and 215 km/h.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) B" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>limiter state 0, drive mode 3 (Intelligent).</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) in drive mode 3 (Intelligent).
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) C" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>limiter state set, drive mode other than 3.</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
- <table name="Accelerator Limit Factor (Vehicle Speed) D" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag, Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>limiter state set, drive mode 3 (Intelligent).</description>
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) while the VDC flag is set, in drive mode 3 (Intelligent).
+
+The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
  </table>
  <table name="Accelerator Pedal Sensor 1 Multiplier" category="Miscellaneous - Sensor Scalings" type="1D" level="4" scaling="per V float df787d">
   <description>Accelerator Pedal Sensor 1: value = multiplier x sensor voltage + offset.</description>
@@ -1486,7 +1504,7 @@
   <table name="Atmospheric Pressure" type="Y Axis" elements="2" scaling="psia float d250a8" />
   <description>This is the period over which the 'CL to OL with Delay' accelerator or base pulse width thresholds must be continuously exceeded before the closed loop to open loop fueling transition can take place. Tables A and B are chosen by an engine state flag; the value is looked up by atmospheric pressure. If the current delay is non-zero, the 'CL to OL Transition with Delay (Accelerator)' or 'CL to OL Transition with Delay (Base Pulse Width)' tables will be used to determine the transition from closed loop to open loop if either threshold is continuously exceeded over the current delay period. If the delay is zero, then these tables will not be used and the closed loop to open loop transition will be decided by the current enrichment value as determined by the 'Primary Open Loop Fueling' map.</description>
  </table>
- <table name="CL to OL Delay (Atm. Pressure) (Manual)" category="Fueling - CL/OL Transition" type="2D" level="2" scaling="count uint16 11a8fc">
+ <table name="CL to OL Delay (Atm. Pressure) (MT)" category="Fueling - CL/OL Transition" type="2D" level="2" scaling="count uint16 11a8fc">
   <table name="Atmospheric Pressure" type="Y Axis" elements="2" scaling="psia float d250a8" />
   <description>This is the period over which the 'CL to OL with Delay' accelerator or base pulse width thresholds must be continuously exceeded before the closed loop to open loop fueling transition can take place. Tables A and B are chosen by an engine state flag; the value is looked up by atmospheric pressure. If the current delay is non-zero, the 'CL to OL Transition with Delay (Accelerator)' or 'CL to OL Transition with Delay (Base Pulse Width)' tables will be used to determine the transition from closed loop to open loop if either threshold is continuously exceeded over the current delay period. If the delay is zero, then these tables will not be used and the closed loop to open loop transition will be decided by the current enrichment value as determined by the 'Primary Open Loop Fueling' map.</description>
  </table>
@@ -1557,23 +1575,23 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>The same check in cold-start mode.</description>
  </table>
- <table name="Cold Start Retard Limit (Restart)" category="Ignition Timing - Cold Start Retard" type="2D" level="1" scaling="deg uint8 b239d5">
-  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
-  <description>Used instead of the other cold start retard limits while a separate state flag is set.</description>
- </table>
- <table name="Cold Start Retard Limit Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit (Drive, TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Limit base by rpm once running.</description>
  </table>
- <table name="Cold Start Retard Limit Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit (Drive, TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Largest cold-start retard while driving, by rpm; set B.</description>
+ </table>
+ <table name="Cold Start Retard Limit (Restart)" category="Ignition Timing - Cold Start Retard" type="2D" level="1" scaling="deg uint8 b239d5">
+  <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
+  <description>Used instead of the other cold start retard limits while a separate state flag is set.</description>
  </table>
  <table name="Cold Start Retard Limit Multiplier (ECT)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="percent uint8 b46695">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>x 0.01 in the limit.</description>
  </table>
- <table name="Cold Start Retard Limit Multiplier (ECT) Drive" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="percent uint8 b46695">
+ <table name="Cold Start Retard Limit Multiplier (ECT) (Drive)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="percent uint8 b46695">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Scales the cold-start retard limit by coolant temperature while driving.</description>
  </table>
@@ -1581,11 +1599,11 @@
   <table name="Manifold Relative Pressure + 160" type="Y Axis" elements="7" scaling="raw float 81064a" />
   <description>Filtered.</description>
  </table>
- <table name="Cold Start Retard Limit Start Drive (TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start (Drive, TGV Closed)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Limit base by rpm just after start.</description>
  </table>
- <table name="Cold Start Retard Limit Start Drive (TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Cold Start Retard Limit Start (Drive, TGV Open)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees uint8 3b525a">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Largest cold-start retard just after start while driving, by rpm; set B.</description>
  </table>
@@ -1593,7 +1611,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Step used on the other branch.</description>
  </table>
- <table name="Cold Start Retard Step (ECT) Drive" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
+ <table name="Cold Start Retard Step (ECT) (Drive)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Retard step per update while driving, by coolant temperature.</description>
  </table>
@@ -1601,7 +1619,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Added while engine speed is between target - 75 and - 50 rpm.</description>
  </table>
- <table name="Cold Start Retard Step Below Target (ECT) Drive" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
+ <table name="Cold Start Retard Step Below Target (ECT) (Drive)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>As Below Target, drive states (target - 300 rpm).</description>
  </table>
@@ -1613,7 +1631,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Added while engine speed is above the idle target - 50 rpm.</description>
  </table>
- <table name="Cold Start Retard Step Near Target (ECT) Drive" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
+ <table name="Cold Start Retard Step Near Target (ECT) (Drive)" category="Ignition Timing - Cold Start Retard" type="2D" level="4" scaling="degrees per step uint16 48ed9d">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>As Near Target, drive states (target - 200 rpm).</description>
  </table>
@@ -1641,7 +1659,7 @@
   <table name="Intake Temperature" type="Y Axis" elements="5" scaling="F float 1503f6" />
   <description>This is the change to the cranking fuel injector pulse width, based on intake temperature.</description>
  </table>
- <table name="Cranking Fuel IPW Compensation (MP)" category="Fueling - Cranking" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Cranking Fuel IPW Compensation (MAP)" category="Fueling - Cranking" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Manifold Pressure" type="Y Axis" elements="10" scaling="psia float d250a8" />
   <description>Scales the cranking fuel pulse by manifold pressure.</description>
  </table>
@@ -1690,7 +1708,7 @@
   <table name="Crank Count" type="Y Axis" elements="3" scaling="count float d18694" />
   <description>Start mode 3, set 2; x the mode 3 multiplier.</description>
  </table>
- <table name="Cranking Fuel Pulse Width Multiplier (MP) (Stop-Start Restart)" category="Fueling - Cranking" type="3D" level="4" scaling="multiplier uint8 f9e10b">
+ <table name="Cranking Fuel Pulse Width Multiplier (MAP) (Stop-Start Restart)" category="Fueling - Cranking" type="3D" level="4" scaling="multiplier uint8 f9e10b">
   <table name="Manifold Pressure" type="X Axis" elements="6" scaling="psia float d250a8" />
   <table name="Crank Count" type="Y Axis" elements="5" scaling="count float d18694" />
   <description>Multiplies the mode 3 maps.</description>
@@ -1739,17 +1757,19 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Up to this count the third position is used; above it the fourth.</description>
  </table>
- <table name="Cruise Control Feedforward Offset A" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
+ <table name="Cruise Control Feedforward Offset" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
   <table name="Vehicle Speed" type="Y Axis" elements="9" scaling="mph float abf179" />
   <description>Added to the cruise road-load torque.</description>
  </table>
- <table name="Cruise Control Feedforward Offset B" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
+ <table name="Cruise Control Feedforward Offset (Adaptive)" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
   <table name="Vehicle Speed" type="Y Axis" elements="9" scaling="mph float abf179" />
   <description>Added to the cruise road-load torque.</description>
  </table>
- <table name="Cruise Control Feedforward Offset C" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
+ <table name="Cruise Control Feedforward Offset (Adaptive, Meter Flag)" category="Cruise Control" type="2D" level="1" scaling="ft-lb uint16 0f2b71">
   <table name="Vehicle Speed" type="Y Axis" elements="9" scaling="mph float abf179" />
-  <description>Added to the cruise road-load torque.</description>
+  <description>Added to the cruise road-load torque.
+
+Meter Flag: a bit the combination meter sends on CAN (frame 0x282 byte 7 bit 1); what it signals is not decoded.</description>
  </table>
  <table name="Cruise Control Hold Threshold (Vehicle Speed)" category="Cruise Control" type="2D" level="1" scaling="mph uint16 364d52">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
@@ -1779,20 +1799,22 @@
   <table name="Vehicle Variant" type="Y Axis" elements="16" scaling="code float d0b0a9" />
   <description>Lowest set speed, variant C.</description>
  </table>
- <table name="Cruise Control Response Factor A" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
+ <table name="Cruise Control Response Factor" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
   <table name="Speed Error" type="X Axis" elements="9" scaling="mph float abf179" />
   <table name="Axis" type="Y Axis" elements="7" scaling="raw float 81064a" />
   <description>Filtered factor on the cruise torque step while closing on the set speed.</description>
  </table>
- <table name="Cruise Control Response Factor B" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
+ <table name="Cruise Control Response Factor (Adaptive)" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
   <table name="Speed Error" type="X Axis" elements="9" scaling="mph float abf179" />
   <table name="Axis" type="Y Axis" elements="7" scaling="raw float 81064a" />
   <description>Filtered factor on the cruise torque step while closing on the set speed.</description>
  </table>
- <table name="Cruise Control Response Factor C" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
+ <table name="Cruise Control Response Factor (Adaptive, Meter Flag)" category="Cruise Control" type="3D" level="1" scaling="multiplier uint16 f01da1">
   <table name="Speed Error" type="X Axis" elements="9" scaling="mph float abf179" />
   <table name="Axis" type="Y Axis" elements="7" scaling="raw float 81064a" />
-  <description>Filtered factor on the cruise torque step while closing on the set speed.</description>
+  <description>Filtered factor on the cruise torque step while closing on the set speed.
+
+Meter Flag: a bit the combination meter sends on CAN (frame 0x282 byte 7 bit 1); what it signals is not decoded.</description>
  </table>
  <table name="Cruise Control Road Load Adder" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 9b75f8">
   <table name="Road Load" type="X Axis" elements="3" scaling="raw float 81064a" />
@@ -1847,42 +1869,48 @@
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
   <description>Upper limit of the cruise torque request by filtered engine speed.</description>
  </table>
- <table name="Cruise Control Torque Step Factor (Gear) A" category="Cruise Control" type="2D" level="1" scaling="multiplier float c93d99">
+ <table name="Cruise Control Torque Step Factor (Gear) (Adaptive)" category="Cruise Control" type="2D" level="1" scaling="multiplier float c93d99">
   <table name="Gear" type="Y Axis" elements="6" scaling="gear float 49c24c" />
   <description>Multiplies the cruise torque step by gear.</description>
  </table>
- <table name="Cruise Control Torque Step Factor (Gear) B" category="Cruise Control" type="2D" level="1" scaling="multiplier float c93d99">
+ <table name="Cruise Control Torque Step Factor (Gear) (Adaptive, Meter Flag)" category="Cruise Control" type="2D" level="1" scaling="multiplier float c93d99">
   <table name="Gear" type="Y Axis" elements="6" scaling="gear float 49c24c" />
-  <description>Multiplies the cruise torque step by gear.</description>
+  <description>Multiplies the cruise torque step by gear.
+
+Meter Flag: a bit the combination meter sends on CAN (frame 0x282 byte 7 bit 1); what it signals is not decoded.</description>
  </table>
- <table name="Cruise Control Torque Step Factor (MAP) A" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
+ <table name="Cruise Control Torque Step Factor (MAP)" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
   <table name="Manifold Pressure" type="Y Axis" elements="5" scaling="psia float d250a8" />
   <description>Multiplies the cruise torque step.</description>
  </table>
- <table name="Cruise Control Torque Step Factor (MAP) B" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
+ <table name="Cruise Control Torque Step Factor (MAP) (Adaptive)" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
   <table name="Manifold Pressure" type="Y Axis" elements="5" scaling="psia float d250a8" />
   <description>Multiplies the cruise torque step.</description>
  </table>
- <table name="Cruise Control Torque Step Factor (MAP) C" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
+ <table name="Cruise Control Torque Step Factor (MAP) (Adaptive, Meter Flag)" category="Cruise Control" type="2D" level="1" scaling="multiplier uint16 a5dd31">
   <table name="Manifold Pressure" type="Y Axis" elements="5" scaling="psia float d250a8" />
-  <description>Multiplies the cruise torque step.</description>
+  <description>Multiplies the cruise torque step.
+
+Meter Flag: a bit the combination meter sends on CAN (frame 0x282 byte 7 bit 1); what it signals is not decoded.</description>
  </table>
- <table name="Cruise Control Torque Step Gain A" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
+ <table name="Cruise Control Torque Step Gain" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
   <table name="Axis" type="X Axis" elements="15" scaling="raw float 81064a" />
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
   <description>Base step of the cruise torque request per cycle.</description>
  </table>
- <table name="Cruise Control Torque Step Gain B" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
+ <table name="Cruise Control Torque Step Gain (Adaptive)" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
   <table name="Axis" type="X Axis" elements="15" scaling="raw float 81064a" />
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
   <description>Base step of the cruise torque request per cycle.</description>
  </table>
- <table name="Cruise Control Torque Step Gain C" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
+ <table name="Cruise Control Torque Step Gain (Adaptive, Meter Flag)" category="Cruise Control" type="3D" level="1" scaling="ft-lb uint16 ece0ff">
   <table name="Axis" type="X Axis" elements="15" scaling="raw float 81064a" />
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Base step of the cruise torque request per cycle.</description>
+  <description>Base step of the cruise torque request per cycle.
+
+Meter Flag: a bit the combination meter sends on CAN (frame 0x282 byte 7 bit 1); what it signals is not decoded.</description>
  </table>
- <table name="EGR High Altitude Blend (Atmospheric Pressure)" category="Exhaust Gas Recirculation (EGR)" type="2D" level="4" scaling="weight uint8 51f929">
+ <table name="EGR High Altitude Blend (Atm. Pressure)" category="Exhaust Gas Recirculation (EGR)" type="2D" level="4" scaling="weight uint8 51f929">
   <table name="Atmospheric Pressure" type="Y Axis" elements="11" scaling="psia float d250a8" />
   <description>0 = normal maps only, 1 = high-altitude maps only.</description>
  </table>
@@ -2063,7 +2091,7 @@
  <table name="Feedback Correction Retard Limit" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
   <description>Most retard feedback knock correction can apply.</description>
  </table>
- <table name="Feedback Correction Retard Limit B" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
+ <table name="Feedback Correction Retard Limit (Rich Advance Active)" category="Ignition Timing - Knock Control" type="1D" level="1" scaling="degrees float d2a955">
   <description>Retard limit used instead while the separate engine-speed-scheduled retard term is active.</description>
  </table>
  <table name="Feedback Correction Retard Value" category="Ignition Timing - Knock Control" type="2D" level="1" scaling="deg float cc824e">
@@ -2125,23 +2153,29 @@
   <table name="Atmospheric Pressure" type="Y Axis" elements="4" scaling="psia float d250a8" />
   <description>This is the compensation of the front oxygen sensor at different atmospheric pressures. Calculate the compensation as follows: ((Front O2 AFR - 14.7) x Compensation Value) + 14.7. Regardless of compensation, AFR will still be limited on the rich side by a fixed limit and limited to an AFR of 29.4 on the lean side.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay CVT A" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
-  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
-  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT with the CVT state zero. All zero returns all four at once.</description>
- </table>
- <table name="Fuel Cut Cylinder Restore Delay CVT B" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (CVT)" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
   <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT with the CVT state non-zero.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay CVT C" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
+ <table name="Fuel Cut Cylinder Restore Delay (CVT, Cruise Active)" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
-  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT, pedal released with the cruise conditions set, variant 0.</description>
+  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT, pedal released with the cruise conditions set, variant 0.
+
+Cruise Active: cruise is in control with the pedal released (and the EyeSight bit clear).</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay CVT D" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
+ <table name="Fuel Cut Cylinder Restore Delay (CVT, EyeSight, Cruise Active)" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 752dde">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
-  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT, as C, other variants.</description>
+  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT, as C, other variants.
+
+EyeSight: a configuration bit the combination meter sends on CAN (frame 0x282 byte 7 bit 0, kept in backup RAM once seen in 10 frames); it is the bit that switches the cruise set-speed tables to the EyeSight sets. Cruise Active: cruise is in control with the pedal released.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay MT" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (CVT, TCU Flag)" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
+  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, CVT with the CVT state zero. All zero returns all four at once.
+
+TCU Flag: a status code the transmission controller sends on CAN (frame 0x149 byte 1, bits 0x02 / 0x04); it is not decoded. With the flag set the fuel-cut step delays use the actual gear, which fits a torque-converter lock-up status, but that is not confirmed.</description>
+ </table>
+ <table name="Fuel Cut Cylinder Restore Delay (MT)" category="Fueling - Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
   <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, manual transmission. All zero returns all four at once.</description>
  </table>
@@ -2300,67 +2334,67 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Run time after which the next start is treated as a hot start, by coolant temperature.</description>
  </table>
- <table name="Idle Airflow A/C Adder High Load In-Gear Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (High Load, In Gear, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on (high-load state), in gear, moving.</description>
  </table>
- <table name="Idle Airflow A/C Adder High Load In-Gear Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (High Load, In Gear, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on (high-load state), in gear, stopped.</description>
  </table>
- <table name="Idle Airflow A/C Adder High Load Neutral Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (High Load, Neutral, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on (high-load state), neutral, moving.</description>
  </table>
- <table name="Idle Airflow A/C Adder High Load Neutral Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (High Load, Neutral, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on (high-load state), neutral, stopped.</description>
  </table>
- <table name="Idle Airflow A/C Adder In-Gear Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (In Gear, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on, in gear, moving.</description>
  </table>
- <table name="Idle Airflow A/C Adder In-Gear Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (In Gear, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on, in gear, stopped.</description>
  </table>
- <table name="Idle Airflow A/C Adder Neutral Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (Neutral, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on, neutral, moving.</description>
  </table>
- <table name="Idle Airflow A/C Adder Neutral Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Adder (Neutral, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Extra idle airflow with A/C on, neutral, stopped.</description>
  </table>
- <table name="Idle Airflow A/C Kick High Load In-Gear Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (High Load, In Gear, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on (high-load state), in gear, moving; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick High Load In-Gear Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (High Load, In Gear, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on (high-load state), in gear, stopped; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick High Load Neutral Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (High Load, Neutral, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on (high-load state), neutral, moving; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick High Load Neutral Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (High Load, Neutral, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on (high-load state), neutral, stopped; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick In-Gear Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (In Gear, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on, in gear, moving; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick In-Gear Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (In Gear, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on, in gear, stopped; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick Neutral Moving" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (Neutral, Moving)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on, neutral, moving; decays away.</description>
  </table>
- <table name="Idle Airflow A/C Kick Neutral Stopped" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow A/C Kick (Neutral, Stopped)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>One-off airflow kick when the A/C switches on, neutral, stopped; decays away.</description>
  </table>
@@ -2385,99 +2419,99 @@
   <table name="Alternator Load" type="Y Axis" elements="11" scaling="% float f2307c" />
   <description>By the alternator command (0-100 %).</description>
  </table>
- <table name="Idle Airflow Base (After Start) TGV Closing CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (After Start, TGV Closing, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 2 (after start) with the TGV close request set, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (After Start) TGV Closing MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (After Start, TGV Closing, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 2 (after start) with the TGV close request set, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (After Start) TGV Open CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (After Start, TGV Open, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 2 (after start) with the TGVs requested open, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (After Start) TGV Open MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (After Start, TGV Open, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 2 (after start) with the TGVs requested open, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Below -40 C) TGV Closing CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Below -40 C, TGV Closing, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 3 (coolant below -40 C) with the TGV close request set, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Below -40 C) TGV Closing MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Below -40 C, TGV Closing, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 3 (coolant below -40 C) with the TGV close request set, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Below -40 C) TGV Open CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Below -40 C, TGV Open, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 3 (coolant below -40 C) with the TGVs requested open, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Below -40 C) TGV Open MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Below -40 C, TGV Open, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 3 (coolant below -40 C) with the TGVs requested open, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Start) TGV Closing CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Start, TGV Closing, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 1 (start) with the TGV close request set, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Start) TGV Closing MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Start, TGV Closing, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 1 (start) with the TGV close request set, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Start) TGV Open CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Start, TGV Open, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 1 (start) with the TGVs requested open, CVT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Start) TGV Open MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Start, TGV Open, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 1 (start) with the TGVs requested open, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Warm) TGV Closing CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm, TGV Closing, CVT Drive)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
+  <description>As the CVT table, with the drive load applied. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
+ </table>
+ <table name="Idle Airflow Base (Warm, TGV Closing, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 4 / 7 with the TGV close request set, CVT ROMs. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
  </table>
- <table name="Idle Airflow Base (Warm) TGV Closing CVT Drive" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
-  <description>As the CVT table, with the drive load applied. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
- </table>
- <table name="Idle Airflow Base (Warm) TGV Closing MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm, TGV Closing, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 4 / 7 (warm) with the TGV close request set, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Warm) TGV Open CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
-  <description>Base idle airflow in idle state 4 / 7 with the TGVs requested open, CVT ROMs. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
- </table>
- <table name="Idle Airflow Base (Warm) TGV Open CVT Drive" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm, TGV Open, CVT Drive)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>As the CVT table, with the drive load applied. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
  </table>
- <table name="Idle Airflow Base (Warm) TGV Open MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm, TGV Open, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
+  <description>Base idle airflow in idle state 4 / 7 with the TGVs requested open, CVT ROMs. Idle state 4 / 7 = warm-up period over: 7 = idling, 4 = driving.</description>
+ </table>
+ <table name="Idle Airflow Base (Warm, TGV Open, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 4 / 7 (warm) with the TGVs requested open, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Closing CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm-Up, TGV Closing, CVT Drive)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
+  <description>As the CVT table, with the drive load applied. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
+ </table>
+ <table name="Idle Airflow Base (Warm-Up, TGV Closing, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 8 with the TGV close request set, CVT ROMs. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
  </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Closing CVT Drive" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
-  <description>As the CVT table, with the drive load applied. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
- </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Closing MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm-Up, TGV Closing, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 8 (driving during warm-up) with the TGV close request set, MT ROMs.</description>
  </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Open CVT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
-  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
-  <description>Base idle airflow in idle state 8 with the TGVs requested open, CVT ROMs. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
- </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Open CVT Drive" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm-Up, TGV Open, CVT Drive)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>As the CVT table, with the drive load applied. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
  </table>
- <table name="Idle Airflow Base (Warm-Up) TGV Open MT" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+ <table name="Idle Airflow Base (Warm-Up, TGV Open, CVT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
+  <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
+  <description>Base idle airflow in idle state 8 with the TGVs requested open, CVT ROMs. Idle state 8 = driving during the warm-up period (coolant at or below 70 C and the warm-up time not yet passed).</description>
+ </table>
+ <table name="Idle Airflow Base (Warm-Up, TGV Open, MT)" category="Idle Control" type="2D" level="4" scaling="g/s uint16 270f53">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base idle airflow in idle state 8 (driving during warm-up) with the TGVs requested open, MT ROMs.</description>
  </table>
@@ -2591,13 +2625,13 @@
   <table name="Vehicle Speed" type="Y Axis" elements="6" scaling="mph float abf179" />
   <description>Offset applied to the idle airflow learning, second case.</description>
  </table>
+ <table name="Idle Airflow Learning Step (A/C On)" category="Idle Control" type="2D" level="4" scaling="per step float f0106c">
+  <table name="Learn Count" type="Y Axis" elements="6" scaling="count float d18694" />
+  <description>Step of the idle airflow learning with A/C on, by how many times it has learned.</description>
+ </table>
  <table name="Idle Airflow Learning Step A/C Off" category="Idle Control" type="2D" level="4" scaling="per step float f0106c">
   <table name="Learn Count" type="Y Axis" elements="6" scaling="count float d18694" />
   <description>Once learned.</description>
- </table>
- <table name="Idle Airflow Learning Step A/C On" category="Idle Control" type="2D" level="4" scaling="per step float f0106c">
-  <table name="Learn Count" type="Y Axis" elements="6" scaling="count float d18694" />
-  <description>Step of the idle airflow learning with A/C on, by how many times it has learned.</description>
  </table>
  <table name="Idle Airflow Learning Step Initial" category="Idle Control" type="2D" level="4" scaling="per step float f0106c">
   <table name="Learn Count" type="Y Axis" elements="6" scaling="count float d18694" />
@@ -2672,11 +2706,11 @@
   <table name="Feedback Time x8" type="Y Axis" elements="20" scaling="count float a83519" />
   <description>The feedback counts as settled while the rpm error is inside this.</description>
  </table>
- <table name="Idle Speed Feedback Table (RPM) (Manual)" category="Idle Control" type="2D" level="1" scaling="raw float c478b4">
+ <table name="Idle Speed Feedback Table (RPM) (MT)" category="Idle Control" type="2D" level="1" scaling="raw float c478b4">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Read by the idle speed feedback term in the driving state on manual-transmission cars.</description>
  </table>
- <table name="Idle Speed Fuel Feedback I Step MT (RPM Error)" category="Fueling - Idle Speed Feedback" type="2D" level="4" scaling="per step float f0106c">
+ <table name="Idle Speed Fuel Feedback I Step (RPM Error) (MT)" category="Fueling - Idle Speed Feedback" type="2D" level="4" scaling="per step float f0106c">
   <table name="Engine Speed Error" type="Y Axis" elements="13" scaling="rpm float ce021b" />
   <description>As I Step CVT, on manual-transmission ROMs.</description>
  </table>
@@ -2752,24 +2786,24 @@
   <table name="Intake Cam Angle" type="Y Axis" elements="7" scaling="deg float feffa0" />
   <description>Minimum target by the larger intake cam angle while the cam is controlled and the pedal is released.</description>
  </table>
- <table name="Idle Speed Timing Feedback Delay (Start Type)" category="Ignition Timing - Idle" type="2D" level="1" scaling="counts uint16 0f7182">
-  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" elements="5" scaling="type float 5b5d03" />
-  <description>Time after a start before the feedback may act, by start mode.</description>
- </table>
- <table name="Idle Speed Timing Feedback Returning to Idle TGV Closed (RPM Error)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
+ <table name="Idle Speed Timing Feedback (RPM Error) (Returning to Idle, TGV Closed)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
   <table name="Engine Speed Error" type="X Axis" elements="11" scaling="rpm float ce021b" />
   <table name="Idle Speed Target" type="Y Axis" elements="5" scaling="rpm float ce021b" />
   <description>Timing feedback for idle speed by rpm error, idle feedback state 4, tumble valves closed.</description>
  </table>
- <table name="Idle Speed Timing Feedback Settled TGV Closed (RPM Error)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
+ <table name="Idle Speed Timing Feedback (RPM Error) (Settled, TGV Closed)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
   <table name="Engine Speed Error" type="X Axis" elements="11" scaling="rpm float ce021b" />
   <table name="Idle Speed Target" type="Y Axis" elements="5" scaling="rpm float ce021b" />
   <description>Timing feedback for idle speed by rpm error, idle feedback state 3, tumble valves closed.</description>
  </table>
- <table name="Idle Speed Timing Feedback Settled TGV Open (RPM Error)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
+ <table name="Idle Speed Timing Feedback (RPM Error) (Settled, TGV Open)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 f8eed7">
   <table name="Engine Speed Error" type="X Axis" elements="11" scaling="rpm float ce021b" />
   <table name="Idle Speed Target" type="Y Axis" elements="5" scaling="rpm float ce021b" />
   <description>Timing feedback for idle speed by rpm error, idle feedback state 3, tumble valves open.</description>
+ </table>
+ <table name="Idle Speed Timing Feedback Delay (Start Type)" category="Ignition Timing - Idle" type="2D" level="1" scaling="counts uint16 0f7182">
+  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" elements="5" scaling="type float 5b5d03" />
+  <description>Time after a start before the feedback may act, by start mode.</description>
  </table>
  <table name="Idle Speed Timing Feedback Start Delay (ECT)" category="Ignition Timing - Idle" type="2D" level="1" scaling="counts uint16 0f7182">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
@@ -2788,12 +2822,12 @@
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Throttle opening x engine speed to an airflow figure; the idle throttle is read back from it (inverse) after the barometric factor.</description>
  </table>
- <table name="Idle Timing Target MT TGV Closed (RPM x ECT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Target (RPM x ECT) (TGV Closed, MT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Speed" type="X Axis" elements="16" scaling="rpm float ce021b" />
   <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
   <description>Idle timing target while moving on MT ROMs, by rpm and coolant temperature, tumble valves closed.</description>
  </table>
- <table name="Idle Timing Target MT TGV Open (RPM x ECT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
+ <table name="Idle Timing Target (RPM x ECT) (TGV Open, MT)" category="Ignition Timing - Idle" type="3D" level="4" scaling="deg uint8 7dcec3">
   <table name="Engine Speed" type="X Axis" elements="16" scaling="rpm float ce021b" />
   <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
   <description>Idle timing target while moving on MT ROMs, by rpm and coolant temperature, tumble valves open.</description>
@@ -2997,17 +3031,23 @@
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
   <description>Upper limit of the mode 3 signal.</description>
  </table>
- <table name="Pedal Torque Signal Limit A (Vehicle Speed) (Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
+ <table name="Pedal Torque Signal Limit (Vehicle Speed) (EyeSight, Drive Mode 1, Default)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Upper limit of the mode 1 signal, set A.</description>
+  <description>Upper limit of the mode 1 signal, set A.
+
+EyeSight: a configuration bit the combination meter sends on CAN (frame 0x282 byte 7 bit 0, kept in backup RAM once seen in 10 frames); it is the bit that switches the cruise set-speed tables to the EyeSight sets.</description>
  </table>
- <table name="Pedal Torque Signal Limit A (Vehicle Speed) (Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
+ <table name="Pedal Torque Signal Limit (Vehicle Speed) (EyeSight, Drive Mode 2, Sport)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Upper limit of the mode 2 signal, set A.</description>
+  <description>Upper limit of the mode 2 signal, set A.
+
+EyeSight: a configuration bit the combination meter sends on CAN (frame 0x282 byte 7 bit 0, kept in backup RAM once seen in 10 frames); it is the bit that switches the cruise set-speed tables to the EyeSight sets.</description>
  </table>
- <table name="Pedal Torque Signal Limit A (Vehicle Speed) (Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
+ <table name="Pedal Torque Signal Limit (Vehicle Speed) (EyeSight, Drive Mode 3, Intelligent)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="% float f2307c">
   <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Upper limit of the mode 3 signal, set A.</description>
+  <description>Upper limit of the mode 3 signal, set A.
+
+EyeSight: a configuration bit the combination meter sends on CAN (frame 0x282 byte 7 bit 0, kept in backup RAM once seen in 10 frames); it is the bit that switches the cruise set-speed tables to the EyeSight sets.</description>
  </table>
  <table name="Post-Cranking Fuel Decay" category="Fueling - Cranking" type="3D" level="4" scaling="multiplier uint16 aa9dd4">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
@@ -3037,15 +3077,19 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Compensation to the minimum open loop enrichment, which is looked up by accelerator opening. The larger of this result and the 'Primary Open Loop Fueling' result compensated by 'Primary Open Loop Fueling Compensation (ECT)' is used. The chosen result is then multiplied by a map by engine speed.</description>
  </table>
- <table name="Primary Open Loop Fueling Low IAM (TGV Closed)" category="Fueling - Primary Open Loop" type="3D" level="4" scaling="lambda offset uint8 8a7867">
+ <table name="Primary Open Loop Fueling Cruise (Low IAM)" category="Fueling - Primary Open Loop" type="3D" level="4" scaling="lambda offset uint8 8a7867">
   <table name="Engine Load" type="X Axis" elements="14" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="16" scaling="rpm float ce021b" />
-  <description>Cruise open-loop enrichment target, weighted by 1 - IAM.</description>
+  <description>Cruise open-loop enrichment target, weighted by 1 - IAM.
+
+Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while the TGVs are closed and the Non-Cruise table while they are open, blending the two as the valves move.</description>
  </table>
- <table name="Primary Open Loop Fueling Low IAM (TGV Open)" category="Fueling - Primary Open Loop" type="3D" level="4" scaling="lambda offset uint8 75123b">
+ <table name="Primary Open Loop Fueling Non-Cruise (Low IAM)" category="Fueling - Primary Open Loop" type="3D" level="4" scaling="lambda offset uint8 75123b">
   <table name="Engine Load" type="X Axis" elements="12" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
-  <description>Non-cruise open-loop enrichment target, weighted by 1 - IAM.</description>
+  <description>Non-cruise open-loop enrichment target, weighted by 1 - IAM.
+
+Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while the TGVs are closed and the Non-Cruise table while they are open, blending the two as the valves move.</description>
  </table>
  <table name="Purge Airflow Filter (Load Change)" category="Evaporative Emissions (Purge)" type="2D" level="4" scaling="coefficient uint16 2d00ad">
   <table name="Engine Load Change" type="Y Axis" elements="7" scaling="g/rev float 94a01e" />
@@ -3091,7 +3135,7 @@
   <table name="Purge Vapour Concentration" type="Y Axis" elements="2" scaling="ratio float dc745a" />
   <description>Increase while the slow fuel correction is 0.95-1.05.</description>
  </table>
- <table name="Radiator Fan Stages (Coolant)" category="Miscellaneous - Thresholds" type="2D" level="1" scaling="Coolant Temp (Degrees F) float 0dfae2">
+ <table name="Radiator Fan Stages (ECT)" category="Miscellaneous - Thresholds" type="2D" level="1" scaling="Coolant Temp (Degrees F) float 0dfae2">
   <table name="Value" type="Static Y Axis" elements="4">
    <data>1</data>
    <data>2</data>
@@ -3100,7 +3144,7 @@
   </table>
   <description>These are thresholds based on coolant temp which, along with the mode specified by the vehicle speed threshold table, are involved in determining radiator fan control. Radiator fan modes for coolant temp range from 0 to 2. Current mode thresholds are dependent on whether the coolant temperature is increasing or decreasing. Generally, as the coolant temp mode is higher and the vehicle speed mode is lower, the more likely the radiator fan(s) will come on. Whether the A/C is on or not also impacts the fan control. Other undefined thresholds may also change the behavior of the system.</description>
  </table>
- <table name="Radiator Fan Stages (Coolant, High Demand)" category="Miscellaneous - Thresholds" type="2D" level="1" scaling="Coolant Temp (Degrees F) float 0dfae2">
+ <table name="Radiator Fan Stages (ECT, High Demand)" category="Miscellaneous - Thresholds" type="2D" level="1" scaling="Coolant Temp (Degrees F) float 0dfae2">
   <table name="Value" type="Static Y Axis" elements="4">
    <data>1</data>
    <data>2</data>
@@ -3266,13 +3310,13 @@
  <table name="Rev Limit (Fuel Cut)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>All cylinders are cut at or above this engine speed.</description>
  </table>
- <table name="Rev Limit (Fuel Cut) Failsafe" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+ <table name="Rev Limit (Fuel Cut, Failsafe)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Used instead of the rev limit while certain faults are set.</description>
  </table>
  <table name="Rev Limit Resume" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>After a rev limit cut, fuel returns below this engine speed.</description>
  </table>
- <table name="Rev Limit Resume Failsafe" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+ <table name="Rev Limit Resume (Failsafe)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Resume speed that goes with the failsafe rev limit.</description>
  </table>
  <table name="Rev Limit Resume Maximum Manifold Pressure" category="Rev Limit" type="1D" level="4" scaling="psia float feebbd">
@@ -3303,8 +3347,8 @@
   </table>
   <description>Rough correction (IAM) runs above value 2 (off below value 1) and below value 3 (off at value 4 and above).</description>
  </table>
- <table name="Self-Test Reference: Accelerator Limit Factor (CVT State)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
-  <table name="CVT State" type="Y Axis" elements="2" scaling="raw float 81064a" />
+ <table name="Self-Test Reference: Accelerator Limit Factor (CVT Reverse)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
+  <table name="Accelerator Pedal Angle" type="Y Axis" elements="2" scaling="% float f2307c" />
   <description>Self-test reference of the torque monitor; not a tuning table.</description>
  </table>
  <table name="Self-Test Reference: Accelerator Limit Factor (Vehicle Speed)" category="Drive-by-Wire Throttle (DBW) - Self-Test References" type="2D" level="1" scaling="multiplier float c93d99">
@@ -3353,51 +3397,51 @@
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Self-test reference of the torque monitor; not a tuning table.</description>
  </table>
- <table name="Shift Timing Limit Gear 1 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 1 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 1, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 1 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 1 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 1, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 2 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 2 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 2, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 2 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 2 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 2, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 3 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 3 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 3, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 3 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 3 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 3, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 4 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 4 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 4, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 4 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 4 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 4, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 5 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 5 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 5, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 5 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
+ <table name="Shift Timing Limit Gear 5 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 5, MT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 6 CVT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 6 (CVT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 6, CVT, by the largest throttle opening.</description>
  </table>
- <table name="Shift Timing Limit Gear 6 MT" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
+ <table name="Shift Timing Limit Gear 6 (MT)" category="Ignition Timing - Shift Retard" type="2D" level="4" scaling="degrees uint8 ae4a59">
   <table name="Max Throttle" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Timing limit during a shift, gear 6, MT, by the largest throttle opening.</description>
  </table>
@@ -3541,46 +3585,46 @@
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="F float 1503f6" />
   <description>Fuel compensation applied when the tumble valves start to open or close, fourth gain, by coolant temperature.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Max 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Maximum 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="F float 1503f6" />
   <description>Upper limit of parts 1 + 2.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Max 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Maximum 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="F float 1503f6" />
   <description>Upper limit of parts 3 + 4.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Min 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Minimum 1+2 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="F float 1503f6" />
   <description>Lower limit of parts 1 + 2.</description>
  </table>
- <table name="TGV Transition Fuel Compensation Min 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
+ <table name="TGV Transition Fuel Compensation Minimum 3+4 (ECT)" category="Fueling - Compensations" type="2D" level="4" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" elements="7" scaling="F float 1503f6" />
   <description>Lower limit of parts 3 + 4.</description>
- </table>
- <table name="Target Throttle Plate Position (TGV Closed, EGR Active, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
-  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
-  <table name="Engine Speed" type="Y Axis" elements="12" scaling="rpm float ce021b" />
-  <description>Throttle map with the TGVs closed and EGR flowing, used while EyeSight cruise is in control.</description>
- </table>
- <table name="Target Throttle Plate Position (TGV Closed, EGR Off, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
-  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
-  <table name="Engine Speed" type="Y Axis" elements="12" scaling="rpm float ce021b" />
-  <description>Throttle map with the TGVs closed and no EGR, used while EyeSight cruise is in control.</description>
- </table>
- <table name="Target Throttle Plate Position (TGV Open, EGR Active, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
-  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
-  <table name="Engine Speed" type="Y Axis" elements="19" scaling="rpm float ce021b" />
-  <description>Throttle map with the TGVs open and EGR flowing, used while EyeSight cruise is in control.</description>
- </table>
- <table name="Target Throttle Plate Position (TGV Open, EGR Off, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
-  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
-  <table name="Engine Speed" type="Y Axis" elements="19" scaling="rpm float ce021b" />
-  <description>Throttle map with the TGVs open and no EGR, used while EyeSight cruise is in control.</description>
  </table>
  <table name="Target Throttle Plate Position Adder" category="Drive-by-Wire Throttle (DBW)" type="3D" level="4" scaling="% uint16 720eaf">
   <table name="Torque Ratio" type="X Axis" elements="2" scaling="% float f2307c" />
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Added to the blended throttle maps, scaled by a correction factor.</description>
+ </table>
+ <table name="Target Throttle Plate Position Cruise (EGR Active, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
+  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
+  <table name="Engine Speed" type="Y Axis" elements="12" scaling="rpm float ce021b" />
+  <description>Throttle map with the TGVs closed and EGR flowing, used while EyeSight cruise is in control.</description>
+ </table>
+ <table name="Target Throttle Plate Position Cruise (EGR Off, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
+  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
+  <table name="Engine Speed" type="Y Axis" elements="12" scaling="rpm float ce021b" />
+  <description>Throttle map with the TGVs closed and no EGR, used while EyeSight cruise is in control.</description>
+ </table>
+ <table name="Target Throttle Plate Position Non-Cruise (EGR Active, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
+  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
+  <table name="Engine Speed" type="Y Axis" elements="19" scaling="rpm float ce021b" />
+  <description>Throttle map with the TGVs open and EGR flowing, used while EyeSight cruise is in control.</description>
+ </table>
+ <table name="Target Throttle Plate Position Non-Cruise (EGR Off, EyeSight Cruise)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
+  <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
+  <table name="Engine Speed" type="Y Axis" elements="19" scaling="rpm float ce021b" />
+  <description>Throttle map with the TGVs open and no EGR, used while EyeSight cruise is in control.</description>
  </table>
  <table name="Target Throttle Plate Position Unused 1" category="Drive-by-Wire Throttle (DBW)" type="3D" level="1" scaling="% uint16 720eaf">
   <table name="Torque Ratio" type="X Axis" elements="50" scaling="% float f2307c" />
@@ -3678,6 +3722,29 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="11" scaling="F float 1503f6" />
   <description>Timing used in the diagnostic test modes, by coolant temperature. Not used in normal driving.</description>
  </table>
+ <table name="Tip-In Retard (TGV Closed)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="degrees uint8 2b0f6e">
+  <table name="Engine Load" type="X Axis" elements="7" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
+  <description>Retard x the ECT x IAT multiplier, TGVs closed.</description>
+ </table>
+ <table name="Tip-In Retard (TGV Open)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="degrees uint8 2b0f6e">
+  <table name="Engine Load" type="X Axis" elements="7" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
+  <description>Retard x the ECT x IAT multiplier, TGVs open.</description>
+ </table>
+ <table name="Tip-In Retard Enable Throttle (RPM)" category="Ignition Timing - Tip-in Retard" type="2D" level="4" scaling="deg float cc824e">
+  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
+  <description>Starts when the throttle reaches this with a throttle change of at least 12, warm (80 C and above), below 6,000 rpm.</description>
+ </table>
+ <table name="Tip-In Retard End Load (RPM)" category="Ignition Timing - Tip-in Retard" type="2D" level="4" scaling="load uint8 8a7379">
+  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
+  <description>Ends after 5 steps once load is at or below this.</description>
+ </table>
+ <table name="Tip-In Retard Multiplier (ECT x IAT)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
+  <table name="Coolant Temperature" type="X Axis" elements="2" scaling="F float 1503f6" />
+  <table name="Intake Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
+  <description>Scales the tip-in retard by coolant and intake temperature.</description>
+ </table>
  <table name="Tip-In Torque Initial Step" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="ft-lb float 1c75ff">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
@@ -3688,7 +3755,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
@@ -3698,7 +3765,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on CVT builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, CVT)" category="Drive-by-Wire Throttle (DBW)" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="12" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on cvt builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
@@ -3760,29 +3827,6 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="5" scaling="rpm float ce021b" />
   <description>Number of control steps after the last tip-in application before the applied counter and the cumulative throttle value can be cleared.</description>
  </table>
- <table name="Tip-in Retard (TGV Closed)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="degrees uint8 2b0f6e">
-  <table name="Engine Load" type="X Axis" elements="7" scaling="g/rev float 94a01e" />
-  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
-  <description>Retard x the ECT x IAT multiplier, TGVs closed.</description>
- </table>
- <table name="Tip-in Retard (TGV Open)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="degrees uint8 2b0f6e">
-  <table name="Engine Load" type="X Axis" elements="7" scaling="g/rev float 94a01e" />
-  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
-  <description>Retard x the ECT x IAT multiplier, TGVs open.</description>
- </table>
- <table name="Tip-in Retard Enable Throttle (RPM)" category="Ignition Timing - Tip-in Retard" type="2D" level="4" scaling="deg float cc824e">
-  <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
-  <description>Starts when the throttle reaches this with a throttle change of at least 12, warm (80 C and above), below 6,000 rpm.</description>
- </table>
- <table name="Tip-in Retard End Load (RPM)" category="Ignition Timing - Tip-in Retard" type="2D" level="4" scaling="load uint8 8a7379">
-  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Ends after 5 steps once load is at or below this.</description>
- </table>
- <table name="Tip-in Retard Multiplier (ECT x IAT)" category="Ignition Timing - Tip-in Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
-  <table name="Coolant Temperature" type="X Axis" elements="2" scaling="F float 1503f6" />
-  <table name="Intake Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
-  <description>Scales the tip-in retard by coolant and intake temperature.</description>
- </table>
  <table name="Torque Reduction Retard (Request)" category="Ignition Timing - Compensation" type="2D" level="4" scaling="degrees uint8 3f102b">
   <table name="Torque Reduction Request" type="Y Axis" elements="7" scaling="% float f2307c" />
   <description>Timing change by the requested torque reduction.</description>
@@ -3827,19 +3871,19 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>After start the whole compensation is multiplied by (A + B) x this, limited to 1-8, with the TGVs closed; with them open by A + B, limited to 8.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Closed, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while positive, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while positive, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Open, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while positive, TGV open.</description>
  </table>
- <table name="Transient Fuel Fast Term Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Accel Gain (ECT) (TGV Open, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while positive, TGV open.</description>
  </table>
@@ -3861,11 +3905,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>The fast term (MP minus fast-filtered MP) is zero between the lower and upper band.</description>
  </table>
- <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while negative, TGV closed.</description>
  </table>
- <table name="Transient Fuel Fast Term Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Fast Term Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Fast term gain while negative, TGV open.</description>
  </table>
@@ -3883,19 +3927,19 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>In fuel cut, the manifold pressure filters only follow for this many counts.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Closed, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP rises, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP rises, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Open, In Gear, Throttle Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP rises, TGV open.</description>
  </table>
- <table name="Transient Fuel MP Rate Accel Gain (ECT) TGV Open (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Accel Gain (ECT) (TGV Open, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP rises, TGV open.</description>
  </table>
@@ -3921,11 +3965,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>A manifold-pressure change per step smaller than this gives no rate term.</description>
  </table>
- <table name="Transient Fuel MP Rate Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP falls, TGV closed.</description>
  </table>
- <table name="Transient Fuel MP Rate Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel MP Rate Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Rate term gain while MP falls, TGV open.</description>
  </table>
@@ -3943,7 +3987,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Extra multiplier on the decel rate term while filtered manifold pressure is high.</description>
  </table>
- <table name="Transient Fuel Slow Term Accel Gain TGV Closed (Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="3D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Accel Gain (TGV Closed, Neutral or Closed Throttle)" category="Fueling - Transient Compensation" type="3D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Slow term gain while positive, TGV closed.</description>
@@ -3966,11 +4010,11 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>The slow term (MP minus slow-filtered MP) is zero between the lower and upper band.</description>
  </table>
- <table name="Transient Fuel Slow Term Decel Gain (ECT) TGV Closed" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Decel Gain (ECT) (TGV Closed)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Slow term gain while negative, TGV closed.</description>
  </table>
- <table name="Transient Fuel Slow Term Decel Gain (ECT) TGV Open" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
+ <table name="Transient Fuel Slow Term Decel Gain (ECT) (TGV Open)" category="Fueling - Transient Compensation" type="2D" level="4" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Slow term gain while negative, TGV open.</description>
  </table>
@@ -4009,7 +4053,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Load" type="Y Axis" elements="2" scaling="g/rev float 94a01e" />
   <description>Mode 2 (A/C on).</description>
  </table>
- <table name="Warm-Up Retard Base Cold Start" category="Ignition Timing - Warm-Up Retard" type="3D" level="4" scaling="degrees uint8 3b525a">
+ <table name="Warm-Up Retard Base (Cold Start)" category="Ignition Timing - Warm-Up Retard" type="3D" level="4" scaling="degrees uint8 3b525a">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Engine Load" type="Y Axis" elements="2" scaling="g/rev float 94a01e" />
   <description>Mode 4 (cold-start mode).</description>
@@ -4034,7 +4078,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Modes 1 and 2.</description>
  </table>
- <table name="Warm-Up Retard Multiplier (RPM) Cold Start" category="Ignition Timing - Warm-Up Retard" type="2D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Warm-Up Retard Multiplier (RPM) (Cold Start)" category="Ignition Timing - Warm-Up Retard" type="2D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="Y Axis" elements="7" scaling="rpm float ce021b" />
   <description>Mode 4.</description>
  </table>
@@ -4043,7 +4087,7 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="After-Start Time" type="Y Axis" elements="2" scaling="s float 5494a0" />
   <description>Modes 1 and 2; by time since start.</description>
  </table>
- <table name="Warm-Up Retard Multiplier (Throttle x Time) Cold Start" category="Ignition Timing - Warm-Up Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
+ <table name="Warm-Up Retard Multiplier (Throttle x Time) (Cold Start)" category="Ignition Timing - Warm-Up Retard" type="3D" level="4" scaling="multiplier uint8 f314e9">
   <table name="Throttle Opening" type="X Axis" elements="8" scaling="% float f2307c" />
   <table name="After-Start Time" type="Y Axis" elements="2" scaling="s float 5494a0" />
   <description>Mode 4.</description>

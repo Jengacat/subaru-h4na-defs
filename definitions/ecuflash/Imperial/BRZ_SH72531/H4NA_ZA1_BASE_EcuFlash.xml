@@ -829,6 +829,38 @@
  <table name="A/F Learning Limit in Open Loop (Minimum)" category="Fueling - Closed Loop" type="1D" level="2" scaling="fraction float 3e8719">
   <description>Smallest (most negative) learned A/F trim applied while open-loop enrichment is active.</description>
  </table>
+ <table name="Accelerator Limit Factor (AT Reverse)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="3" scaling="multiplier float c93d99">
+  <table name="Accelerator Pedal Angle" type="Y Axis" elements="4" scaling="% float f2307c" />
+  <description>Multiplier on the accelerator pedal position by pedal angle while the transmission reports reverse (range code 14) below the minimum engine speed.</description>
+ </table>
+ <table name="Accelerator Limit Factor (RPM)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="3" scaling="multiplier uint8 f314e9">
+  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
+  <description>Multiplier on the accelerator pedal position by engine speed, used instead of the vehicle speed table while a vehicle speed sensor fault is set.</description>
+ </table>
+ <table name="Accelerator Limit Factor (RPM) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="3" scaling="multiplier uint8 f314e9">
+  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
+  <description>Used instead of Accelerator Limit Factor (RPM) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN (frame 0x0D3 byte 1), held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
+ </table>
+ <table name="Accelerator Limit Factor (Vehicle Speed)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="4" scaling="multiplier uint8 f314e9">
+  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
+  <description>Multiplier on the accelerator pedal position by vehicle speed (pedal x factor), used at or above Accelerator Limit Factor Minimum Engine Speed: the factory top speed limit.</description>
+ </table>
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag)" category="Drive-by-Wire Throttle (DBW)" type="2D" level="2" scaling="multiplier uint8 f314e9">
+  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
+  <description>Used instead of Accelerator Limit Factor (Vehicle Speed) while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN (frame 0x0D3 byte 1), held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
+ </table>
+ <table name="Accelerator Limit Factor Minimum Engine Speed" category="Rev Limit" type="1D" level="2" scaling="rpm float 2669a5">
+  <description>The accelerator limit factor by vehicle speed acts only at or above this engine speed (the VDC-flag value below is used while that flag is set).</description>
+ </table>
+ <table name="Accelerator Limit Factor Minimum Engine Speed (VDC Flag)" category="Rev Limit" type="1D" level="2" scaling="rpm float 2669a5">
+  <description>Used instead while the VDC flag is set.
+
+The VDC flag is a status bit the VDC unit sends on CAN (frame 0x0D3 byte 1), held through a hysteresis counter; what it signals is not decoded. In every stock ROM the sets with and without it hold the same values.</description>
+ </table>
  <table name="Accelerator Pedal Sensor 1 Multiplier" category="Sensor Scalings" type="1D" level="3" scaling="deg per V float 9f1da5">
   <description>Accelerator Pedal Sensor 1: value = multiplier x sensor voltage + offset.</description>
  </table>
@@ -861,7 +893,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Number of runs between decay steps.</description>
  </table>
- <table name="After-Start Enrichment Multiplier (Atmospheric Pressure)" category="Fueling - After Start" type="3D" level="1" scaling="multiplier uint8 f314e9">
+ <table name="After-Start Enrichment Multiplier (Atm. Pressure)" category="Fueling - After Start" type="3D" level="1" scaling="multiplier uint8 f314e9">
   <table name="Atmospheric Pressure" type="X Axis" elements="5" scaling="psia float d250a8" />
   <table name="Engine Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
   <description>Scales the after-start enrichment by atmospheric pressure (altitude) and engine temperature.</description>
@@ -890,7 +922,34 @@
   <table name="Engine Speed" type="Y Axis" elements="23" scaling="rpm float ce021b" />
   <description>Base timing A used while the secondary open-loop enrichment is the active enrichment.</description>
  </table>
- <table name="Base Timing Minimum (Coolant)" category="Ignition Timing" type="2D" level="3" scaling="degrees BTDC uint8 e6da6f">
+ <table name="Base Timing Idle (Moving)" category="Ignition Timing - Idle" type="2D" level="3" scaling="degrees BTDC uint8 e6da6f">
+  <table name="Engine Speed" type="Y Axis" elements="9" scaling="rpm float ce021b" />
+  <description>Ignition timing the base timing is blended toward at idle while the vehicle is moving (4 km/h and above).</description>
+ </table>
+ <table name="Base Timing Idle (Moving, MT)" category="Ignition Timing - Idle" type="3D" level="1" scaling="degrees BTDC uint8 e6da6f">
+  <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
+  <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
+  <description>Identified from the code.</description>
+ </table>
+ <table name="Base Timing Idle (Neutral)" category="Ignition Timing - Idle" type="2D" level="1" scaling="degrees BTDC uint8 e6da6f">
+  <table name="Idle Speed Target" type="Y Axis" elements="8" scaling="rpm float ce021b" />
+  <description>Used instead of both idle base timing tables while a switch input to the ECU is on (most likely the neutral position switch).</description>
+ </table>
+ <table name="Base Timing Idle Input Switch" category="Ignition Timing - Idle" type="1D" level="1" scaling="switch int8 cdbf85">
+  <description>90 (stock): the stationary and B idle base timing tables use target idle speed as their input; any other value: engine speed.</description>
+ </table>
+ <table name="Base Timing Idle Load Reduction" category="Ignition Timing - Idle" type="2D" level="2" scaling="degrees uint8 bc0271">
+  <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
+  <description>Subtracted from the idle base timing at a warm, stationary idle, by engine load.</description>
+ </table>
+ <table name="Base Timing Idle Load Reduction (MT or AT In Gear)" category="Ignition Timing - Idle" type="2D" level="1" scaling="degrees uint8 bc0271">
+  <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
+  <description>Used instead of the load reduction while the alternate idle mode flag is set.</description>
+ </table>
+ <table name="Base Timing Idle Stationary Vehicle Speed" category="Ignition Timing - Idle" type="1D" level="1" scaling="mph float 57e4d8">
+  <description>Below this vehicle speed the stationary idle base timing table is used, at or above it the moving table.</description>
+ </table>
+ <table name="Base Timing Minimum (ECT)" category="Ignition Timing" type="2D" level="3" scaling="degrees BTDC uint8 e6da6f">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Base timing is not allowed below this value.</description>
  </table>
@@ -905,8 +964,10 @@
   <table name="Start Type" type="Y Axis" elements="17" scaling="type float 5b5d03" />
   <description>Time after start (scheduler counts) before closed-loop fueling can begin, by coolant temperature and start type (0 normal, 1-2 repeat start, 3-4 failsafe).</description>
  </table>
- <table name="CL to OL Delay C" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="steps int16 cc8786">
-  <description>Delay used in set B while a second transmission state flag is set.</description>
+ <table name="CL to OL Delay (AT, TCU Flag)" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="steps int16 cc8786">
+  <description>Delay used in set B while a second transmission state flag is set.
+
+TCU Flag: a status code the transmission controller sends on CAN (frame 0x149 byte 1, bits 0x02 / 0x04); it is not decoded. With the flag set the fuel-cut step delays use the actual gear, which fits a torque-converter lock-up status, but that is not confirmed.</description>
  </table>
  <table name="CL to OL Delay Minimum Coolant" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="F float c4ac3f">
   <description>Below this coolant temperature the open-loop enrichment applies without delay.</description>
@@ -978,7 +1039,7 @@
   <table name="Coolant Temperature at Start" type="Y Axis" elements="16" scaling="raw float 81064a" />
   <description>Multiplies the stage 1 target until enough air has passed since start (X: the weighted airflow sum), by coolant temperature at start.</description>
  </table>
- <table name="Catalyst Warm-Up Ignition Timing Adjustment (Atmospheric Pressure)" category="Catalyst Warm-Up" type="2D" level="1" scaling="degrees uint8 6c60da">
+ <table name="Catalyst Warm-Up Ignition Timing Adjustment (Atm. Pressure)" category="Catalyst Warm-Up" type="2D" level="1" scaling="degrees uint8 6c60da">
   <table name="Atmospheric Pressure" type="Y Axis" elements="4" scaling="psia float d250a8" />
   <description>Added to the catalyst warm-up ignition timing by atmospheric pressure (altitude).</description>
  </table>
@@ -995,7 +1056,7 @@
   <table name="Engine Speed" type="Y Axis" elements="11" scaling="rpm float ce021b" />
   <description>Offset to the closed-loop fuel target (1.0 = stoichiometric) by engine load and speed.</description>
  </table>
- <table name="Closed Loop Target Offset (Coolant)" category="Fueling - Closed Loop" type="3D" level="2" scaling="fraction uint16 b85c2b">
+ <table name="Closed Loop Target Offset (ECT)" category="Fueling - Closed Loop" type="3D" level="2" scaling="fraction uint16 b85c2b">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Engine Load" type="Y Axis" elements="3" scaling="g/rev float 94a01e" />
   <description>Subtracted from the closed-loop target offset, by coolant temperature and engine load.</description>
@@ -1018,11 +1079,11 @@
   <table name="Accelerator Pedal Angle" type="Y Axis" elements="6" scaling="% float f2307c" />
   <description>Cranking fuel scaled by pedal position (clear flood: 0 at full pedal).</description>
  </table>
- <table name="Cranking Fuel Multiplier (Intake Temp)" category="Fueling - Cranking" type="2D" level="2" scaling="multiplier uint8 f314e9">
+ <table name="Cranking Fuel Multiplier (IAT)" category="Fueling - Cranking" type="2D" level="2" scaling="multiplier uint8 f314e9">
   <table name="Intake Air Temperature" type="Y Axis" elements="5" scaling="F float 1503f6" />
   <description>Cranking fuel scaled by intake air temperature.</description>
  </table>
- <table name="Cranking Fuel Multiplier (Manifold Pressure)" category="Fueling - Cranking" type="2D" level="2" scaling="multiplier uint8 f314e9">
+ <table name="Cranking Fuel Multiplier (MAP)" category="Fueling - Cranking" type="2D" level="2" scaling="multiplier uint8 f314e9">
   <table name="Manifold Pressure" type="Y Axis" elements="10" scaling="psia float d250a8" />
   <description>Cranking fuel scaled by manifold pressure.</description>
  </table>
@@ -1255,19 +1316,21 @@
   <table name="Mass Airflow" type="Y Axis" elements="13" scaling="g/s float b8a1ab" />
   <description>The fuel cut entry rise is multiplied by this every run after the first run of the cut (1 = held).</description>
  </table>
- <table name="Front A/F Sensor Correction (Atmospheric Pressure)" category="Sensor Scalings" type="2D" level="3" scaling="multiplier uint16 761edb">
+ <table name="Front A/F Sensor Correction (Atm. Pressure)" category="Sensor Scalings" type="2D" level="3" scaling="multiplier uint16 761edb">
   <table name="Atmospheric Pressure" type="Y Axis" elements="4" scaling="psia float d250a8" />
   <description>Multiplier on the measured lambda's distance from 1, by atmospheric pressure.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay AT A" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
-  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
-  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, automatic with a transmission mode signal from CAN set. All zero returns all four at once.</description>
- </table>
- <table name="Fuel Cut Cylinder Restore Delay AT B" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (AT)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
   <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, automatic with that signal clear.</description>
  </table>
- <table name="Fuel Cut Cylinder Restore Delay MT" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+ <table name="Fuel Cut Cylinder Restore Delay (AT, TCU Flag)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
+  <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
+  <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, automatic with a transmission mode signal from CAN set. All zero returns all four at once.
+
+TCU Flag: a status code the transmission controller sends on CAN (frame 0x149 byte 1, bits 0x02 / 0x04); it is not decoded. With the flag set the fuel-cut step delays use the actual gear, which fits a torque-converter lock-up status, but that is not confirmed.</description>
+ </table>
+ <table name="Fuel Cut Cylinder Restore Delay (MT)" category="Fuel Cut" type="2D" level="3" scaling="ms uint16 0bbed2">
   <table name="Cylinders Restored" type="Y Axis" elements="4" scaling="cylinders float 89705f" />
   <description>Time (ms after fuel starts to return) at which each further cylinder is fueled again, manual transmission. All zero returns all four at once.</description>
  </table>
@@ -1291,7 +1354,7 @@
   <table name="RPM Band" type="Y Axis" elements="6" scaling="band float a3b340" />
   <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gear 4 (automatic: gears 4 to 6 while a transmission mode signal from CAN is set).</description>
  </table>
- <table name="Fuel Cut Cylinder Step Delay Gear 5-6 / AT" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
+ <table name="Fuel Cut Cylinder Step Delay Gear 5-6 / (AT)" category="Fuel Cut" type="3D" level="3" scaling="ms uint16 28961e">
   <table name="Cylinders Cut" type="X Axis" elements="4" scaling="cylinders float 89705f" />
   <table name="RPM Band" type="Y Axis" elements="6" scaling="band float a3b340" />
   <description>Time (ms after the deceleration fuel cut starts) at which each further cylinder is cut, by the number of cylinders already cut and the engine speed band, gears 5 and 6 on a manual; on an automatic, every gear unless a transmission mode signal from CAN is set.</description>
@@ -1509,38 +1572,11 @@
   <table name="Engine Speed" type="Y Axis" elements="6" scaling="rpm float ce021b" />
   <description>Manual: offset in the predicted engine speed for stall prevention.</description>
  </table>
- <table name="Idle Base Timing (Moving)" category="Ignition Timing - Idle" type="2D" level="3" scaling="degrees BTDC uint8 e6da6f">
-  <table name="Engine Speed" type="Y Axis" elements="9" scaling="rpm float ce021b" />
-  <description>Ignition timing the base timing is blended toward at idle while the vehicle is moving (4 km/h and above).</description>
- </table>
- <table name="Idle Base Timing (Moving, Manual)" category="Ignition Timing - Idle" type="3D" level="1" scaling="degrees BTDC uint8 e6da6f">
-  <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
-  <table name="Coolant Temperature" type="Y Axis" elements="2" scaling="F float 1503f6" />
-  <description>Identified from the code.</description>
- </table>
- <table name="Idle Base Timing (Neutral)" category="Ignition Timing - Idle" type="2D" level="1" scaling="degrees BTDC uint8 e6da6f">
-  <table name="Idle Speed Target" type="Y Axis" elements="8" scaling="rpm float ce021b" />
-  <description>Used instead of both idle base timing tables while a switch input to the ECU is on (most likely the neutral position switch).</description>
- </table>
- <table name="Idle Base Timing Input Switch" category="Ignition Timing - Idle" type="1D" level="1" scaling="switch int8 cdbf85">
-  <description>90 (stock): the stationary and B idle base timing tables use target idle speed as their input; any other value: engine speed.</description>
- </table>
- <table name="Idle Base Timing Load Reduction" category="Ignition Timing - Idle" type="2D" level="2" scaling="degrees uint8 bc0271">
-  <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
-  <description>Subtracted from the idle base timing at a warm, stationary idle, by engine load.</description>
- </table>
- <table name="Idle Base Timing Load Reduction (Manual or AT In Gear)" category="Ignition Timing - Idle" type="2D" level="1" scaling="degrees uint8 bc0271">
-  <table name="Engine Load" type="Y Axis" elements="9" scaling="g/rev float 94a01e" />
-  <description>Used instead of the load reduction while the alternate idle mode flag is set.</description>
- </table>
- <table name="Idle Base Timing Stationary Vehicle Speed" category="Ignition Timing - Idle" type="1D" level="1" scaling="mph float 57e4d8">
-  <description>Below this vehicle speed the stationary idle base timing table is used, at or above it the moving table.</description>
- </table>
  <table name="Idle Speed Feedback Table (RPM) (AT)" category="Idle Speed" type="2D" level="3" scaling="raw float c478b4">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Read by the idle speed feedback term in the driving state when the manual-transmission flag is clear (automatic).</description>
  </table>
- <table name="Idle Speed Feedback Table (RPM) (Manual)" category="Idle Speed" type="2D" level="3" scaling="raw float c478b4">
+ <table name="Idle Speed Feedback Table (RPM) (MT)" category="Idle Speed" type="2D" level="3" scaling="raw float c478b4">
   <table name="Engine Speed" type="Y Axis" elements="10" scaling="rpm float ce021b" />
   <description>Read by the idle speed feedback term in the driving state on manual-transmission cars.</description>
  </table>
@@ -1556,7 +1592,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Idle speed target while the warm-up flag that also enables catalyst warm-up is set.</description>
  </table>
- <table name="Idle Speed Target (Catalyst Warm-Up, Manual or AT In Gear)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 bf827c">
+ <table name="Idle Speed Target (Catalyst Warm-Up, MT or AT In Gear)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 bf827c">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Used instead of the catalyst warm-up idle target while the idle controller's alternate-mode flag is set.</description>
  </table>
@@ -1564,7 +1600,7 @@
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Idle speed target with the vehicle stopped while coolant is below 70 C.</description>
  </table>
- <table name="Idle Speed Target (Manual or AT In Gear)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 bf827c">
+ <table name="Idle Speed Target (MT or AT In Gear)" category="Idle Speed" type="2D" level="2" scaling="rpm uint16 bf827c">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Used instead of the Idle Speed Target while the idle controller's alternate-mode flag is set.</description>
  </table>
@@ -1677,11 +1713,11 @@
  <table name="Ignition Timing Minimum (Cold)" category="Ignition Timing" type="1D" level="1" scaling="degrees float a2747c">
   <description>Timing minimum used on a very cold engine.</description>
  </table>
- <table name="Ignition Timing Minimum (Coolant)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 bc0271">
+ <table name="Ignition Timing Minimum (ECT)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 bc0271">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Final timing is not allowed below the larger of this and the engine speed minimum (outside catalyst warm-up).</description>
  </table>
- <table name="Ignition Timing Minimum (Engine Speed)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 bc0271">
+ <table name="Ignition Timing Minimum (RPM)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 bc0271">
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Final timing is not allowed below the larger of this and the coolant minimum (outside catalyst warm-up).</description>
  </table>
@@ -1792,15 +1828,15 @@
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Background Update Period Multiplier (Load Change) (Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Background Update Period Multiplier (Load Change, Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Background Update Period Multiplier (Load Change) (Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Background Update Period Multiplier (Load Change, Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Background Update Period Multiplier (Load Change) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Background Update Period Multiplier (Load Change, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
@@ -1835,15 +1871,15 @@
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Deviation Gain (Transient) (Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
+ <table name="Knock Deviation Gain (Transient, Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Deviation Gain (Transient) (Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
+ <table name="Knock Deviation Gain (Transient, Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Deviation Gain (Transient) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
+ <table name="Knock Deviation Gain (Transient, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 7b904e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
@@ -1865,15 +1901,15 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Intensity Filter Rate (Transient) (Band 1)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
+ <table name="Knock Intensity Filter Rate (Transient, Band 1)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Intensity Filter Rate (Transient) (Band 2)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
+ <table name="Knock Intensity Filter Rate (Transient, Band 2)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Intensity Filter Rate (Transient) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
+ <table name="Knock Intensity Filter Rate (Transient, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="rate uint16 1cecc4">
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
@@ -1947,51 +1983,51 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 1) (Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 1, Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 1) (Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 1, Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 1) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 1, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 2) (Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 2, Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 2) (Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 2, Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 2) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 2, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 3) (Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 3, Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 3) (Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 3, Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 3) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 3, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 4) (Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 4, Band 1)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 4) (Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 4, Band 2)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Noise Width Maximum Offset (Window 4) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
+ <table name="Knock Noise Width Maximum Offset (Window 4, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="intensity uint16 55470e">
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
@@ -2031,15 +2067,15 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
- <table name="Knock Noise Width Update Period Multiplier (Load Change) (Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Band 1)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Band 1 channel).</description>
  </table>
- <table name="Knock Noise Width Update Period Multiplier (Load Change) (Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Band 2)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Band 2 channel).</description>
  </table>
- <table name="Knock Noise Width Update Period Multiplier (Load Change) (Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Unfiltered)" category="Knock Control" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
   <table name="Engine Load Change (Relative)" type="Y Axis" elements="8" scaling="% float f2307c" />
   <description>Knock detection internals (Unfiltered channel).</description>
  </table>
@@ -2111,7 +2147,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Speed" type="Y Axis" elements="14" scaling="rpm float ce021b" />
   <description>Start of the knock listening window, added to a fixed 40 degrees after the window's crank event.</description>
  </table>
- <table name="MAF Compensation (Intake Temp)" category="MAF" type="3D" level="3" scaling="multiplier uint8 122fcd">
+ <table name="MAF Compensation (IAT)" category="MAF" type="3D" level="3" scaling="multiplier uint8 122fcd">
   <table name="Intake Air Temperature" type="X Axis" elements="6" scaling="F float 1503f6" />
   <table name="Mass Airflow" type="Y Axis" elements="10" scaling="g/s float b8a1ab" />
   <description>Correction to the measured airflow by intake air temperature and airflow.</description>
@@ -2208,7 +2244,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Open Loop Throttle (High Altitude, Off)" category="Fueling - CL/OL Transition" type="1D" level="1" scaling="% float 665adc">
   <description>Ends below this at low atmospheric pressure.</description>
  </table>
- <table name="Open Loop Throttle (Manual)" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="% float 665adc">
+ <table name="Open Loop Throttle (MT)" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="% float 665adc">
   <description>Used instead of the open-loop throttle in set A.</description>
  </table>
  <table name="Open Loop Throttle (Off)" category="Fueling - CL/OL Transition" type="1D" level="2" scaling="% float 665adc">
@@ -2276,11 +2312,6 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Port-Only Rail Pressure Relief Threshold" category="Fueling - Injection Split" type="1D" level="3" scaling="psi float 592c40">
   <description>While running port injection only, at or above this fuel rail pressure the direct injectors are no longer held off, so their flow can bring the pressure down.</description>
  </table>
- <table name="Primary Open Loop Fueling Exhaust Temp Multiplier" category="Fueling - Primary Open Loop" type="3D" level="2" scaling="multiplier uint8 f314e9">
-  <table name="Exhaust Temperature (Modelled)" type="X Axis" elements="2" scaling="F float 1b5e36" />
-  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
-  <description>Multiplier on the primary open-loop enrichment by modelled exhaust temperature.</description>
- </table>
  <table name="Primary Open Loop Fueling Low Knock Learning" category="Fueling - Primary Open Loop" type="3D" level="3" scaling="lambda offset uint8 209669">
   <table name="Engine Load" type="X Axis" elements="13" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="23" scaling="rpm float ce021b" />
@@ -2290,6 +2321,11 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Load" type="X Axis" elements="13" scaling="g/rev float 94a01e" />
   <table name="Engine Speed" type="Y Axis" elements="23" scaling="rpm float ce021b" />
   <description>Extra enrichment added to target A, weighted by how far the knock learning value is below 1.</description>
+ </table>
+ <table name="Primary Open Loop Fueling Multiplier (Exhaust Temperature)" category="Fueling - Primary Open Loop" type="3D" level="2" scaling="multiplier uint8 f314e9">
+  <table name="Exhaust Temperature (Modelled)" type="X Axis" elements="2" scaling="F float 1b5e36" />
+  <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
+  <description>Multiplier on the primary open-loop enrichment by modelled exhaust temperature.</description>
  </table>
  <table name="Radiator Fan Speed Stage 1 Off" category="Radiator Fan" type="1D" level="1" scaling="mph float 57e4d8">
   <description>Vehicle speed stage 1 ends below this speed.</description>
@@ -2309,28 +2345,28 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Radiator Fan Speed Stage 3 On" category="Radiator Fan" type="1D" level="1" scaling="mph float 57e4d8">
   <description>Vehicle speed stage 3 starts at this speed.</description>
  </table>
- <table name="Radiator Fan Stage 1 Off (Coolant)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 1 Off (ECT)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 1 turns off below this coolant temperature with no cooling demand condition.</description>
  </table>
- <table name="Radiator Fan Stage 1 Off (Coolant, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 1 Off (ECT, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 1 turns off below this coolant temperature while a cooling demand condition (A/C request among them) holds.</description>
  </table>
- <table name="Radiator Fan Stage 1 On (Coolant)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 1 On (ECT)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 1 turns on at this coolant temperature with no cooling demand condition.</description>
  </table>
- <table name="Radiator Fan Stage 1 On (Coolant, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 1 On (ECT, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 1 turns on at this coolant temperature while a cooling demand condition (A/C request among them) holds.</description>
  </table>
- <table name="Radiator Fan Stage 2 Off (Coolant)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 2 Off (ECT)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 2 drops back to stage 1 below this coolant temperature with no cooling demand condition.</description>
  </table>
- <table name="Radiator Fan Stage 2 Off (Coolant, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 2 Off (ECT, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 2 drops back to stage 1 below this coolant temperature while a cooling demand condition (A/C request among them) holds.</description>
  </table>
- <table name="Radiator Fan Stage 2 On (Coolant)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 2 On (ECT)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 2 turns on at this coolant temperature with no cooling demand condition.</description>
  </table>
- <table name="Radiator Fan Stage 2 On (Coolant, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
+ <table name="Radiator Fan Stage 2 On (ECT, High Demand)" category="Radiator Fan" type="1D" level="3" scaling="F float fb09c1">
   <description>Fan stage 2 turns on at this coolant temperature while a cooling demand condition (A/C request among them) holds.</description>
  </table>
  <table name="Requested Torque (Accelerator Pedal)" category="Throttle - Requested Torque" type="3D" level="4" scaling="ft-lb uint16 c948b4">
@@ -2347,14 +2383,14 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Gear" type="Y Axis" elements="6" scaling="gear float 49c24c" />
   <description>Upper limit on the pedal torque request by engine speed and gear.</description>
  </table>
- <table name="Requested Torque Ratio Reference (Engine Speed)" category="Throttle - Target Throttle" type="2D" level="4" scaling="ft-lb uint16 c948b4">
+ <table name="Requested Torque Ratio Reference (RPM)" category="Throttle - Target Throttle" type="2D" level="4" scaling="ft-lb uint16 c948b4">
   <table name="Engine Speed" type="Y Axis" elements="23" scaling="rpm float ce021b" />
   <description>Torque the requested torque is divided by to give the requested torque ratio, by engine speed.</description>
  </table>
  <table name="Rev Limit (Fuel Cut)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Fuel is cut at or above this engine speed.</description>
  </table>
- <table name="Rev Limit (Fuel Cut) Neutral" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+ <table name="Rev Limit (Fuel Cut, Neutral)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>Used instead of the rev limit with the transmission in neutral (neutral switch and gear position, or either signal faulted).</description>
  </table>
  <table name="Rev Limit Neutral Maximum Vehicle Speed" category="Rev Limit" type="1D" level="1" scaling="mph float 0b7568">
@@ -2366,11 +2402,11 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Rev Limit Resume" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
   <description>After a rev limit cut, fuel returns below this engine speed.</description>
  </table>
+ <table name="Rev Limit Resume (Neutral)" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
+  <description>Resume speed that goes with the neutral rev limit.</description>
+ </table>
  <table name="Rev Limit Resume Maximum Manifold Pressure" category="Rev Limit" type="1D" level="4" scaling="psia float feebbd">
   <description>Fuel returns after a rev limit cut only below this manifold pressure.</description>
- </table>
- <table name="Rev Limit Resume Neutral" category="Rev Limit" type="1D" level="4" scaling="rpm float 2669a5">
-  <description>Resume speed that goes with the neutral rev limit.</description>
  </table>
  <table name="Secondary Open Loop Fueling" category="Fueling - Primary Open Loop" type="3D" level="3" scaling="lambda offset uint8 8a7867">
   <table name="Engine Load" type="X Axis" elements="13" scaling="g/rev float 94a01e" />
@@ -2403,7 +2439,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <description>Throttle angle target by the requested torque as a share of the torque available at that speed (1.0 = all of it).</description>
  </table>
  <table name="Target Throttle Plate Position Maximum" category="Throttle - Target Throttle" type="3D" level="2" scaling="degrees uint16 66d060">
-  <table name="Requested Torque" type="X Axis" elements="2" scaling="ft-lb float 1c75ff" />
+  <table name="Requested Torque Ratio" type="X Axis" elements="2" scaling="ratio float dc745a" />
   <table name="Engine Speed" type="Y Axis" elements="2" scaling="rpm float ce021b" />
   <description>Upper limit on the target throttle angle.</description>
  </table>
@@ -2419,15 +2455,24 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Throttle Position Sensor 2 Offset" category="Sensor Scalings" type="1D" level="3" scaling="% float ceb115">
   <description>Throttle Position Sensor 2: value = multiplier x sensor voltage + offset.</description>
  </table>
- <table name="Timing Compensation (Coolant)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 84b549">
+ <table name="Timing Comp Maximum RPM (Per Cylinder)" category="Ignition Timing" type="1D" level="2" scaling="rpm float 2669a5">
+  <description>The per-cylinder timing compensation acts only below this engine speed.</description>
+ </table>
+ <table name="Timing Comp Minimum Coolant Temp (Per Cylinder)" category="Ignition Timing" type="1D" level="2" scaling="F float c4ac3f">
+  <description>The per-cylinder timing compensation acts only at or above this coolant temperature.</description>
+ </table>
+ <table name="Timing Comp Minimum Load (Per Cylinder)" category="Ignition Timing" type="1D" level="2" scaling="g/rev float 210840">
+  <description>The per-cylinder timing compensation acts only at or above this engine load.</description>
+ </table>
+ <table name="Timing Compensation (ECT)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 84b549">
   <table name="Coolant Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Timing added by coolant temperature.</description>
  </table>
- <table name="Timing Compensation (Intake Temp)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 84b549">
+ <table name="Timing Compensation (IAT)" category="Ignition Timing" type="2D" level="3" scaling="degrees uint8 84b549">
   <table name="Intake Air Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Timing added by intake air temperature, scaled by the activation table.</description>
  </table>
- <table name="Timing Compensation (Intake Temp) Activation" category="Ignition Timing" type="3D" level="3" scaling="multiplier uint8 f314e9">
+ <table name="Timing Compensation (IAT) Activation" category="Ignition Timing" type="3D" level="3" scaling="multiplier uint8 f314e9">
   <table name="Engine Speed" type="X Axis" elements="8" scaling="rpm float ce021b" />
   <table name="Engine Load" type="Y Axis" elements="5" scaling="g/rev float 94a01e" />
   <description>Share of the intake temperature compensation applied at each engine speed and load.</description>
@@ -2457,15 +2502,6 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Load" type="Y Axis" elements="2" scaling="g/rev float 94a01e" />
   <description>Used instead for cylinder 4 while a timing state value of the timing sum is zero.</description>
  </table>
- <table name="Timing Compensation Per Cylinder Maximum Engine Speed" category="Ignition Timing" type="1D" level="2" scaling="rpm float 2669a5">
-  <description>The per-cylinder timing compensation acts only below this engine speed.</description>
- </table>
- <table name="Timing Compensation Per Cylinder Minimum Coolant" category="Ignition Timing" type="1D" level="2" scaling="F (difference) float d7812a">
-  <description>The per-cylinder timing compensation acts only at or above this coolant temperature.</description>
- </table>
- <table name="Timing Compensation Per Cylinder Minimum Engine Load" category="Ignition Timing" type="1D" level="2" scaling="g/rev float 210840">
-  <description>The per-cylinder timing compensation acts only at or above this engine load.</description>
- </table>
  <table name="Tip-In After-Start Multiplier" category="Fueling - Tip-In Pulse" type="2D" level="3" scaling="multiplier uint16 493403">
   <table name="Engine Temperature" type="Y Axis" elements="16" scaling="F float 1503f6" />
   <description>Multiplier on the tip-in pulse after start (with a throttle change of 1 % or more); steps down by 0.096 to 1.0.</description>
@@ -2489,12 +2525,12 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Port Injection Ratio" type="Y Axis" elements="3" scaling="fraction float 46dc07" />
   <description>Port fuel added while manifold pressure is above its fast filtered value.</description>
  </table>
- <table name="Tip-In Fuel Gain (Fast Film, Manifold Pressure)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
+ <table name="Tip-In Fuel Gain (Fast Film, MAP)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Multiplier on the fast tip-in gain by manifold pressure.</description>
  </table>
- <table name="Tip-In Fuel Gain (Fast Film, Manifold Pressure, Throttle Delay)" category="Fueling - Transient (Port)" type="3D" level="1" scaling="multiplier uint16 493403">
+ <table name="Tip-In Fuel Gain (Fast Film, MAP, Throttle Delay)" category="Fueling - Transient (Port)" type="3D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Used instead while the B flag is set.</description>
@@ -2519,12 +2555,12 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Port Injection Ratio" type="Y Axis" elements="3" scaling="fraction float 46dc07" />
   <description>Port fuel added while manifold pressure is above its slow filtered value.</description>
  </table>
- <table name="Tip-In Fuel Gain (Slow Film, Manifold Pressure)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
+ <table name="Tip-In Fuel Gain (Slow Film, MAP)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Multiplier on the slow tip-in gain by manifold pressure.</description>
  </table>
- <table name="Tip-In Fuel Gain (Slow Film, Manifold Pressure, Throttle Delay)" category="Fueling - Transient (Port)" type="3D" level="1" scaling="multiplier uint16 493403">
+ <table name="Tip-In Fuel Gain (Slow Film, MAP, Throttle Delay)" category="Fueling - Transient (Port)" type="3D" level="1" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Used instead while the B flag is set.</description>
@@ -2585,7 +2621,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Above Transition) (AT)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-In Torque Ramp Rate (Above Transition, AT)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run once the tip-in ramp is at the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on automatic builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
@@ -2595,7 +2631,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on manual builds, and on automatic builds unless the automatic set applies.</description>
  </table>
- <table name="Tip-In Torque Ramp Rate (Below Transition) (AT)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-In Torque Ramp Rate (Below Transition, AT)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="6" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque added per 8 ms run while the tip-in ramp is below the transition torque, before the gear multiplier and the pedal factor (a large value removes the limit). Set used on automatic builds (manual flag clear) once the count of runs since a transmission state signal from CAN was last set is above 62.</description>
@@ -2628,7 +2664,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Port Injection Ratio" type="Y Axis" elements="3" scaling="fraction float 46dc07" />
   <description>Port fuel removed while manifold pressure is below its slow filtered value.</description>
  </table>
- <table name="Tip-Out Fuel Gain (Slow Film, Manifold Pressure)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
+ <table name="Tip-Out Fuel Gain (Slow Film, MAP)" category="Fueling - Transient (Port)" type="3D" level="2" scaling="multiplier uint16 493403">
   <table name="Coolant Temperature" type="X Axis" elements="16" scaling="F float 1503f6" />
   <table name="Manifold Pressure" type="Y Axis" elements="3" scaling="psia float d4345e" />
   <description>Multiplier on the slow tip-out gain by manifold pressure.</description>
@@ -2648,7 +2684,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per 8 ms run while the tip-out ramp is above the transition torque.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Fast) (A/C On)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-Out Torque Ramp Rate (Fast, A/C On)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per 8 ms run while the tip-out ramp is above the transition torque. Set used while the A/C compressor is on (latched while the ramp is idle).</description>
@@ -2658,7 +2694,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per 8 ms run once the tip-out ramp is below the transition torque.</description>
  </table>
- <table name="Tip-Out Torque Ramp Rate (Slow) (A/C On)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
+ <table name="Tip-Out Torque Ramp Rate (Slow, A/C On)" category="Throttle - Requested Torque" type="3D" level="3" scaling="ft-lb per step float 0d950f">
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per 8 ms run once the tip-out ramp is below the transition torque. Set used while the A/C compressor is on (latched while the ramp is idle).</description>
@@ -2672,28 +2708,6 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
   <table name="Engine Speed" type="X Axis" elements="10" scaling="rpm float ce021b" />
   <table name="Gear" type="Y Axis" elements="5" scaling="gear float 49c24c" />
   <description>The tip-out torque ramp falls at the fast rate down to this torque, then at the slow rate until it meets the pedal request. Set used while the A/C compressor is on (latched while the ramp is idle).</description>
- </table>
- <table name="Top Speed Limit" category="Rev Limit" type="2D" level="4" scaling="multiplier uint8 f314e9">
-  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Multiplier on the accelerator demand by vehicle speed: the factory top speed limit (above 3500 rpm).</description>
- </table>
- <table name="Top Speed Limit B" category="Rev Limit" type="2D" level="2" scaling="multiplier uint8 f314e9">
-  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Used instead of the top speed limit in mode B (a throttle module mode value of 3).</description>
- </table>
- <table name="Top Speed Limit C" category="Rev Limit" type="2D" level="2" scaling="multiplier uint8 f314e9">
-  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Used instead while a CAN-received mode byte is set.</description>
- </table>
- <table name="Top Speed Limit C Minimum Engine Speed" category="Rev Limit" type="1D" level="2" scaling="rpm float 2669a5">
-  <description>Used instead while the CAN-received mode byte is set.</description>
- </table>
- <table name="Top Speed Limit D" category="Rev Limit" type="2D" level="2" scaling="multiplier uint8 f314e9">
-  <table name="Vehicle Speed" type="Y Axis" elements="2" scaling="mph float abf179" />
-  <description>Used instead in mode B while the CAN-received mode byte is set.</description>
- </table>
- <table name="Top Speed Limit Minimum Engine Speed" category="Rev Limit" type="1D" level="2" scaling="rpm float 2669a5">
-  <description>The top speed limit tables act only at or above this engine speed.</description>
  </table>
  <table name="Transient Fuel Fast Dead Band Lower" category="Fueling - Transient (Port)" type="2D" level="1" scaling="psia uint16 ebbbf6">
   <table name="Engine Speed" type="Y Axis" elements="8" scaling="rpm float ce021b" />
@@ -2764,7 +2778,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Vehicle Speed Fuel Cut" category="Fuel Cut" type="1D" level="3" scaling="mph float 0b7568">
   <description>Fuel is cut at or above this vehicle speed (engine speed at or above the minimum below).</description>
  </table>
- <table name="Vehicle Speed Fuel Cut (Manual)" category="Fuel Cut" type="1D" level="1" scaling="mph float 0b7568">
+ <table name="Vehicle Speed Fuel Cut (MT)" category="Fuel Cut" type="1D" level="1" scaling="mph float 0b7568">
   <description>Used instead while the vehicle state flag of this cut is set.</description>
  </table>
  <table name="Vehicle Speed Fuel Cut Minimum Engine Speed" category="Fuel Cut" type="1D" level="3" scaling="rpm float 2669a5">
@@ -2773,7 +2787,7 @@ Identified by own reading: the only 87-point 2D table of the image, knock_record
  <table name="Vehicle Speed Fuel Cut Resume" category="Fuel Cut" type="1D" level="3" scaling="mph float 0b7568">
   <description>After a vehicle speed cut, fuel returns below this vehicle speed.</description>
  </table>
- <table name="Vehicle Speed Fuel Cut Resume (Manual)" category="Fuel Cut" type="1D" level="1" scaling="mph float 0b7568">
+ <table name="Vehicle Speed Fuel Cut Resume (MT)" category="Fuel Cut" type="1D" level="1" scaling="mph float 0b7568">
   <description>Used instead while the vehicle state flag of this cut is set.</description>
  </table>
  <table name="Vehicle Speed Fuel Cut Resume Maximum Manifold Pressure" category="Fuel Cut" type="1D" level="1" scaling="psia float feebbd">
