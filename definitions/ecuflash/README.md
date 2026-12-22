@@ -1,45 +1,49 @@
-# EcuFlash-format definitions
+# EcuFlash definitions
 
-These files are for **FastECU**, and for **EcuFlash on SH7058 and 2013–2020 BRZ ROMs**. Among these, EcuFlash reads
-and flashes the SH7058 ECU and the 2013–2020 BRZ's SH72531 ECU. For the SH72531 ECU of the Impreza, XV / Crosstrek,
-Forester, Legacy and Outback, and the MPC574xR ECUs (2022+ BRZ / GR86 included), edit in RomRaider or FastECU and read
-and flash with FastECU. EcuFlash can't open the MPC574xR ROMs at all: it has no
-memory model of their size.
+EcuFlash shows each table in one unit, so the definitions come in two sets with the same tables:
 
-The format shows each table in one unit, so the definitions come in two sets with the same tables. Install only one:
-the ROM files in both have the same IDs, and the editor would load whichever it finds first.
-
-| Set | Units | Base files |
+| Folder | Base files | Units |
 |---|---|---|
-| `Imperial/` | °F, psi (psia for absolute pressures), ft-lb, mph | `H4NA_<family>_BASE_EcuFlash.xml` |
-| `Metric/` | °C, kPa (MPa for rail pressure), Nm, km/h | `H4NA_<family>_BASE_METRIC_EcuFlash.xml` |
+| `Imperial/` | `H4NA_<family>_BASE_EcuFlash.xml` | psi (psia for absolute pressures), °F, ft-lb, mph |
+| `Metric/` | `H4NA_<family>_BASE_METRIC_EcuFlash.xml` | kPa, MPa (rail pressure), °C, Nm, km/h |
 
-Units both systems use (g/rev, g/s, RPM, %, degrees, lambda) are the same in both.
+Units both systems use (g/rev, RPM, %, lambda, degrees, g/s) are the same in both. **Install one set only:** the ROM
+files in both have the same IDs, and the editor would load whichever it finds first.
 
-In each set, one folder per ECU platform. In each, a base file per software family defines every table once
-(`H4NA_EP5_BASE_EcuFlash.xml`, `H4NA_EA1_BASE_EcuFlash.xml` and so on), and each ROM has a small file named by
-calibration ID (`H4NA_<calibration ID>_EcuFlash.xml`) that gives that ROM's addresses and whatever differs. The editor
-picks the ROM file by the ID inside your ROM, and the ROM file pulls in its base, so keep each platform folder whole.
+In each set there is one folder per ECU. In it, a base file per software family defines every table once
+(`H4NA_EP5_BASE_EcuFlash.xml`, `H4NA_EA1_BASE_EcuFlash.xml` and so on), and each ROM has a small file named by calibration ID
+(`H4NA_<calibration ID>_EcuFlash.xml`) that gives that ROM's addresses and whatever differs. The editor picks the ROM
+file by the ID inside your ROM, and the ROM file pulls in its base.
 
-| Folder | ROMs | Use with |
-|---|---|---|
-| `SH7058/` | EP5… | FastECU, or EcuFlash (memory model SH7058; corrects the checksum on save) |
-| `SH72531/` | EA1…, EB4…, EM2… | FastECU |
-| `BRZ_SH72531/` | ZA1… | FastECU, or EcuFlash (memory model SH72531, flash method subarubrz; corrects both checksum tables on save) |
-| `MPC574xR/` | EH3…, XH3…, XS1… (1.5 MB); XE1…, XHV… (4 MB) | FastECU |
-| `BRZ_GR86_MPC574xR/` | ZF2…, XF2…, ZSUB… (4 MB) | FastECU |
+| Folder | ROMs | Use with | Checksum on save |
+|---|---|---|---|
+| `SH7058/` | 2011–2016 Impreza, XV / Crosstrek, Forester (EP5…) | EcuFlash or FastECU | EcuFlash and FastECU correct it |
+| `BRZ_SH72531/` | 2013–2020 BRZ (ZA1…) | EcuFlash or FastECU | EcuFlash and FastECU (0.1.0-beta.9 or later) correct it |
+| `SH72531/` | 2013–2020 Impreza, XV / Crosstrek, Forester, Legacy, Outback (EA1…, EB4…, EM2…) | FastECU only | not corrected: use the checksum tool |
+| `MPC574xR/` | 2017–2021 Impreza, XV / Crosstrek, Forester, Legacy (EH3…, XH3…, XS1…, XE1…, XHV…) | FastECU only | not corrected: use the checksum tool |
+| `BRZ_GR86_MPC574xR/` | 2022+ BRZ and GR86 (ZF2…, XF2…, ZSUB…) | FastECU only | not corrected: use the checksum tool |
 
-**FastECU:** Edit → Settings, "EcuFlash Definition Files Directory" (subfolders are searched). I haven't tested these
-files in FastECU yet.
+**Install (EcuFlash, SH7058 and 2013–2020 BRZ ROMs):** from the set you chose, copy the whole `SH7058` or `BRZ_SH72531`
+folder into a folder under your EcuFlash metadata folder (for example `rommetadata\subaru\H4NA\`), then restart EcuFlash.
+Without the base file, the ROM files don't load. To switch sets later, delete the old files first.
 
-**EcuFlash (SH7058 and 2013–2020 BRZ ROMs):** copy the `SH7058` or `BRZ_SH72531` folder into one folder under your
-EcuFlash metadata folder (for example `rommetadata/subaru/H4NA/`) and restart EcuFlash.
+**Install (FastECU, every ROM):** Edit → Settings, "EcuFlash Definition Files Directory": choose `Imperial/` or `Metric/`
+(subfolders are searched) and make sure EcuFlash definitions are enabled.
 
-**User levels** work as in RomRaider: Beginner shows the core tables and Developer shows everything; tables above your
-level are greyed out. Table folders are numbered in tuning order.
+**Using it:**
 
-**Trouble codes:** one switch per code (enabled or disabled).
+- Table folders are numbered in tuning order.
+- User level (EcuFlash), under the options (gear icon) → User Level: **Beginner** shows the core tables, **Intermediate**
+  and **Advanced** add more, and **Developer** shows everything, including the debug-level tables. Tables above your level
+  are greyed out. FastECU has no user levels.
+- **DTCs:** one table per code (enabled or disabled).
+- **Checksum:** where the table above says it isn't corrected, FastECU says it has no checksum protocol for the ROM and
+  asks whether to save without correcting it: say yes, then run
+  [`tools/checksum.py`](../../tools/README.md#checksum) `fix`. Either way, run `verify` on the file you're about to flash.
+- **Reading and flashing in FastECU:** the `SH7058` and `BRZ_SH72531` files select FastECU's protocol themselves. For the
+  others, choose it yourself: [Reading your ECU](../../README.md#reading-your-ecu) lists the protocol for each ECU.
 
-**Checksum:** run [`tools/checksum.py`](../../tools/README.md#checksum) `verify` on every file before you flash it.
+EcuFlash can't read or flash the other SH72531 ECUs or the MPC574xR ECUs, and it can't open the MPC574xR ROMs at all: it
+only opens a ROM through one of its built-in memory models, and none is the size of these images.
 
-Flashing with these definitions hasn't been tested on any of these ECUs.
+Writing to the ECU with these definitions has not been tested with either tool yet.

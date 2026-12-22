@@ -1,8 +1,8 @@
 # Supported calibration IDs
 
-Every supported ROM, with its ECU platform, image size and the ECU ID the logger matches it by (the ID the ECU reports to a logger; RomRaider shows it when it connects).
+Every supported ROM, with its ECU, image size and the ECU ID the logger matches it by (the ID the ECU reports to a logger; RomRaider shows it when it connects).
 
-| ROM (calibration ID) | Platform | Image | ECU ID |
+| ROM (calibration ID) | ECU | Image | ECU ID |
 |---|---|---|---|
 | EP5D003Q | SH7058 | 1024kb | 7104385007 |
 | EP5D003R | SH7058 | 1024kb | 7104345007 |

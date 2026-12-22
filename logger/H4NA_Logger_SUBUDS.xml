@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Subaru H4 NA logger definition for RomRaider, SUBUDS logging only (SH725XX: sh72531, sh72531-ft86; MPC574XR: mpc574xr, mpc574xr-ft86). Each parameter is read straight
      from the ECU's RAM over UDS (diagnostic session 0x10 0x03, then 0x2C define-by-address and 0x22 read), on a
-     stock ROM, with no reflash and no security access. Needs a RomRaider build with the SUBUDS protocols.
+     stock ROM, with no reflash and no security access. Needs RomRaider 1.2.0 or later.
      Each value is a RAM variable read in the ROM's own code: a table lookup input, an output the ECU reports for
      OBD, or a knock value (4-byte floats in engineering units). Addresses differ between ROMs, so each parameter
      lists them per ECU ID; learned tables are in the <learning> block, trouble codes in <dtcodes>. -->
@@ -9,7 +9,7 @@
  <protocols>
   <protocol id="SH725XX" baud="500000" databits="8" stopbits="1" parity="0" connect_timeout="2000" send_timeout="55">
    <transports>
-    <transport id="iso15765" name="CAN bus" desc="Subaru UDS RAM logging over ISO 15765 (CAN), 500 kbit/s (SUBUDS; needs a RomRaider build with the SH725XX protocol)">
+    <transport id="iso15765" name="CAN bus" desc="Subaru UDS RAM logging over ISO 15765 (CAN), 500 kbit/s (SUBUDS; RomRaider 1.2.0 or later, logger protocol SH725XX)">
      <module id="ecu" address="0x000007E8" desc="Engine Control Unit" tester="0x000007E0" fastpoll="false" />
     </transport>
    </transports>
@@ -6540,7 +6540,7 @@
       <conversion units="%" expr="x*100" format="0.0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="P58" name="A/F Sensor #1" desc="Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34 (afr_vars.py)." target="1">
+    <ecuparam id="P58" name="A/F Sensor #1" desc="Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34." target="1">
      <ecu id="8604305007,8614385007,8674305007,8614387107,86E4387007,86E4307007,8644387007,8674307007,8614387207,8614307207,8644387107,8674387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,8674387207,8674307207,86C4387007,86C4307007,8604397207">
       <address length="4">0xF8932C</address>
      </ecu>
@@ -6959,7 +6959,7 @@
       <conversion units="mA" expr="x" format="0.000" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="P21" name="Fuel Injector Pulse Width" desc="Fuel injector pulse width: base fuel with trims and compensations, without injector latency (ipw_vars.py). On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors." target="1">
+    <ecuparam id="P21" name="Fuel Injector Pulse Width" desc="Fuel injector pulse width: base fuel with trims and compensations, without injector latency. On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207,BD01603007,BD01707007">
       <address length="4">0xF89F9C</address>
      </ecu>
@@ -8425,7 +8425,7 @@
       <conversion units="gear" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H38" name="TGVs Closed" desc="Both tumble generator valves closed (1), from the TGV switches or position sensors (under 20 %). The ECU uses the TGV Closed fuel tables while this is 1 and the TGV Open tables otherwise." target="1">
+    <ecuparam id="H38" name="TGVs Closed" desc="Both tumble generator valves closed (1), from the TGV switches or position sensors (under 20 %). The ECU uses the Cruise (TGV Closed) fuel tables while this is 1 and the Non-Cruise (TGV Open) ones otherwise." target="1">
      <ecu id="80D4387107,80A4387107,80A43C7107,80443D7107,8034387207,8044397207,80C4387207,80843C7207,80343C7307,80D43C7207,80C43C7307">
       <address length="1">0xF899E0</address>
      </ecu>
@@ -8741,7 +8741,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H40" name="TGV Position Right" desc='Right (bank 1, cylinders 1 and 3) TGV position sensor (% open), on images with TGV position sensors. Side from the A/D channels (tgv_sides.py): the left sensor is on the channel the SH7058 code reads as "TGV Left".' target="1">
+    <ecuparam id="H40" name="TGV Position Right" desc="Right (bank 1, cylinders 1 and 3) TGV position sensor (% open), on ROMs with TGV position sensors." target="1">
      <ecu id="A722407007,A722407207,A72A407207,B822507207,B82A507207">
       <address length="4">0xF89118</address>
      </ecu>
@@ -8821,7 +8821,7 @@
       <conversion units="%" expr="x" format="0.0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H41" name="TGV Position Left" desc="Left (bank 2, cylinders 2 and 4) TGV position sensor (% open), on images with TGV position sensors." target="1">
+    <ecuparam id="H41" name="TGV Position Left" desc="Left (bank 2, cylinders 2 and 4) TGV position sensor (% open), on ROMs with TGV position sensors." target="1">
      <ecu id="A722407007,A722407207,A72A407207,B822507207,B82A507207">
       <address length="4">0xF8911C</address>
      </ecu>
@@ -10501,7 +10501,7 @@
       <conversion units="count" expr="x" format="0" storagetype="uint16" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H63" name="A/F Sensor #1 (Filtered)" desc="The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with (EA1T500W DAT_ab14 from DAT_89758; XH3J900Z DAT_5080209c = filter(DAT_508009b4))." target="1">
+    <ecuparam id="H63" name="A/F Sensor #1 (Filtered)" desc="The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with." target="1">
      <ecu id="A722407007,A722407207,A72A407207,B822507207,B82A507207">
       <address length="4">0xF8A740</address>
      </ecu>
@@ -11133,7 +11133,7 @@
       <conversion units="psi" expr="x*0.0193368" format="0.00" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H76" name="Radiator Fan Command" desc="Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR images fault and after-run branches also set 3 or 4." target="1">
+    <ecuparam id="H76" name="Radiator Fan Command" desc="Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR ROMs fault and after-run branches also set 3 or 4." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207">
       <address length="1">0xF8BDBA</address>
      </ecu>
@@ -11354,7 +11354,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H79" name="Fuel Injector Pulse Width Cylinder 1" desc="Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4)." target="1">
+    <ecuparam id="H79" name="Fuel Injector Pulse Width Cylinder 1" desc="Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37)." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207,BD01603007,BD01707007">
       <address length="4">0xF89FA0</address>
      </ecu>
@@ -11606,7 +11606,7 @@
       <conversion units="us" expr="x" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H80" name="Fuel Injector Pulse Width Cylinder 2" desc="Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4)." target="1">
+    <ecuparam id="H80" name="Fuel Injector Pulse Width Cylinder 2" desc="Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37)." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207,BD01603007,BD01707007">
       <address length="4">0xF89FA4</address>
      </ecu>
@@ -11858,7 +11858,7 @@
       <conversion units="us" expr="x" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H81" name="Fuel Injector Pulse Width Cylinder 3" desc="Pulse width the cylinder 3 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4)." target="1">
+    <ecuparam id="H81" name="Fuel Injector Pulse Width Cylinder 3" desc="Pulse width the cylinder 3 injector is given, after its per-injector compensation, without latency (H37)." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207,BD01603007,BD01707007">
       <address length="4">0xF89FA8</address>
      </ecu>
@@ -12110,7 +12110,7 @@
       <conversion units="us" expr="x" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H82" name="Fuel Injector Pulse Width Cylinder 4" desc="Pulse width the cylinder 4 injector is given, after its per-injector compensation, without latency (H37). Slot to cylinder from the slot angles (0, 360, 180, 540 deg: cylinder order under firing order 1-3-2-4)." target="1">
+    <ecuparam id="H82" name="Fuel Injector Pulse Width Cylinder 4" desc="Pulse width the cylinder 4 injector is given, after its per-injector compensation, without latency (H37)." target="1">
      <ecu id="8604305007,8644387007,8644387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,86C4387007,86C4307007,8604397207,BD01603007,BD01707007">
       <address length="4">0xF89FAC</address>
      </ecu>
@@ -12362,7 +12362,7 @@
       <conversion units="us" expr="x" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H71" name="Clutch Switch" desc="Clutch switch: 1 as soon as the input is on, 0 after it has been off for 0x4a samples (SSM 0x121 bit 7 on the SH7058 code this comes from). Manual-transmission calibrations only." target="1">
+    <ecuparam id="H71" name="Clutch Switch" desc="Clutch switch: 1 as soon as the input is on, 0 after it has been off for 74 samples. Manual-transmission calibrations only." target="1">
      <ecu id="8614385007,8614387107,86E4387007,8644387007,8614387207,8644387107,8674387107,8604397107,8604387207,8644387207,8644397207,8674387207,86C4387007,8604397207">
       <address length="1">0xF8939B</address>
      </ecu>
@@ -12472,7 +12472,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H72" name="Brake Switch" desc="Brake switch (SSM 0x121 bit 3 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H72" name="Brake Switch" desc="Brake switch." target="1">
      <ecu id="8604305007,8614385007,8674305007,8614387107,86E4387007,86E4307007,8644387007,8674307007,8614387207,8614307207,8644387107,8674387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,8674387207,8674307207,86C4387007,86C4307007,8604397207,A229703007,A229707007,A229607007">
       <address length="1">0xF88CC0</address>
      </ecu>
@@ -12669,7 +12669,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H73" name="Stop Light Switch" desc="Stop light switch (SSM 0x121 bit 6 on the SH7058 code this comes from). P0504 compares it with H72." target="1">
+    <ecuparam id="H73" name="Stop Light Switch" desc="Stop light switch. The P0504 check compares it with the brake switch (H72)." target="1">
      <ecu id="8604305007,8614385007,8674305007,8614387107,86E4387007,86E4307007,8644387007,8674307007,8614387207,8614307207,8644387107,8674387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,8674387207,8674307207,86C4387007,86C4307007,8604397207,A229703007,A229707007,A229607007">
       <address length="1">0xF88CC1</address>
      </ecu>
@@ -12866,7 +12866,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H74" name="Neutral Position Switch" desc="Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check (SSM 0x62 bit 7 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H74" name="Neutral Position Switch" desc="Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check." target="1">
      <ecu id="8604305007,8614385007,8674305007,8614387107,86E4387007,86E4307007,8644387007,8674307007,8614387207,8614307207,8644387107,8674387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,8674387207,8674307207,86C4387007,86C4307007,8604397207">
       <address length="1">0xF89374</address>
      </ecu>
@@ -13090,7 +13090,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H75" name="A/C Switch" desc="A/C switch: the A/C request input, or a second request the ECU receives (SSM 0x62 bit 1 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H75" name="A/C Switch" desc="A/C switch: the A/C request input, or a second request the ECU receives." target="1">
      <ecu id="8604305007,8614385007,8674305007,8614387107,86E4387007,86E4307007,8644387007,8674307007,8614387207,8614307207,8644387107,8674387107,86C4305207,8604397107,8604387207,8604307207,8644387207,8644397207,8644307207,8674387207,8674307207,86C4387007,86C4307007,8604397207">
       <address length="1">0xF8938F</address>
      </ecu>
@@ -18453,7 +18453,7 @@
   </protocol>
   <protocol id="MPC574XR" baud="500000" databits="8" stopbits="1" parity="0" connect_timeout="2000" send_timeout="55">
    <transports>
-    <transport id="iso15765" name="CAN bus" desc="Subaru UDS RAM logging over ISO 15765 (CAN), 500 kbit/s (SUBUDS; needs a RomRaider build with the MPC574XR protocol)">
+    <transport id="iso15765" name="CAN bus" desc="Subaru UDS RAM logging over ISO 15765 (CAN), 500 kbit/s (SUBUDS; RomRaider 1.2.0 or later, logger protocol MPC574XR)">
      <module id="ecu" address="0x000007E8" desc="Engine Control Unit" tester="0x000007E0" fastpoll="false" />
     </transport>
    </transports>
@@ -22845,7 +22845,7 @@
       <conversion units="C" expr="x" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="P58" name="A/F Sensor #1" desc="Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34 (afr_vars.py)." target="1">
+    <ecuparam id="P58" name="A/F Sensor #1" desc="Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34." target="1">
      <ecu id="AA60467207,AA60437307,AA68437307,AAD8417307,AAA8417307,AA60467307,AA68467307,AAD8447307,BE60437107,C260437007,C260467007,BE60437207,BED8417207,BEA8417207,C260437107,C260467107,AA01667207,AA69637507,AA69667307,AAE1667207,AA61637607,AA61667407,AA21707607,AA21607607,AA21717607,AA21617607,AA21747407,AA21647407,AA21707707,AA21717707,AA21747507,AA21607707,AA21617707,AA21647507,AAD9617607,AA89617607,AAA9617607,AAD9647407,AA89647407,AAA9647407,BE69637207,BE91647207,BE61637307,BE91647307,BE21617407,BE21617507,BED9617307,BE89617307,BEA9617307">
       <address length="4">0x508009B4</address>
      </ecu>
@@ -23018,7 +23018,7 @@
       <conversion units="mA" expr="x" format="0.000" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="P21" name="Fuel Injector Pulse Width" desc="Fuel injector pulse width: base fuel with trims and compensations, without injector latency (ipw_vars.py). On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors." target="1">
+    <ecuparam id="P21" name="Fuel Injector Pulse Width" desc="Fuel injector pulse width: base fuel with trims and compensations, without injector latency. On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors." target="1">
      <ecu id="FC0472A007,FC04704007,FC04604007,FC04614007,FC04714007,FC04707007,FC04607007,FC04617007,FC04717007,0704704007,0704714007,FC0474A007">
       <address length="4">0x50801764</address>
      </ecu>
@@ -25931,7 +25931,7 @@
       <conversion units="%" expr="x" format="0.0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H53" name="TGV Open Factor" desc="MPC574xR: how far the ECU has moved from its TGV Closed tables to its TGV Open tables (0 % closed, 100 % open). It ramps toward open, and back toward closed while the close request is set (tgv_vars.py)." target="1">
+    <ecuparam id="H53" name="TGV Open Factor" desc="MPC574xR: how far the ECU has moved from its Cruise (TGV Closed) tables to its Non-Cruise (TGV Open) tables (0 % closed, 100 % open). It ramps toward open, and back toward closed while the close request is set." target="1">
      <ecu id="AA21707607,AA21607607,AA21747407,AA21647407,AA21707707,AA21747507,AA21607707,AA21647507">
       <address length="4">0x4000CE5C</address>
      </ecu>
@@ -27260,7 +27260,7 @@
       <conversion units="us" expr="x*1000" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H63" name="A/F Sensor #1 (Filtered)" desc="The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with (EA1T500W DAT_ab14 from DAT_89758; XH3J900Z DAT_5080209c = filter(DAT_508009b4))." target="1">
+    <ecuparam id="H63" name="A/F Sensor #1 (Filtered)" desc="The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with." target="1">
      <ecu id="CA21707007,CA21607007,CA21717007,CA21617007,CA21747007,CA21707107,CA21717107,CA21747107,CA21607107,CA21617107,AAD9617607,AA89617607,AAA9617607,BED9617307,BE89617307,BEA9617307">
       <address length="4">0x50802094</address>
      </ecu>
@@ -27939,7 +27939,7 @@
       <conversion units="psi" expr="x*0.0193368" format="0.00" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H76" name="Radiator Fan Command" desc="Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR images fault and after-run branches also set 3 or 4." target="1">
+    <ecuparam id="H76" name="Radiator Fan Command" desc="Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR ROMs fault and after-run branches also set 3 or 4." target="1">
      <ecu id="AA21707607,AA21607607,AA21747407,AA21647407,AA21707707,AA21747507,AA21607707,AA21647507">
       <address length="1">0x4000CD12</address>
      </ecu>
@@ -28573,7 +28573,7 @@
       <conversion units="psi" expr="x*145.038" format="0" storagetype="float" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H71" name="Clutch Switch" desc="Clutch switch: 1 as soon as the input is on, 0 after it has been off for 0x4a samples (SSM 0x121 bit 7 on the SH7058 code this comes from). Manual-transmission calibrations only." target="1">
+    <ecuparam id="H71" name="Clutch Switch" desc="Clutch switch: 1 as soon as the input is on, 0 after it has been off for 74 samples. Manual-transmission calibrations only." target="1">
      <ecu id="FC0472A007,FC04704007,FC04714007,FC04707007,FC04717007,0704704007,0704714007,1C04704007,1C04714007,FC0474A007">
       <address length="1">0x50800A70</address>
      </ecu>
@@ -28593,7 +28593,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H72" name="Brake Switch" desc="Brake switch (SSM 0x121 bit 3 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H72" name="Brake Switch" desc="Brake switch." target="1">
      <ecu id="AA60467207,AA60437307,AA68437307,AAD8417307,AAA8417307,AA60467307,AA68467307,AAD8447307,BE60437107,C260437007,C260467007,BE60437207,BED8417207,BEA8417207,BE70437207,C260437107,C260467107,AA01667207,AA69637507,AA69667307,AAE1667207,AA71667307,AA61637607,AA61667407,C2E9667207,AA21707607,AA21607607,AA21717607,AA21617607,AA21747407,AA21647407,AA21707707,AA21717707,AA21747507,AA21607707,AA21617707,AA21647507,AAD9617607,AA89617607,AAA9617607,AAD9647407,AA89647407,AAA9647407,BE69637207,BE71637207,BE91647207,BE61637307,BE91647307,BE21617407,BE21617507,BED9617307,BE89617307,BEA9617307,D4F1607207,D4E1607207,C1F1607407,C1E1607407,C3F1607407,C3E1607407,D4A1607207,D2A1607307,D461607207,D461627207,C161617207,D261607307,DCF1607007,DCF1607107,D6F1607107,DFA1607007,DF89607007,D6A1607107,D689607107,DF61627007,DF61607007,DFF1607007,D661607107,CE0472A007,CE0473A007,FC0472A007,CE04704307,CE04604307,CE2C604307,CE64604007,CE04614407,CE04713107,CE2C614007,F8DC723107,CE04707007,CE04607007,CE04617007,CE04717007,CE04707107,F82C707007,FC04704007,FC04604007,FC04614007,FC04714007,FC04707007,FC04607007,FC04617007,FC04717007,0704704007,0704714007,1C04704007,1C04714007,FC0474A007">
       <address length="1">0x508000C2</address>
      </ecu>
@@ -28610,7 +28610,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H73" name="Stop Light Switch" desc="Stop light switch (SSM 0x121 bit 6 on the SH7058 code this comes from). P0504 compares it with H72." target="1">
+    <ecuparam id="H73" name="Stop Light Switch" desc="Stop light switch. The P0504 check compares it with the brake switch (H72)." target="1">
      <ecu id="AA60467207,AA60437307,AA68437307,AAD8417307,AAA8417307,AA60467307,AA68467307,AAD8447307,BE60437107,C260437007,C260467007,BE60437207,BED8417207,BEA8417207,BE70437207,C260437107,C260467107,AA01667207,AA69637507,AA69667307,AAE1667207,AA71667307,AA61637607,AA61667407,C2E9667207,AA21707607,AA21607607,AA21717607,AA21617607,AA21747407,AA21647407,AA21707707,AA21717707,AA21747507,AA21607707,AA21617707,AA21647507,AAD9617607,AA89617607,AAA9617607,AAD9647407,AA89647407,AAA9647407,BE69637207,BE71637207,BE91647207,BE61637307,BE91647307,BE21617407,BE21617507,BED9617307,BE89617307,BEA9617307,D4F1607207,D4E1607207,C1F1607407,C1E1607407,C3F1607407,C3E1607407,D4A1607207,D2A1607307,D461607207,D461627207,C161617207,D261607307,DCF1607007,DCF1607107,D6F1607107,DFA1607007,DF89607007,D6A1607107,D689607107,DF61627007,DF61607007,DFF1607007,D661607107,CE0472A007,CE0473A007,FC0472A007,CE04704307,CE04604307,CE2C604307,CE64604007,CE04614407,CE04713107,CE2C614007,F8DC723107,CE04707007,CE04607007,CE04617007,CE04717007,CE04707107,F82C707007,FC04704007,FC04604007,FC04614007,FC04714007,FC04707007,FC04607007,FC04617007,FC04717007,0704704007,0704714007,1C04704007,1C04714007,FC0474A007">
       <address length="1">0x508000C3</address>
      </ecu>
@@ -28627,7 +28627,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H74" name="Neutral Position Switch" desc="Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check (SSM 0x62 bit 7 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H74" name="Neutral Position Switch" desc="Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check." target="1">
      <ecu id="AA01667207,AA69637507,AA69667307,AAE1667207,AA61637607,AA61667407,AA21707607,AA21607607,AA21717607,AA21617607,AA21747407,AA21647407,AA21707707,AA21717707,AA21747507,AA21607707,AA21617707,AA21647507,AAD9617607,AA89617607,AAA9617607,AAD9647407,AA89647407,AAA9647407,BE69637207,BE91647207,BE61637307,BE91647307,BE21617407,BE21617507,BED9617307,BE89617307,BEA9617307">
       <address length="1">0x50800A13</address>
      </ecu>
@@ -28725,7 +28725,7 @@
       <conversion units="state" expr="x" format="0" storagetype="uint8" />
      </conversions>
     </ecuparam>
-    <ecuparam id="H75" name="A/C Switch" desc="A/C switch: the A/C request input, or a second request the ECU receives (SSM 0x62 bit 1 on the SH7058 code this comes from)." target="1">
+    <ecuparam id="H75" name="A/C Switch" desc="A/C switch: the A/C request input, or a second request the ECU receives." target="1">
      <ecu id="AA01667207,AA69637507,AA69667307,AAE1667207,AA61637607,AA61667407,AA21707607,AA21607607,AA21717607,AA21617607,AA21747407,AA21647407,AA21707707,AA21717707,AA21747507,AA21607707,AA21617707,AA21647507,AAD9617607,AA89617607,AAA9617607,AAD9647407,AA89647407,AAA9647407,BE69637207,BE91647207,BE61637307,BE91647307,BE21617407,BE21617507,BED9617307,BE89617307,BEA9617307">
       <address length="1">0x50800A34</address>
      </ecu>

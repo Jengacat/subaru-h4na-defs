@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **READMEs brought up to date** and laid out like the ones in subaru-dit-defs:
+  - Logging needs only the regular RomRaider 1.2.0 or later: SUBUDS is part of it, so no special build is needed.
+  - The FastECU protocol for each ECU, which ROMs FastECU corrects the checksum of, and which ones need the checksum tool.
+  - New: which ROMs have no definition yet, notes on individual ROMs, and credits.
+- **Logger:** clearer parameter descriptions. The parameters and their addresses are unchanged.
+- **Release zips:** from the next release, every zip has a folder per ECU, with the checksum tool in `checksum/`.
+
 ## v0.1.7.1-beta (2026-12-21)
 
 - **Tables are renamed again: check your favorites.** The same idea is now worded the same way on every platform,
