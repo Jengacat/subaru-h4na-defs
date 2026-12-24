@@ -20,7 +20,8 @@ Without `--out`, `fix` overwrites the input. Every line of `verify` must say OK 
 
 When to use it:
 
-- **Edited in RomRaider** (1.1.1 or later, any ROM), **or SH7058 and 2013–2020 BRZ ROMs edited in EcuFlash or FastECU:** the
-  editor corrects the checksum when it saves; run `verify` anyway.
-- **SH72531 (except the BRZ) and MPC574xR ROMs edited in FastECU:** FastECU saves these without correcting the checksum, so
-  run `fix`, then `verify`.
+- **Edited in RomRaider** (1.1.1 or later, any ROM), **in EcuFlash** (SH7058 and 2013–2020 BRZ ROMs) **or in FastECU**
+  (0.1.0-beta.9 or later, any ROM but the 1.5 MB MPC574xR ones): the editor corrects the checksum when it saves; run `verify`
+  anyway.
+- **1.5 MB MPC574xR ROMs (EH3…, XH3…, XS1…) edited in FastECU:** FastECU saves these without correcting the checksum, so run
+  `fix`, then `verify`.

@@ -11,9 +11,10 @@ Both carry the same tables, scalings and descriptions. Tables are grouped by pur
 short description of what the ECU does with them. The descriptions don't say what a particular car's calibration holds:
 stock values differ between markets, models and engines.
 
-RomRaider 1.1.1 or later corrects the checksum on save for every ROM (see the [RomRaider README](romraider/)), and EcuFlash
-and FastECU do for SH7058 and 2013–2020 BRZ ROMs. For every other ROM edited in FastECU, run
-[`tools/checksum.py`](../tools/) `fix` before flashing. Run `verify` on every file before you flash it.
+RomRaider 1.1.1 or later corrects the checksum on save for every ROM (see the [RomRaider README](romraider/)), EcuFlash does
+for SH7058 and 2013–2020 BRZ ROMs, and FastECU (0.1.0-beta.9 or later) for every ROM except the 1.5 MB MPC574xR ones (EH3…,
+XH3…, XS1…). For those, edited in FastECU, run [`tools/checksum.py`](../tools/) `fix` before flashing. Run `verify` on
+every file before you flash it.
 
 ## Notes on individual ROMs
 

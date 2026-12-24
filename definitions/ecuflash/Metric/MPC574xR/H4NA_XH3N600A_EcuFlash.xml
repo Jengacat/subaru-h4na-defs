@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- H4NA EcuFlash definition (XH3N600A, includes H4NA_XH3_BASE_METRIC), my own work from the ECU code: https://github.com/Jengacat/subaru-h4na-defs
      Generated from the RomRaider definition (metric units). Do not edit by hand.
-     memmodel (none), flashmethod (none), checksum module (none): EcuFlash has no memory model of 1552 KB or 3984 KB and can't open these images; these files keep Generic2048K / Generic4096K and are for FastECU, which doesn't use the definition's memory model. -->
+     memmodel (none), flashmethod sub_ecu_denso_1n83m_1_5m_can / sub_ecu_denso_1n83m_4m_can, checksum module (none): EcuFlash has no memory model of 1552 KB or 3984 KB and can't open these images; these files keep Generic2048K / Generic4096K and are for FastECU, which doesn't use the definition's memory model. The flash method is FastECU's protocol for the ROM's size. -->
 <rom>
  <romid>
   <xmlid>XH3N600A</xmlid>
@@ -15,7 +15,7 @@
   <submodel />
   <transmission />
   <memmodel>Generic2048K</memmodel>
-  <flashmethod />
+  <flashmethod>sub_ecu_denso_1n83m_1_5m_can</flashmethod>
   <checksummodule />
  </romid>
  <include>H4NA_XH3_BASE_METRIC</include>
@@ -874,14 +874,14 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" address="142af8" elements="1" scaling="rpm float ce021b" />
   <description>Cycles after which the count and throttle sum reset.</description>
  </table>
- <table name="Rear O2 Target Voltage Offset (Vehicle Speed)" category="Fueling - Rear O2 Feedback" address="1434c8" type="2D" level="4" scaling="V uint8 b46442">
+ <table name="Rear O2 Target Voltage Offset (Vehicle Speed)" category="Fueling - Rear O2 Feedback" address="1434c8" type="2D" level="1" scaling="V uint8 b46442">
   <table name="Vehicle Speed" type="Y Axis" address="142afc" elements="1" scaling="km/h float 8e20fa" />
-  <description>Added to the 0.7 V target in set A, above 10-30 km/h.</description>
+  <description>Added to the 0.7 V rear O2 target, off idle and above 10-30 km/h.</description>
  </table>
- <table name="Rear O2 P Gain (Counter) A" address="1466c4">
+ <table name="Rear O2 P Gain (Counter)" address="1466c4">
   <table name="Rear O2 Counter" address="143910" />
  </table>
- <table name="Rear O2 P Gain (MAF) A" address="147b5c">
+ <table name="Rear O2 P Gain (MAF)" address="147b5c">
   <table name="Mass Airflow" address="1466d0" />
  </table>
  <table name="Injector Flow Correction (Pressure Sensor Fault)" address="146718">
@@ -1454,28 +1454,39 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Fuel Cut Cylinder Step Delay Neutral (Vehicle Speed)" address="142c38">
   <table name="Vehicle Speed" address="141fd4" />
  </table>
- <table name="Rear O2 Trim Lower Limit (Counter) A" address="144998">
+ <table name="Rear O2 Trim Bias (MAF)" category="Fueling - Rear O2 Feedback" address="143382" type="2D" level="2" scaling="lambda uint16 c5c6de">
+  <table name="Mass Airflow" type="Y Axis" address="142c48" elements="1" scaling="g/s float b8a1ab" />
+  <description>Fixed amount added to the rear O2 trim while the sensor reads rich and taken off while it reads lean.</description>
+ </table>
+ <table name="Rear O2 P Term Lower Limit (Counter)" address="144998">
   <table name="Rear O2 Counter" address="144968" />
  </table>
- <table name="Rear O2 Trim Upper Limit (Counter) A" address="1449e0">
+ <table name="Rear O2 P Term Upper Limit (Counter)" address="1449e0">
   <table name="Rear O2 Counter" address="1449b0" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) A" address="1479f4">
+ <table name="Rear O2 Trim Lower Limit (MAF)" address="1479f4">
   <table name="Mass Airflow" address="146960" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) A" address="147a08">
+ <table name="Rear O2 Trim Upper Limit (MAF)" address="147a08">
   <table name="Mass Airflow" address="146984" />
  </table>
- <table name="Rear O2 P Gain (MAF) B" category="Fueling - Rear O2 Feedback" address="147a1c" type="2D" level="1" scaling="multiplier uint16 aa9dd4">
-  <table name="Mass Airflow" type="Y Axis" address="1469a8" elements="9" scaling="g/s float b8a1ab" />
-  <description>Scales the proportional gain, set B.</description>
+ <table name="Rear O2 Trim Lower Limit (MAF) (After Fuel Cut)" address="147a1c">
+  <table name="Mass Airflow" address="1469a8" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) B" address="147a30">
+ <table name="Rear O2 Trim Upper Limit (MAF) (After Fuel Cut)" address="147a30">
   <table name="Mass Airflow" address="1469cc" />
  </table>
- <table name="Rear O2 Counter Start (ECT)" category="Fueling - Rear O2 Feedback" address="143388" type="2D" level="4" scaling="count uint16 2a0197">
-  <table name="Coolant Temperature" type="Y Axis" address="142c54" elements="1" scaling="C float 704322" />
-  <description>Starting value of the gain-scheduling the warm-up counter.</description>
+ <table name="Rear O2 Minimum Error Lean (MAF)" category="Fueling - Rear O2 Feedback" address="143384" type="2D" level="2" scaling="V uint16 3a5227">
+  <table name="Mass Airflow" type="Y Axis" address="142c4c" elements="1" scaling="g/s float b8a1ab" />
+  <description>Smallest lean error the rear O2 trim works with: a smaller one is raised to this. Zero has no effect.</description>
+ </table>
+ <table name="Rear O2 Minimum Error Rich (MAF)" category="Fueling - Rear O2 Feedback" address="143386" type="2D" level="2" scaling="V uint16 3a5227">
+  <table name="Mass Airflow" type="Y Axis" address="142c50" elements="1" scaling="g/s float b8a1ab" />
+  <description>Smallest rich error the rear O2 trim works with: a smaller one is raised to this. Entered as a negative number. Zero has no effect.</description>
+ </table>
+ <table name="Rear O2 Counter Start (ECT)" category="Fueling - Rear O2 Feedback" address="143388" type="2D" level="1" scaling="count uint16 2a0197">
+  <table name="Coolant Temperature at Start" type="Y Axis" address="142c54" elements="1" scaling="C float 704322" />
+  <description>Starting value of the summed airflow that schedules the rear O2 gains and limits, by start coolant temperature: a warm start begins further along.</description>
  </table>
  <table name="TGV Transition Fuel Compensation Minimum 1+2 (ECT)" category="Fueling - Compensations" address="14338a" type="2D" level="1" scaling="fraction uint16 9eeb77">
   <table name="Coolant Temperature" type="Y Axis" address="142c58" elements="1" scaling="C float 704322" />
@@ -1523,6 +1534,14 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="TGV Transition Fuel Compensation Decay 4 (RPM)" category="Fueling - Compensations" address="14339e" type="2D" level="1" scaling="per step uint16 1ce6c5">
   <table name="Engine Speed" type="Y Axis" address="142c80" elements="1" scaling="rpm float ce021b" />
   <description>Decay of term 4.</description>
+ </table>
+ <table name="Rear O2 Learning Filter (Rich)" category="Fueling - Rear O2 Feedback" address="142d20" type="2D" level="1" scaling="coefficient uint16 2d00ad">
+  <table name="Mass Airflow" type="Y Axis" address="141fe4" elements="2" scaling="g/s float b8a1ab" />
+  <description>How fast the smoothed rear O2 trim, which the learned value follows, moves while the rear sensor reads rich.</description>
+ </table>
+ <table name="Rear O2 Learning Filter (Lean)" category="Fueling - Rear O2 Feedback" address="142d24" type="2D" level="1" scaling="coefficient uint16 2d00ad">
+  <table name="Mass Airflow" type="Y Axis" address="141fec" elements="2" scaling="g/s float b8a1ab" />
+  <description>How fast the smoothed rear O2 trim, which the learned value follows, moves while the rear sensor reads lean.</description>
  </table>
  <table name="Injector Driver Timing A (Rail Pressure)" address="146b68">
   <table name="Fuel Rail Pressure" address="146478" />
@@ -2072,6 +2091,10 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" address="1430b4" elements="1" scaling="rpm float ce021b" />
   <description>Fast term map for deceleration, throttle below 20 %.</description>
  </table>
+ <table name="CL Delay After Start" address="14b790">
+  <table name="Coolant Temperature at Start" address="143568" />
+  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="145c60" />
+ </table>
  <table name="CL Fueling Model Time Constant" address="14b810">
   <table name="Mass Airflow" address="14744c" />
   <table name="Engine Speed" address="147478" />
@@ -2243,6 +2266,10 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Cylinders Cut" address="143728" />
   <table name="RPM Band" address="143738" />
  </table>
+ <table name="Rear O2 Feedback Enable Airflow Total" address="146260">
+  <table name="Coolant Temperature at Start" address="146220" />
+  <table name="Intake Air Temperature at Start" address="1420cc" />
+ </table>
  <table name="Injector Small Pulse Width Correction" address="14dddc">
   <table name="Fuel Rail Pressure" address="1462e0" />
   <table name="Pulse Width" address="1462f8" />
@@ -2250,6 +2277,16 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Injector Latency" address="14df2c">
   <table name="Fuel Rail Pressure" address="146330" />
   <table name="Battery Voltage" address="1478c4" />
+ </table>
+ <table name="Rear O2 Learning Upper Threshold" category="Fueling - Rear O2 Feedback" address="143208" type="3D" level="1" scaling="lambda float 4fbff5">
+  <table name="Engine Load" type="X Axis" address="143200" elements="1" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="143204" elements="1" scaling="rpm float ce021b" />
+  <description>The rear O2 learned value moves up one fixed step once the smoothed trim has stayed at least this far above it for 94 passes.</description>
+ </table>
+ <table name="Rear O2 Learning Lower Threshold" category="Fueling - Rear O2 Feedback" address="143214" type="3D" level="1" scaling="lambda float 4fbff5">
+  <table name="Engine Load" type="X Axis" address="14320c" elements="1" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="143210" elements="1" scaling="rpm float ce021b" />
+  <description>The rear O2 learned value moves down one fixed step once the smoothed trim has stayed more than this below it for 94 passes. Entered as a negative number.</description>
  </table>
  <table name="EGR Target Multiplier (ECT)" address="14e0c4">
   <table name="Coolant Temperature" address="14e084" />
@@ -3409,10 +3446,9 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" address="15903c" />
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="15b240" />
  </table>
- <table name="Idle Airflow After-Start Ramp End Time" category="Idle Airflow - After Start" address="160098" type="3D" level="1" scaling="counts uint16 01e821">
-  <table name="Coolant Temperature" type="X Axis" address="15903c" elements="16" scaling="C float 704322" />
-  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="15b254" elements="5" scaling="type float 5b5d03" />
-  <description>Time at which the ramp ends.</description>
+ <table name="Idle Airflow After-Start Ramp End Time" address="160098">
+  <table name="Coolant Temperature" address="15903c" />
+  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="15b254" />
  </table>
  <table name="Idle Airflow After-Start Ramp Maximum" category="Idle Airflow - After Start" address="160138" type="3D" level="1" scaling="g/s uint16 73062b">
   <table name="Coolant Temperature" type="X Axis" address="15903c" elements="16" scaling="C float 704322" />
@@ -3433,10 +3469,9 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="158de4" elements="1" scaling="type float 5b5d03" />
   <description>CVT in neutral after a warm start.</description>
  </table>
- <table name="Idle Airflow After-Start Ramp End Time (CVT Neutral)" category="Idle Airflow - After Start" address="1602d8" type="3D" level="1" scaling="counts uint16 041d9e">
-  <table name="Coolant Temperature" type="X Axis" address="15903c" elements="16" scaling="C float 704322" />
-  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" type="Y Axis" address="15b27c" elements="5" scaling="type float 5b5d03" />
-  <description>CVT in neutral after a warm start.</description>
+ <table name="Idle Airflow After-Start Ramp End Time (CVT Neutral)" address="1602d8">
+  <table name="Coolant Temperature" address="15903c" />
+  <table name="Start Type (0 First, 1 Key-Off, 2 Stall, 3-4 Stop-Start)" address="15b27c" />
  </table>
  <table name="Idle Airflow After-Start Ramp Maximum (CVT Neutral)" address="160378">
   <table name="Coolant Temperature" address="15903c" />
@@ -3717,8 +3752,45 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Gear" type="Y Axis" address="169790" elements="5" scaling="gear float 49c24c" />
   <description>Torque removed per step once the tip-out ramp is below the transition torque. Set used with the A/C compressor off.</description>
  </table>
+ <table name="Radiator Fan Stage 1 Off (ECT, High Demand)" address="164c68">
+  <table name="Engine Load" address="164744" />
+ </table>
+ <table name="Radiator Fan Stage 1 On (ECT, High Demand)" address="164c80">
+  <table name="Engine Load" address="164770" />
+ </table>
+ <table name="Radiator Fan Stage 2 Off (ECT, High Demand)" address="164c98">
+  <table name="Engine Load" address="16479c" />
+ </table>
+ <table name="Radiator Fan Stage 2 On (ECT, High Demand)" address="164cb0">
+  <table name="Engine Load" address="1647c8" />
+ </table>
+ <table name="Radiator Fan Stage 1 Off (ECT)" address="164cc8">
+  <table name="Engine Load" address="1647f4" />
+ </table>
+ <table name="Radiator Fan Stage 1 On (ECT)" address="164ce0">
+  <table name="Engine Load" address="164820" />
+ </table>
+ <table name="Radiator Fan Stage 2 Off (ECT)" address="164cf8">
+  <table name="Engine Load" address="16484c" />
+ </table>
+ <table name="Radiator Fan Stage 2 On (ECT)" address="164d10">
+  <table name="Engine Load" address="164878" />
+ </table>
+ <table name="Fuel Rail Pressure Sensor Scaling" address="1657cc">
+  <table name="Sensor Voltage" address="1657c0" />
+ </table>
+ <table name="Fuel Rail Pressure Sensor Scaling (Second Signal)" address="1657e4">
+  <table name="Sensor Voltage" address="1657d8" />
+ </table>
  <table name="MAF Sensor Scaling" address="165eb0">
   <table name="MAF Sensor Frequency" address="165cac" />
+ </table>
+ <table name="Ignition Dwell" address="16613c">
+  <table name="Engine Speed" address="165780" />
+  <table name="Battery Voltage" address="1659d0" />
+ </table>
+ <table name="Ignition Dwell (Initial)" address="12c0d8">
+  <table name="Battery Voltage" address="12c0b4" />
  </table>
  <table name="TGV Close Hold Duty (MAF)" address="166568">
   <table name="Mass Airflow" address="166470" />
@@ -4408,15 +4480,262 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Torque Ratio" address="15b5dc" />
   <table name="Engine Speed" address="15b630" />
  </table>
+ <table name="Knock Deviation Gain (Channel 0)" category="Knock Detection" address="14fd20" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fafc" elements="1" scaling="rpm float ce021b" />
+  <description>Gain on the distance from the mean in the deviation estimate.</description>
+ </table>
+ <table name="Knock Deviation Gain (Channel 1)" category="Knock Detection" address="14fd22" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fb00" elements="1" scaling="rpm float ce021b" />
+  <description>Gain on the distance from the mean in the deviation estimate.</description>
+ </table>
+ <table name="Knock Deviation Gain (Channel 2)" category="Knock Detection" address="14fd24" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fb04" elements="1" scaling="rpm float ce021b" />
+  <description>Gain on the distance from the mean in the deviation estimate.</description>
+ </table>
+ <table name="Knock Deviation Gain (Transient, Channel 0)" category="Knock Detection" address="14fd26" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fb08" elements="1" scaling="rpm float ce021b" />
+  <description>Deviation gain while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Deviation Gain (Transient, Channel 1)" category="Knock Detection" address="14fd28" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fb0c" elements="1" scaling="rpm float ce021b" />
+  <description>Deviation gain while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Deviation Gain (Transient, Channel 2)" category="Knock Detection" address="14fd2a" type="2D" level="1" scaling="gain uint16 dc2857">
+  <table name="Engine Speed" type="Y Axis" address="14fb10" elements="1" scaling="rpm float ce021b" />
+  <description>Deviation gain while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Channel 0)" category="Knock Detection" address="14fd2c" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb14" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Channel 1)" category="Knock Detection" address="14fd2e" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb18" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Channel 2)" category="Knock Detection" address="14fd30" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb1c" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Transient, Channel 0)" category="Knock Detection" address="14fd32" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb20" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Transient, Channel 1)" category="Knock Detection" address="14fd34" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb24" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Deviation Filter Rate (Transient, Channel 2)" category="Knock Detection" address="14fd36" type="2D" level="1" scaling="rate uint16 1cecc4">
+  <table name="Engine Speed" type="Y Axis" address="14fb28" elements="1" scaling="rpm float ce021b" />
+  <description>Second deviation term while engine speed changes quickly.</description>
+ </table>
+ <table name="Knock Background Filter Count (Channel 0)" category="Knock Detection" address="14fd38" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb2c" elements="1" scaling="rpm float ce021b" />
+  <description>Count of the background level filter (with the channel adapting).</description>
+ </table>
+ <table name="Knock Background Filter Count Multiplier (Channel 0)" category="Knock Detection" address="14fd3a" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+  <table name="Engine Load Change" type="Y Axis" address="14fb30" elements="1" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
+ </table>
+ <table name="Knock Background Filter Count Maximum (Channel 0)" category="Knock Detection" address="14fd3c" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb34" elements="1" scaling="rpm float ce021b" />
+  <description>Largest background filter count.</description>
+ </table>
+ <table name="Knock Background Filter Count (Channel 1)" category="Knock Detection" address="14fd3e" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb38" elements="1" scaling="rpm float ce021b" />
+  <description>Count of the background level filter (with the channel adapting).</description>
+ </table>
+ <table name="Knock Background Filter Count Multiplier (Channel 1)" category="Knock Detection" address="14fd40" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+  <table name="Engine Load Change" type="Y Axis" address="14fb3c" elements="1" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
+ </table>
+ <table name="Knock Background Filter Count Maximum (Channel 1)" category="Knock Detection" address="14fd42" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb40" elements="1" scaling="rpm float ce021b" />
+  <description>Largest background filter count.</description>
+ </table>
+ <table name="Knock Background Filter Count (Channel 2)" category="Knock Detection" address="14fd44" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb44" elements="1" scaling="rpm float ce021b" />
+  <description>Count of the background level filter (with the channel adapting).</description>
+ </table>
+ <table name="Knock Background Filter Count Multiplier (Channel 2)" category="Knock Detection" address="14fd46" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
+  <table name="Engine Load Change" type="Y Axis" address="14fb48" elements="1" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
+ </table>
+ <table name="Knock Background Filter Count Maximum (Channel 2)" category="Knock Detection" address="14fd48" type="2D" level="1" scaling="count uint16 931b8e">
+  <table name="Engine Speed" type="Y Axis" address="14fb4c" elements="1" scaling="rpm float ce021b" />
+  <description>Largest background filter count.</description>
+ </table>
+ <table name="Knock Background Upper Margin (Channel 0)" category="Knock Detection" address="14fd4a" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb50" elements="1" scaling="rpm float ce021b" />
+  <description>Background level may rise at most this far above the background base.</description>
+ </table>
+ <table name="Knock Background Upper Margin (Channel 1)" category="Knock Detection" address="14fd4c" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb54" elements="1" scaling="rpm float ce021b" />
+  <description>Background level may rise at most this far above the background base.</description>
+ </table>
+ <table name="Knock Background Upper Margin (Channel 2)" category="Knock Detection" address="14fd4e" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb58" elements="1" scaling="rpm float ce021b" />
+  <description>Background level may rise at most this far above the background base.</description>
+ </table>
+ <table name="Knock Background Minimum (Channel 0)" category="Knock Detection" address="14fd50" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb5c" elements="1" scaling="rpm float ce021b" />
+  <description>Lowest background level.</description>
+ </table>
+ <table name="Knock Background Minimum (Channel 1)" address="1522c4">
+  <table name="Engine Speed" address="15053c" />
+ </table>
+ <table name="Knock Background Minimum (Channel 2)" address="1522e0">
+  <table name="Engine Speed" address="150574" />
+ </table>
+ <table name="Knock Background Base (Channel 0, Cylinder Slot 1)" category="Knock Detection" address="14fd52" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb60" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 0, Cylinder Slot 2)" category="Knock Detection" address="14fd54" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb64" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 0, Cylinder Slot 3)" category="Knock Detection" address="14fd56" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb68" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 0, Cylinder Slot 4)" category="Knock Detection" address="14fd58" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb6c" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 1, Cylinder Slot 1)" category="Knock Detection" address="14fd5a" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb70" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 1, Cylinder Slot 2)" address="1522fc">
+  <table name="Engine Speed" address="1505ac" />
+ </table>
+ <table name="Knock Background Base (Channel 1, Cylinder Slot 3)" address="152318">
+  <table name="Engine Speed" address="1505e4" />
+ </table>
+ <table name="Knock Background Base (Channel 1, Cylinder Slot 4)" address="152334">
+  <table name="Engine Speed" address="15061c" />
+ </table>
+ <table name="Knock Background Base (Channel 2, Cylinder Slot 1)" category="Knock Detection" address="14fd5c" type="2D" level="1" scaling="level uint16 10621e">
+  <table name="Engine Speed" type="Y Axis" address="14fb74" elements="1" scaling="rpm float ce021b" />
+  <description>Reference level of the knock background for this cylinder slot.</description>
+ </table>
+ <table name="Knock Background Base (Channel 2, Cylinder Slot 2)" address="152350">
+  <table name="Engine Speed" address="150654" />
+ </table>
+ <table name="Knock Background Base (Channel 2, Cylinder Slot 3)" address="15236c">
+  <table name="Engine Speed" address="15068c" />
+ </table>
+ <table name="Knock Background Base (Channel 2, Cylinder Slot 4)" address="152388">
+  <table name="Engine Speed" address="1506c4" />
+ </table>
+ <table name="Knock Mean Update Factor (Channel 0)" category="Knock Detection" address="14fd5e" type="2D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="Y Axis" address="14fb78" elements="1" scaling="rpm float ce021b" />
+  <description>Above mean + this factor x deviation the mean adapts more slowly.</description>
+ </table>
+ <table name="Knock Mean Update Factor (Channel 1)" category="Knock Detection" address="14fd60" type="2D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="Y Axis" address="14fb7c" elements="1" scaling="rpm float ce021b" />
+  <description>Above mean + this factor x deviation the mean adapts more slowly.</description>
+ </table>
+ <table name="Knock Mean Update Factor (Channel 2)" category="Knock Detection" address="14fd62" type="2D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="Y Axis" address="14fb80" elements="1" scaling="rpm float ce021b" />
+  <description>Above mean + this factor x deviation the mean adapts more slowly.</description>
+ </table>
+ <table name="Knock Sample Weight Length (Channel 0)" address="15071c">
+  <table name="Engine Speed" address="1506fc" />
+ </table>
+ <table name="Knock Sample Weight Gain (Channel 0)" address="15074c">
+  <table name="Engine Load Change" address="15072c" />
+ </table>
+ <table name="Knock Sample Weight Length Limit (Channel 0)" address="15077c">
+  <table name="Engine Speed" address="15075c" />
+ </table>
+ <table name="Knock Sample Weight Length (Channel 1)" address="1507ac">
+  <table name="Engine Speed" address="15078c" />
+ </table>
+ <table name="Knock Sample Weight Gain (Channel 1)" address="1507dc">
+  <table name="Engine Load Change" address="1507bc" />
+ </table>
+ <table name="Knock Sample Weight Length Limit (Channel 1)" address="15080c">
+  <table name="Engine Speed" address="1507ec" />
+ </table>
+ <table name="Knock Sample Weight Length (Channel 2)" address="15083c">
+  <table name="Engine Speed" address="15081c" />
+ </table>
+ <table name="Knock Sample Weight Gain (Channel 2)" address="15086c">
+  <table name="Engine Load Change" address="15084c" />
+ </table>
+ <table name="Knock Sample Weight Length Limit (Channel 2)" address="15089c">
+  <table name="Engine Speed" address="15087c" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 0, Cylinder Slot 1)" category="Knock Detection" address="1572d8" type="3D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="X Axis" address="151bcc" elements="16" scaling="rpm float ce021b" />
+  <table name="Engine Load" type="Y Axis" address="151c0c" elements="8" scaling="% float f2307c" />
+  <description>Knock is called when the knock level reaches this factor times the level deviation above the mean. Channel 0 does not enter the knock decision.</description>
+ </table>
+ <table name="Knock Threshold Factor (Channel 0, Cylinder Slot 2)" address="1573d8">
+  <table name="Engine Speed" address="151c2c" />
+  <table name="Engine Load" address="151c6c" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 0, Cylinder Slot 3)" address="1574d8">
+  <table name="Engine Speed" address="151c8c" />
+  <table name="Engine Load" address="151ccc" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 0, Cylinder Slot 4)" address="1575d8">
+  <table name="Engine Speed" address="151cec" />
+  <table name="Engine Load" address="151d2c" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 1, Cylinder Slot 1)" category="Knock Detection" address="1576d8" type="3D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="X Axis" address="151d4c" elements="16" scaling="rpm float ce021b" />
+  <table name="Engine Load" type="Y Axis" address="151d8c" elements="8" scaling="% float f2307c" />
+  <description>Knock is called when the knock level reaches this factor times the level deviation above the mean.</description>
+ </table>
+ <table name="Knock Threshold Factor (Channel 1, Cylinder Slot 2)" address="1577d8">
+  <table name="Engine Speed" address="151dac" />
+  <table name="Engine Load" address="151dec" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 1, Cylinder Slot 3)" address="1578d8">
+  <table name="Engine Speed" address="151e0c" />
+  <table name="Engine Load" address="151e4c" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 1, Cylinder Slot 4)" address="1579d8">
+  <table name="Engine Speed" address="151e6c" />
+  <table name="Engine Load" address="151eac" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 2, Cylinder Slot 1)" category="Knock Detection" address="157ad8" type="3D" level="1" scaling="multiplier uint16 c22130">
+  <table name="Engine Speed" type="X Axis" address="151ecc" elements="16" scaling="rpm float ce021b" />
+  <table name="Engine Load" type="Y Axis" address="151f0c" elements="8" scaling="% float f2307c" />
+  <description>Knock is called when the knock level reaches this factor times the level deviation above the mean.</description>
+ </table>
+ <table name="Knock Threshold Factor (Channel 2, Cylinder Slot 2)" address="157bd8">
+  <table name="Engine Speed" address="151f2c" />
+  <table name="Engine Load" address="151f6c" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 2, Cylinder Slot 3)" address="157cd8">
+  <table name="Engine Speed" address="151f8c" />
+  <table name="Engine Load" address="151fcc" />
+ </table>
+ <table name="Knock Threshold Factor (Channel 2, Cylinder Slot 4)" address="157dd8">
+  <table name="Engine Speed" address="151fec" />
+  <table name="Engine Load" address="15202c" />
+ </table>
+ <table name="Coolant Temp Sensor Scaling" address="165a54">
+  <table name="Sensor Voltage" address="1659e4" />
+ </table>
+ <table name="Intake Temp Sensor Scaling" address="165b3c">
+  <table name="Sensor Voltage" address="165ac4" />
+ </table>
+ <table name="Oil Temp Sensor Scaling" address="165c30">
+  <table name="Sensor Voltage" address="165bb4" />
+ </table>
  <table name="Rev Limit (Fuel Cut)" address="142558" />
  <table name="Rev Limit Resume" address="14255c" />
  <table name="Rev Limit (Fuel Cut, Neutral/Park)" address="142564" />
  <table name="Rev Limit Resume (Neutral/Park)" address="142560" />
- <table name="Speed Limit (Fuel Cut)" address="14256c" />
- <table name="Speed Limit Resume" address="142574" />
+ <table name="Speed Limit (Fuel Cut, CVT)" address="14256c" />
+ <table name="Speed Limit Resume (CVT)" address="142574" />
  <table name="Speed Limit Minimum RPM" address="142580" />
- <table name="Speed Limit (Fuel Cut, Alternate Set)" address="142570" />
- <table name="Speed Limit Resume (Alternate Set)" address="142578" />
+ <table name="Speed Limit (Fuel Cut, MT)" address="142570" />
+ <table name="Speed Limit Resume (MT)" address="142578" />
  <table name="Injector Flow Scaling" address="142104" />
  <table name="Cold Over-Rev Protection Stage 1 RPM" address="1425dc" />
  <table name="Cold Over-Rev Protection Stage 1 RPM Reset" address="1425e0" />
@@ -4467,6 +4786,61 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Rough Correction Start Minimum IAM" address="14f984" />
  <table name="IAM Step Minimum" address="14f970" />
  <table name="IAM Evaluation Limit Count" address="14fdad" />
+ <table name="Rear O2 Target Voltage" address="142678" />
+ <table name="Rear O2 Target Voltage Offset Speed (Off)" address="142684" />
+ <table name="Rear O2 Target Voltage Offset Speed (On)" address="142688" />
+ <table name="Rear O2 Feedback Minimum Target Lambda" category="Fueling - Rear O2 Feedback" address="142658" type="1D" level="1" scaling="lambda float 8f1902">
+  <description>No rear O2 feedback while the target lambda less the learned rear O2 value is below this.</description>
+ </table>
+ <table name="Rear O2 Feedback Maximum Target Lambda" category="Fueling - Rear O2 Feedback" address="14265c" type="1D" level="1" scaling="lambda float 8f1902">
+  <description>No rear O2 feedback while the target lambda less the learned rear O2 value is at or above this.</description>
+ </table>
+ <table name="Knock Threshold Minimum (Channel 1)" address="14f8e8" />
+ <table name="Knock Threshold Minimum (Channel 2)" address="14f8ec" />
+ <table name="Knock Threshold Maximum (Channel 1)" address="14f8f4" />
+ <table name="Knock Threshold Maximum (Channel 2)" address="14f8f8" />
+ <table name="Knock Background Filter Count (Fixed, Channel 1)" address="14f85c" />
+ <table name="Knock Background Filter Count (Fixed, Channel 2)" address="14f860" />
+ <table name="Knock Background Filter Count Scale (Channel 1)" address="14f870" />
+ <table name="Knock Background Filter Count Scale (Channel 2)" address="14f878" />
+ <table name="Knock Background Filter Count Minimum (Channel 1)" address="14f86c" />
+ <table name="Knock Background Filter Count Minimum (Channel 2)" address="14f874" />
+ <table name="Knock Background Rise Compensation (Channel 1)" address="14f8dc" />
+ <table name="Knock Background Rise Compensation (Channel 2)" address="14f8e0" />
+ <table name="Knock Sample Weight (Fixed, Channel 1)" address="14f888" />
+ <table name="Knock Sample Weight (Fixed, Channel 2)" address="14f88c" />
+ <table name="Knock Sample Weight Length Scale (Channel 1)" address="14f8a8" />
+ <table name="Knock Sample Weight Length Scale (Channel 2)" address="14f8b0" />
+ <table name="Knock Sample Weight Minimum (Channel 1)" address="14f8a4" />
+ <table name="Knock Sample Weight Minimum (Channel 2)" address="14f8ac" />
+ <table name="Knock Mean Filter Count (Above Threshold, Channel 1)" address="14f894" />
+ <table name="Knock Mean Filter Count (Above Threshold, Channel 2)" address="14f898" />
+ <table name="Knock Mean Minimum (Channel 1)" address="14f8c4" />
+ <table name="Knock Mean Minimum (Channel 2)" address="14f8c8" />
+ <table name="Knock Deviation Minimum (Channel 1)" address="14f8b8" />
+ <table name="Knock Deviation Minimum (Channel 2)" address="14f8bc" />
+ <table name="Knock Deviation Filter Rate (Second Stage, Channel 1)" address="14f8d0" />
+ <table name="Knock Deviation Filter Rate (Second Stage, Channel 2)" address="14f8d4" />
+ <table name="Knock Filter Low Speed Set Below (Channel 1)" address="14f7fc" />
+ <table name="Knock Filter High Speed Set At or Above (Channel 1)" address="14f800" />
+ <table name="Knock Filter Low Speed Set Below (Channel 2)" address="14f804" />
+ <table name="Knock Filter High Speed Set At or Above (Channel 2)" address="14f808" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 1, Low Engine Speed)" address="14fd8f" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 2, Low Engine Speed)" address="14fd90" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 3, Low Engine Speed)" address="14fd91" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 4, Low Engine Speed)" address="14fd92" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 1, High Engine Speed)" address="14fd97" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 2, High Engine Speed)" address="14fd98" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 3, High Engine Speed)" address="14fd99" />
+ <table name="Knock Filter Setting (Channel 1, Cylinder Slot 4, High Engine Speed)" address="14fd9a" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 1, Low Engine Speed)" address="14fd9b" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 2, Low Engine Speed)" address="14fd9c" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 3, Low Engine Speed)" address="14fd9d" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 4, Low Engine Speed)" address="14fd9e" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 1, High Engine Speed)" address="14fda3" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 2, High Engine Speed)" address="14fda4" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 3, High Engine Speed)" address="14fda5" />
+ <table name="Knock Filter Setting (Channel 2, Cylinder Slot 4, High Engine Speed)" address="14fda6" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED" address="1637c8" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED (2)" address="1637d4" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="1637e0" />

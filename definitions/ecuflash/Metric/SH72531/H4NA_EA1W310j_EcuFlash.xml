@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- H4NA EcuFlash definition (EA1W310j, includes H4NA_EA1_BASE_METRIC), my own work from the ECU code: https://github.com/Jengacat/subaru-h4na-defs
      Generated from the RomRaider definition (metric units). Do not edit by hand.
-     memmodel SH72531, flashmethod (none), checksum module subarudbw: Tested 2026-12-02 (EcuFlash 1.44.4870, Wine): SH72531 is EcuFlash's 1.25 MB model; the images open and the subarudbw module checks and corrects both checksum tables (checksum.py verifies the result). No flash method set: flashing these ECUs with EcuFlash is not tested. EcuFlash can't read or flash these ECUs: edit in RomRaider or FastECU, and read and flash with FastECU. -->
+     memmodel SH72531, flashmethod sub_ecu_denso_sh72531_can, checksum module subarudbw: Tested 2026-12-02 (EcuFlash 1.44.4870, Wine): SH72531 is EcuFlash's 1.25 MB model; the images open and the subarudbw module checks and corrects both checksum tables (checksum.py verifies the result). The flash method is FastECU's protocol for this ECU, so FastECU selects it and corrects the checksum on save. EcuFlash can't read or flash these ECUs: edit in RomRaider or FastECU, and read and flash with FastECU. -->
 <rom>
  <romid>
   <xmlid>EA1W310j</xmlid>
@@ -15,7 +15,7 @@
   <submodel>FB20</submodel>
   <transmission>CVT</transmission>
   <memmodel>SH72531</memmodel>
-  <flashmethod />
+  <flashmethod>sub_ecu_denso_sh72531_can</flashmethod>
   <checksummodule>subarudbw</checksummodule>
  </romid>
  <include>H4NA_EA1_BASE_METRIC</include>
@@ -558,24 +558,23 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Tip-in Enrichment Reset Delay (RPM)" address="110640">
   <table name="Engine Speed" address="11062c" />
  </table>
- <table name="Rear O2 Target Voltage (MAF)" address="110668">
+ <table name="Rear O2 Target Voltage (MAF) (Catalyst Monitor)" address="110668">
   <table name="Mass Airflow" address="110648" />
  </table>
  <table name="Rear O2 Target Voltage Offset (Vehicle Speed)" address="110690">
   <table name="Vehicle Speed" address="110670" />
  </table>
- <table name="Rear O2 P Gain (Counter) A" address="1106c8">
+ <table name="Rear O2 P Gain (Counter)" address="1106c8">
   <table name="Rear O2 Counter" address="110698" />
  </table>
- <table name="Rear O2 P Gain (MAF) A" address="1106f8">
+ <table name="Rear O2 P Gain (MAF)" address="1106f8">
   <table name="Mass Airflow" address="1106d4" />
  </table>
- <table name="Rear O2 P Gain (Counter) B" address="110734">
+ <table name="Rear O2 P Gain (Counter) (Catalyst Monitor)" address="110734">
   <table name="Rear O2 Counter" address="110704" />
  </table>
- <table name="Rear O2 P Gain (MAF) B" category="Fueling - Rear O2 Feedback" address="110764" type="2D" level="4" scaling="multiplier uint8 f314e9">
-  <table name="Mass Airflow" type="Y Axis" address="110740" elements="9" scaling="g/s float b8a1ab" />
-  <description>Set B.</description>
+ <table name="Rear O2 P Gain (MAF) (Catalyst Monitor)" address="110764">
+  <table name="Mass Airflow" address="110740" />
  </table>
  <table name="Cranking End RPM (ECT)" address="11076e">
   <table name="Coolant Temperature" address="10fda4" />
@@ -774,6 +773,10 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="Y Axis" address="10fda4" elements="16" scaling="C float 704322" />
   <description>As the slow-term threshold, for the MP change per step.</description>
  </table>
+ <table name="CL Delay After Start" category="Fueling - Closed Loop" address="111054" type="2D" level="3" scaling="count uint16 11a8fc">
+  <table name="Coolant Temperature at Start" type="Y Axis" address="10fde4" elements="16" scaling="C float 704322" />
+  <description>Counts since engine start before closed loop fueling may begin, by coolant temperature at start.</description>
+ </table>
  <table name="CL Fueling Model Gain (Time Constant)" address="1110bc">
   <table name="Time Constant" address="111094" />
  </table>
@@ -869,56 +872,56 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Fuel Cut Cylinder Restore Delay (CVT)" address="111adc">
   <table name="Cylinders Restored" address="111acc" />
  </table>
- <table name="Rear O2 Step (MAF) A" address="111bd8">
+ <table name="Rear O2 Trim Bias (MAF)" address="111bd8">
   <table name="Mass Airflow" address="111bb4" />
  </table>
- <table name="Rear O2 Step (MAF) B" address="111c10">
+ <table name="Rear O2 Trim Bias (MAF) (Catalyst Monitor)" address="111c10">
   <table name="Mass Airflow" address="111bec" />
  </table>
- <table name="Rear O2 Trim Lower Limit (Counter) A" address="111c54">
+ <table name="Rear O2 P Term Lower Limit (Counter)" address="111c54">
   <table name="Rear O2 Counter" address="111c24" />
  </table>
- <table name="Rear O2 Trim Upper Limit (Counter) A" address="111c9c">
+ <table name="Rear O2 P Term Upper Limit (Counter)" address="111c9c">
   <table name="Rear O2 Counter" address="111c6c" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) A" address="111cd8">
+ <table name="Rear O2 Trim Lower Limit (MAF)" address="111cd8">
   <table name="Mass Airflow" address="111cb4" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) A" address="111d10">
+ <table name="Rear O2 Trim Upper Limit (MAF)" address="111d10">
   <table name="Mass Airflow" address="111cec" />
  </table>
- <table name="Rear O2 Trim Lower Limit (Counter) B" address="111d54">
+ <table name="Rear O2 P Term Lower Limit (Counter) (Catalyst Monitor)" address="111d54">
   <table name="Rear O2 Counter" address="111d24" />
  </table>
- <table name="Rear O2 Trim Upper Limit (Counter) B" address="111d9c">
+ <table name="Rear O2 P Term Upper Limit (Counter) (Catalyst Monitor)" address="111d9c">
   <table name="Rear O2 Counter" address="111d6c" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) B" address="111dd8">
+ <table name="Rear O2 Trim Lower Limit (MAF) (Catalyst Monitor)" address="111dd8">
   <table name="Mass Airflow" address="111db4" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) B" address="111e10">
+ <table name="Rear O2 Trim Upper Limit (MAF) (Catalyst Monitor)" address="111e10">
   <table name="Mass Airflow" address="111dec" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) C" address="111e48">
+ <table name="Rear O2 Trim Lower Limit (MAF) (After Fuel Cut)" address="111e48">
   <table name="Mass Airflow" address="111e24" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) C" address="111e80">
+ <table name="Rear O2 Trim Upper Limit (MAF) (After Fuel Cut)" address="111e80">
   <table name="Mass Airflow" address="111e5c" />
  </table>
- <table name="Rear O2 Feedback Table 1 (MAF)" address="111eb8">
+ <table name="Rear O2 Minimum Error Lean (MAF) (Catalyst Monitor)" address="111eb8">
   <table name="Mass Airflow" address="111e94" />
  </table>
- <table name="Rear O2 Feedback Table 2 (MAF)" address="111ef0">
+ <table name="Rear O2 Minimum Error Rich (MAF) (Catalyst Monitor)" address="111ef0">
   <table name="Mass Airflow" address="111ecc" />
  </table>
- <table name="Rear O2 Feedback Table 3 (MAF)" address="111f28">
+ <table name="Rear O2 Minimum Error Lean (MAF)" address="111f28">
   <table name="Mass Airflow" address="111f04" />
  </table>
- <table name="Rear O2 Feedback Table 4 (MAF)" address="111f60">
+ <table name="Rear O2 Minimum Error Rich (MAF)" address="111f60">
   <table name="Mass Airflow" address="111f3c" />
  </table>
  <table name="Rear O2 Counter Start (ECT)" address="111f72">
-  <table name="Coolant Temperature" address="10fde4" />
+  <table name="Coolant Temperature at Start" address="10fde4" />
  </table>
  <table name="TGV Transition Fuel Compensation Minimum 1+2 (ECT)" address="111f92">
   <table name="Coolant Temperature" address="10fe64" />
@@ -1368,10 +1371,10 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Cylinders Cut" address="116d78" />
   <table name="RPM Band" address="116d88" />
  </table>
- <table name="Rear O2 Feedback Enable Airflow Total" category="Fueling - Rear O2 Feedback" address="116e18" type="3D" level="4" scaling="g uint16 d3090d">
-  <table name="Coolant Temperature" type="X Axis" address="116dd0" elements="16" scaling="C float 704322" />
-  <table name="Intake Temperature" type="Y Axis" address="116e10" elements="2" scaling="C float 704322" />
-  <description>Feedback runs once the summed airflow since start reaches this.</description>
+ <table name="Rear O2 Feedback Enable Airflow Total" category="Fueling - Rear O2 Feedback" address="116e18" type="3D" level="2" scaling="g uint16 d3090d">
+  <table name="Coolant Temperature at Start" type="X Axis" address="116dd0" elements="16" scaling="C float 704322" />
+  <table name="Intake Air Temperature at Start" type="Y Axis" address="116e10" elements="2" scaling="C float 704322" />
+  <description>Rear O2 feedback runs once the airflow summed since start reaches this.</description>
  </table>
  <table name="EGR High Altitude Blend (Atm. Pressure)" address="116f64">
   <table name="Atmospheric Pressure" address="116f38" />
@@ -1631,6 +1634,15 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  </table>
  <table name="Rough Correction Learning Delay (Increasing)" address="119474">
   <table name="Engine Speed" address="11944c" />
+ </table>
+ <table name="Knock Window Start Offset (RPM)" address="11a414">
+  <table name="Engine Speed" address="11a3dc" />
+ </table>
+ <table name="Knock Window Length (RPM)" address="11a468">
+  <table name="Engine Speed" address="11a430" />
+ </table>
+ <table name="Knock Intensity Conversion" address="11a5e0">
+  <table name="Knock Peak" address="11a484" />
  </table>
  <table name="Idle Speed Timing Feedback Multiplier" category="Ignition Timing - Idle" address="11a840" type="2D" level="4" scaling="multiplier float c93d99">
   <table name="Cold Start Retard" type="Y Axis" address="11a81c" elements="9" scaling="deg float feffa0" />
@@ -2917,6 +2929,215 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Throttle Opening" address="13a96c" />
   <table name="Engine Speed" address="13a9ac" />
  </table>
+ <table name="Knock Deviation Gain (Unfiltered)" address="1194c0">
+  <table name="Engine Speed" address="119488" />
+ </table>
+ <table name="Knock Deviation Gain (Transient, Unfiltered)" address="119514">
+  <table name="Engine Speed" address="1194dc" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Unfiltered)" address="119550">
+  <table name="Engine Speed" address="119530" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Transient, Unfiltered)" address="119580">
+  <table name="Engine Speed" address="119560" />
+ </table>
+ <table name="Knock Noise Width Minimum (Unfiltered)" address="1195c8">
+  <table name="Engine Speed" address="119590" />
+ </table>
+ <table name="Knock Noise Width Maximum (Unfiltered)" address="11961c">
+  <table name="Engine Speed" address="1195e4" />
+ </table>
+ <table name="Knock Noise Width Update Period (Unfiltered)" address="119658">
+  <table name="Engine Speed" address="119638" />
+ </table>
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Unfiltered)" address="119688">
+  <table name="Engine Load Change (Relative)" address="119668" />
+ </table>
+ <table name="Knock Noise Width Update Period Maximum (Unfiltered)" address="1196b8">
+  <table name="Engine Speed" address="119698" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 1, Unfiltered)" address="119700">
+  <table name="Engine Speed" address="1196c8" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 2, Unfiltered)" address="119754">
+  <table name="Engine Speed" address="11971c" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 3, Unfiltered)" address="1197a8">
+  <table name="Engine Speed" address="119770" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 4, Unfiltered)" address="1197fc">
+  <table name="Engine Speed" address="1197c4" />
+ </table>
+ <table name="Knock Background Freeze Factor (Unfiltered)" address="1198f8">
+  <table name="Engine Speed" address="1198c0" />
+ </table>
+ <table name="Knock Background Update Period (Unfiltered)" address="119934">
+  <table name="Engine Speed" address="119914" />
+ </table>
+ <table name="Knock Background Update Period Multiplier (Load Change, Unfiltered)" address="119964">
+  <table name="Engine Load Change (Relative)" address="119944" />
+ </table>
+ <table name="Knock Background Update Period Maximum (Unfiltered)" address="119994">
+  <table name="Engine Speed" address="119974" />
+ </table>
+ <table name="Knock Deviation Gain (Band 1)" address="1199dc">
+  <table name="Engine Speed" address="1199a4" />
+ </table>
+ <table name="Knock Deviation Gain (Transient, Band 1)" address="119a30">
+  <table name="Engine Speed" address="1199f8" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Band 1)" address="119a6c">
+  <table name="Engine Speed" address="119a4c" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Transient, Band 1)" address="119a9c">
+  <table name="Engine Speed" address="119a7c" />
+ </table>
+ <table name="Knock Noise Width Minimum (Band 1)" address="119ae4">
+  <table name="Engine Speed" address="119aac" />
+ </table>
+ <table name="Knock Noise Width Maximum (Band 1)" address="119b38">
+  <table name="Engine Speed" address="119b00" />
+ </table>
+ <table name="Knock Noise Width Update Period (Band 1)" address="119b74">
+  <table name="Engine Speed" address="119b54" />
+ </table>
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Band 1)" address="119ba4">
+  <table name="Engine Load Change (Relative)" address="119b84" />
+ </table>
+ <table name="Knock Noise Width Update Period Maximum (Band 1)" address="119bd4">
+  <table name="Engine Speed" address="119bb4" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 1, Band 1)" category="Ignition Timing - Knock Control" address="119c1c" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="119be4" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 1 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 2, Band 1)" category="Ignition Timing - Knock Control" address="119c70" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="119c38" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 1 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 3, Band 1)" category="Ignition Timing - Knock Control" address="119cc4" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="119c8c" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 1 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 4, Band 1)" category="Ignition Timing - Knock Control" address="119d18" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="119ce0" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 1 channel).</description>
+ </table>
+ <table name="Knock Background Freeze Factor (Band 1)" address="119e14">
+  <table name="Engine Speed" address="119ddc" />
+ </table>
+ <table name="Knock Background Update Period (Band 1)" address="119e50">
+  <table name="Engine Speed" address="119e30" />
+ </table>
+ <table name="Knock Background Update Period Multiplier (Load Change, Band 1)" address="119e80">
+  <table name="Engine Load Change (Relative)" address="119e60" />
+ </table>
+ <table name="Knock Background Update Period Maximum (Band 1)" address="119eb0">
+  <table name="Engine Speed" address="119e90" />
+ </table>
+ <table name="Knock Deviation Gain (Band 2)" address="119ef8">
+  <table name="Engine Speed" address="119ec0" />
+ </table>
+ <table name="Knock Deviation Gain (Transient, Band 2)" address="119f4c">
+  <table name="Engine Speed" address="119f14" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Band 2)" address="119f88">
+  <table name="Engine Speed" address="119f68" />
+ </table>
+ <table name="Knock Intensity Filter Rate (Transient, Band 2)" address="119fb8">
+  <table name="Engine Speed" address="119f98" />
+ </table>
+ <table name="Knock Noise Width Minimum (Band 2)" address="11a000">
+  <table name="Engine Speed" address="119fc8" />
+ </table>
+ <table name="Knock Noise Width Maximum (Band 2)" address="11a054">
+  <table name="Engine Speed" address="11a01c" />
+ </table>
+ <table name="Knock Noise Width Update Period (Band 2)" address="11a090">
+  <table name="Engine Speed" address="11a070" />
+ </table>
+ <table name="Knock Noise Width Update Period Multiplier (Load Change, Band 2)" address="11a0c0">
+  <table name="Engine Load Change (Relative)" address="11a0a0" />
+ </table>
+ <table name="Knock Noise Width Update Period Maximum (Band 2)" address="11a0f0">
+  <table name="Engine Speed" address="11a0d0" />
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 1, Band 2)" category="Ignition Timing - Knock Control" address="11a138" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="11a100" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 2 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 2, Band 2)" category="Ignition Timing - Knock Control" address="11a18c" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="11a154" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 2 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 3, Band 2)" category="Ignition Timing - Knock Control" address="11a1e0" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="11a1a8" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 2 channel).</description>
+ </table>
+ <table name="Knock Noise Width Maximum Offset (Window 4, Band 2)" category="Ignition Timing - Knock Control" address="11a234" type="2D" level="1" scaling="intensity uint16 55470e">
+  <table name="Engine Speed" type="Y Axis" address="11a1fc" elements="14" scaling="rpm float ce021b" />
+  <description>Knock detection internals (Band 2 channel).</description>
+ </table>
+ <table name="Knock Background Freeze Factor (Band 2)" address="11a330">
+  <table name="Engine Speed" address="11a2f8" />
+ </table>
+ <table name="Knock Background Update Period (Band 2)" address="11a36c">
+  <table name="Engine Speed" address="11a34c" />
+ </table>
+ <table name="Knock Background Update Period Multiplier (Load Change, Band 2)" address="11a39c">
+  <table name="Engine Load Change (Relative)" address="11a37c" />
+ </table>
+ <table name="Knock Background Update Period Maximum (Band 2)" address="11a3cc">
+  <table name="Engine Speed" address="11a3ac" />
+ </table>
+ <table name="Knock Threshold Factor (Unfiltered, Window 1)" address="11d2a0">
+  <table name="Engine Speed" address="11d234" />
+  <table name="Engine Load (Relative)" address="11d280" />
+ </table>
+ <table name="Knock Threshold Factor (Unfiltered, Window 2)" address="11d43c">
+  <table name="Engine Speed" address="11d3d0" />
+  <table name="Engine Load (Relative)" address="11d41c" />
+ </table>
+ <table name="Knock Threshold Factor (Unfiltered, Window 3)" address="11d5d8">
+  <table name="Engine Speed" address="11d56c" />
+  <table name="Engine Load (Relative)" address="11d5b8" />
+ </table>
+ <table name="Knock Threshold Factor (Unfiltered, Window 4)" address="11d774">
+  <table name="Engine Speed" address="11d708" />
+  <table name="Engine Load (Relative)" address="11d754" />
+ </table>
+ <table name="Knock Threshold Factor (Band 1, Window 1)" address="11dc48">
+  <table name="Engine Speed" address="11dbdc" />
+  <table name="Engine Load (Relative)" address="11dc28" />
+ </table>
+ <table name="Knock Threshold Factor (Band 1, Window 2)" address="11dde4">
+  <table name="Engine Speed" address="11dd78" />
+  <table name="Engine Load (Relative)" address="11ddc4" />
+ </table>
+ <table name="Knock Threshold Factor (Band 1, Window 3)" address="11df80">
+  <table name="Engine Speed" address="11df14" />
+  <table name="Engine Load (Relative)" address="11df60" />
+ </table>
+ <table name="Knock Threshold Factor (Band 1, Window 4)" address="11e11c">
+  <table name="Engine Speed" address="11e0b0" />
+  <table name="Engine Load (Relative)" address="11e0fc" />
+ </table>
+ <table name="Knock Threshold Factor (Band 2, Window 1)" address="11e5f0">
+  <table name="Engine Speed" address="11e584" />
+  <table name="Engine Load (Relative)" address="11e5d0" />
+ </table>
+ <table name="Knock Threshold Factor (Band 2, Window 2)" address="11e78c">
+  <table name="Engine Speed" address="11e720" />
+  <table name="Engine Load (Relative)" address="11e76c" />
+ </table>
+ <table name="Knock Threshold Factor (Band 2, Window 3)" address="11e928">
+  <table name="Engine Speed" address="11e8bc" />
+  <table name="Engine Load (Relative)" address="11e908" />
+ </table>
+ <table name="Knock Threshold Factor (Band 2, Window 4)" address="11eac4">
+  <table name="Engine Speed" address="11ea58" />
+  <table name="Engine Load (Relative)" address="11eaa4" />
+ </table>
  <table name="Idle Airflow Base (Start, TGV Closing, MT)" address="11fd9e">
   <table name="Coolant Temperature" address="11f96c" />
  </table>
@@ -3035,13 +3256,131 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Fuel Cut Re-Entry Above Resume Speed (Initial)" address="10fbac" />
  <table name="Fuel Cut Step RPM Band 2" address="10fbc4" />
  <table name="Fuel Cut Hold (Hot Catalyst) Maximum Time" address="10f674" />
+ <table name="Radiator Fan High Demand Low Vehicle Speed" address="125c5c" />
+ <table name="Radiator Fan High Demand Low Vehicle Speed Off" address="125c60" />
+ <table name="Radiator Fan High Demand High Vehicle Speed" address="125c68" />
+ <table name="Radiator Fan High Demand High Vehicle Speed Off" address="125c64" />
+ <table name="Radiator Fan High Demand Ambient Temperature" address="125c70" />
+ <table name="Radiator Fan High Demand Ambient Temperature Off" address="125c6c" />
+ <table name="Radiator Fan High Demand Engine Speed" address="125c74" />
+ <table name="Radiator Fan High Demand Engine Speed Off" address="125c78" />
+ <table name="Radiator Fan High Demand Engine Load" address="125c7c" />
+ <table name="Radiator Fan High Demand Engine Load Off" address="125c80" />
+ <table name="Radiator Fan High Demand Sustained Engine Load" address="125c84" />
+ <table name="Radiator Fan High Demand Intake Temperature" address="125c8c" />
+ <table name="Radiator Fan High Demand Intake Temperature Off" address="125c88" />
+ <table name="Radiator Fan Stage 2 Off (ECT, High Demand)" address="125c3c" />
+ <table name="Radiator Fan Speed Stage 1 Off" address="125c44" />
+ <table name="Radiator Fan Speed Stage 1 On" address="125c48" />
+ <table name="Radiator Fan Speed Stage 2 On" address="125c50" />
+ <table name="Radiator Fan Speed Stage 3 On" address="125c58" />
+ <table name="Knock Level 2 Threshold Factor" address="118400" />
+ <table name="Knock Flag Threshold" address="117d67" />
+ <table name="Knock Flag Threshold (Heavy Knock)" address="117d68" />
+ <table name="Knock Filter Gain (Band 1, Filter 0)" address="11829c" />
+ <table name="Knock Filter Coefficient A1 (Band 1, Filter 0)" address="1182a0" />
+ <table name="Knock Filter Coefficient A2 (Band 1, Filter 0)" address="1182a4" />
+ <table name="Knock Filter Gain (Band 1, Filter 1)" address="1182a8" />
+ <table name="Knock Filter Coefficient A1 (Band 1, Filter 1)" address="1182ac" />
+ <table name="Knock Filter Coefficient A2 (Band 1, Filter 1)" address="1182b0" />
+ <table name="Knock Filter Gain (Band 1, Filter 2)" address="1182b4" />
+ <table name="Knock Filter Coefficient A1 (Band 1, Filter 2)" address="1182b8" />
+ <table name="Knock Filter Coefficient A2 (Band 1, Filter 2)" address="1182bc" />
+ <table name="Knock Filter Gain (Band 1, Filter 3)" address="1182c0" />
+ <table name="Knock Filter Coefficient A1 (Band 1, Filter 3)" address="1182c4" />
+ <table name="Knock Filter Coefficient A2 (Band 1, Filter 3)" address="1182c8" />
+ <table name="Knock Filter Gain (Band 2, Filter 0)" address="1182cc" />
+ <table name="Knock Filter Coefficient A1 (Band 2, Filter 0)" address="1182d0" />
+ <table name="Knock Filter Coefficient A2 (Band 2, Filter 0)" address="1182d4" />
+ <table name="Knock Filter Gain (Band 2, Filter 1)" address="1182d8" />
+ <table name="Knock Filter Coefficient A1 (Band 2, Filter 1)" address="1182dc" />
+ <table name="Knock Filter Coefficient A2 (Band 2, Filter 1)" address="1182e0" />
+ <table name="Knock Filter Gain (Band 2, Filter 2)" address="1182e4" />
+ <table name="Knock Filter Coefficient A1 (Band 2, Filter 2)" address="1182e8" />
+ <table name="Knock Filter Coefficient A2 (Band 2, Filter 2)" address="1182ec" />
+ <table name="Knock Filter Gain (Band 2, Filter 3)" address="1182f0" />
+ <table name="Knock Filter Coefficient A1 (Band 2, Filter 3)" address="1182f4" />
+ <table name="Knock Filter Coefficient A2 (Band 2, Filter 3)" address="1182f8" />
+ <table name="Knock Intensity Minimum" address="1183fc" />
+ <table name="Knock Load Change Filter Rate" category="Ignition Timing - Knock Control" address="118408" type="1D" level="1" scaling="rate float 9bb439">
+  <description>Filter on relative load; load minus filtered load is the load change input of the period multipliers.</description>
+ </table>
+ <table name="Knock Background Update Minimum Load" address="118414" />
+ <table name="Knock Background Update Minimum Load Hysteresis" address="118418" />
+ <table name="Knock Noise Width Update Minimum Load Hysteresis" address="118410" />
+ <table name="Rear O2 Target Voltage" address="10fd4c" />
+ <table name="Rear O2 Target Voltage Offset Speed (Off)" address="10fd58" />
+ <table name="Rear O2 Target Voltage Offset Speed (On)" address="10fd5c" />
  <table name="Feedback Correction Load Change Upper Limit" address="1181d8" />
  <table name="Fuel Cut Step RPM Band 3" address="10fbc8" />
  <table name="Fuel Cut Step RPM Band 4" address="10fbcc" />
  <table name="Fuel Cut Step RPM Band 5" address="10fbd0" />
  <table name="Fuel Cut Step RPM Band 6" address="10fbd4" />
  <table name="Fuel Cut Hold (Hot Catalyst) Temperature" address="10fbb4" />
+ <table name="Radiator Fan Stage 1 Off (ECT, High Demand)" address="125c34" />
+ <table name="Radiator Fan Stage 1 On (ECT, High Demand)" address="125c38" />
+ <table name="Radiator Fan Stage 2 On (ECT, High Demand)" address="125c40" />
+ <table name="Radiator Fan Speed Stage 2 Off" address="125c4c" />
+ <table name="Radiator Fan Speed Stage 3 Off" address="125c54" />
  <table name="Fine Correction Temporary Retard Limit" address="118274" />
+ <table name="Radiator Fan High Ambient Temperature" address="125bd8" />
+ <table name="Radiator Fan High Ambient Temperature Off" address="125bd4" />
+ <table name="Rear O2 Feedback Minimum Target Lambda" address="10fd10" />
+ <table name="Rear O2 Feedback Maximum Target Lambda" address="10fd14" />
+ <table name="Knock Threshold Minimum (Band 1)" address="11836c" />
+ <table name="Knock Threshold Maximum (Band 1)" address="118370" />
+ <table name="Knock Threshold Minimum (Band 2)" address="1183a8" />
+ <table name="Knock Threshold Maximum (Band 2)" address="1183ac" />
+ <table name="Knock Filter Select (Band 1, Window 1, Low Speed)" address="117d46" />
+ <table name="Knock Filter Select (Band 1, Window 1, High Speed)" address="117d4e" />
+ <table name="Knock Filter Select (Band 1, Window 2, Low Speed)" address="117d47" />
+ <table name="Knock Filter Select (Band 1, Window 2, High Speed)" address="117d4f" />
+ <table name="Knock Filter Select (Band 1, Window 3, Low Speed)" address="117d48" />
+ <table name="Knock Filter Select (Band 1, Window 3, High Speed)" address="117d50" />
+ <table name="Knock Filter Select (Band 1, Window 4, Low Speed)" address="117d49" />
+ <table name="Knock Filter Select (Band 1, Window 4, High Speed)" address="117d51" />
+ <table name="Knock Filter Select (Band 2, Window 1, Low Speed)" address="117d56" />
+ <table name="Knock Filter Select (Band 2, Window 1, High Speed)" address="117d5e" />
+ <table name="Knock Filter Select (Band 2, Window 2, Low Speed)" address="117d57" />
+ <table name="Knock Filter Select (Band 2, Window 2, High Speed)" address="117d5f" />
+ <table name="Knock Filter Select (Band 2, Window 3, Low Speed)" address="117d58" />
+ <table name="Knock Filter Select (Band 2, Window 3, High Speed)" address="117d60" />
+ <table name="Knock Filter Select (Band 2, Window 4, Low Speed)" address="117d59" />
+ <table name="Knock Filter Select (Band 2, Window 4, High Speed)" address="117d61" />
+ <table name="Knock Filter Select Engine Speed Lower (Band 1)" address="1182fc" />
+ <table name="Knock Filter Select Engine Speed Upper (Band 1)" address="118300" />
+ <table name="Knock Filter Select Engine Speed Lower (Band 2)" address="118304" />
+ <table name="Knock Filter Select Engine Speed Upper (Band 2)" address="118308" />
+ <table name="Knock Noise Width Update Period (Low Load) (Band 1)" address="118348" />
+ <table name="Knock Noise Width Update Period Speed Change Scaling (Band 1)" address="11834c" />
+ <table name="Knock Noise Width Update Period Minimum (Band 1)" address="118350" />
+ <table name="Knock Noise Width Fold Back Gain (Band 1)" address="118368" />
+ <table name="Knock Background Update Period (Low Load) (Band 1)" address="118358" />
+ <table name="Knock Background Update Period Speed Change Scaling (Band 1)" address="118364" />
+ <table name="Knock Background Update Period Minimum (Band 1)" address="118360" />
+ <table name="Knock Background Update Period (Frozen) (Band 1)" address="11835c" />
+ <table name="Knock Background Minimum (Band 1)" address="118354" />
+ <table name="Knock Noise Width Sample Minimum (Band 1)" address="11837c" />
+ <table name="Knock Deviation Average Filter Rate (Band 1)" address="118380" />
+ <table name="Knock Noise Width Update Period (Low Load) (Band 2)" address="118384" />
+ <table name="Knock Noise Width Update Period Speed Change Scaling (Band 2)" address="118388" />
+ <table name="Knock Noise Width Update Period Minimum (Band 2)" address="11838c" />
+ <table name="Knock Noise Width Fold Back Gain (Band 2)" address="1183a4" />
+ <table name="Knock Background Update Period (Low Load) (Band 2)" address="118394" />
+ <table name="Knock Background Update Period Speed Change Scaling (Band 2)" address="1183a0" />
+ <table name="Knock Background Update Period Minimum (Band 2)" address="11839c" />
+ <table name="Knock Background Update Period (Frozen) (Band 2)" address="118398" />
+ <table name="Knock Background Minimum (Band 2)" address="118390" />
+ <table name="Knock Noise Width Sample Minimum (Band 2)" address="1183b8" />
+ <table name="Knock Deviation Average Filter Rate (Band 2)" address="1183bc" />
+ <table name="Radiator Fan Stage (Below Speed Stage 1)" address="125b31" />
+ <table name="Radiator Fan Stage (Speed Stage 1)" address="125b37" />
+ <table name="Radiator Fan Stage (Speed Stage 2)" address="125b3d" />
+ <table name="Radiator Fan Stage (Speed Stage 3)" address="125b43" />
+ <table name="Radiator Fan Stage (Below Speed Stage 1, High Ambient Temperature)" address="125b49" />
+ <table name="Radiator Fan Stage (Speed Stage 1, High Ambient Temperature)" address="125b4f" />
+ <table name="Radiator Fan Stage (Speed Stage 2, High Ambient Temperature)" address="125b55" />
+ <table name="Radiator Fan Stage (Speed Stage 3, High Ambient Temperature)" address="125b5b" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED" address="125188" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED (2)" address="125194" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="1251a0" />

@@ -410,11 +410,23 @@ Over 8000 RPM: used once the crank routine has read engine speed above 8000 rpm 
  <table name="After-Start High Load Enrichment Multiplier 2" address="d0390">
   <table name="Throttle Angle" address="d036c" />
  </table>
- <table name="Rear O2 P Gain (Counter) A" address="d043c">
+ <table name="Rear O2 Target Voltage (MAF) (Catalyst Monitor)" address="d03dc">
+  <table name="Mass Airflow" address="d03bc" />
+ </table>
+ <table name="Rear O2 Target Voltage Offset (Vehicle Speed)" address="d0404">
+  <table name="Vehicle Speed" address="d03e4" />
+ </table>
+ <table name="Rear O2 P Gain (Counter)" address="d043c">
   <table name="Rear O2 Counter" address="d040c" />
  </table>
- <table name="Rear O2 P Gain (MAF) A" address="d046c">
+ <table name="Rear O2 P Gain (MAF)" address="d046c">
   <table name="Mass Airflow" address="d0448" />
+ </table>
+ <table name="Rear O2 P Gain (Counter) (Catalyst Monitor)" address="d04a8">
+  <table name="Rear O2 Counter" address="d0478" />
+ </table>
+ <table name="Rear O2 P Gain (MAF) (Catalyst Monitor)" address="d04d8">
+  <table name="Mass Airflow" address="d04b4" />
  </table>
  <table name="CL to OL Transition with Delay (Accelerator)" address="d0524">
   <table name="Engine Speed" address="d04e4" />
@@ -595,52 +607,61 @@ Over 8000 RPM: used once the crank routine has read engine speed above 8000 rpm 
   <table name="Coolant Temperature" type="Y Axis" address="cfebc" elements="16" scaling="C float 704322" />
   <description>As the slow-term threshold, for the MP change per step.</description>
  </table>
+ <table name="CL Delay After Start" address="d1034">
+  <table name="Coolant Temperature at Start" address="cfefc" />
+ </table>
  <table name="CL Fueling Model Gain (Time Constant)" address="d107c">
   <table name="Time Constant" address="d1054" />
  </table>
  <table name="Exponential Lookup exp(-x)" address="d10c4">
   <table name="x" address="d1090" />
  </table>
- <table name="Rear O2 Step (MAF) A" address="d12a0">
+ <table name="Rear O2 Trim Bias (MAF)" address="d12a0">
   <table name="Mass Airflow" address="d127c" />
  </table>
- <table name="Rear O2 Step (MAF) B" address="d12d8">
+ <table name="Rear O2 Trim Bias (MAF) (Catalyst Monitor)" address="d12d8">
   <table name="Mass Airflow" address="d12b4" />
  </table>
- <table name="Rear O2 Trim Lower Limit (Counter) A" address="d131c">
+ <table name="Rear O2 P Term Lower Limit (Counter)" address="d131c">
   <table name="Rear O2 Counter" address="d12ec" />
  </table>
- <table name="Rear O2 Trim Upper Limit (Counter) A" address="d1364">
+ <table name="Rear O2 P Term Upper Limit (Counter)" address="d1364">
   <table name="Rear O2 Counter" address="d1334" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) A" address="d13a0">
+ <table name="Rear O2 Trim Lower Limit (MAF)" address="d13a0">
   <table name="Mass Airflow" address="d137c" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) A" address="d13d8">
+ <table name="Rear O2 Trim Upper Limit (MAF)" address="d13d8">
   <table name="Mass Airflow" address="d13b4" />
  </table>
- <table name="Rear O2 Trim Upper Limit (Counter) B" address="d1464">
+ <table name="Rear O2 P Term Lower Limit (Counter) (Catalyst Monitor)" address="d141c">
+  <table name="Rear O2 Counter" address="d13ec" />
+ </table>
+ <table name="Rear O2 P Term Upper Limit (Counter) (Catalyst Monitor)" address="d1464">
   <table name="Rear O2 Counter" address="d1434" />
  </table>
- <table name="Rear O2 I Step 1 (MAF) C" address="d1510">
+ <table name="Rear O2 Trim Lower Limit (MAF) (Catalyst Monitor)" address="d14a0">
+  <table name="Mass Airflow" address="d147c" />
+ </table>
+ <table name="Rear O2 Trim Lower Limit (MAF) (After Fuel Cut)" address="d1510">
   <table name="Mass Airflow" address="d14ec" />
  </table>
- <table name="Rear O2 Feedback Table 1 (MAF)" address="d1580">
+ <table name="Rear O2 Minimum Error Lean (MAF) (Catalyst Monitor)" address="d1580">
   <table name="Mass Airflow" address="d155c" />
  </table>
- <table name="Rear O2 Feedback Table 3 (MAF)" address="d15f0">
+ <table name="Rear O2 Minimum Error Lean (MAF)" address="d15f0">
   <table name="Mass Airflow" address="d15cc" />
  </table>
  <table name="Rear O2 Counter Start (ECT)" address="d163a">
-  <table name="Coolant Temperature" address="cfefc" />
+  <table name="Coolant Temperature at Start" address="cfefc" />
  </table>
- <table name="Rear O2 Learning Filter A" category="Fueling - Rear O2 Feedback" address="d1664" type="2D" level="4" scaling="coefficient uint16 2d00ad">
-  <table name="Learning Count" type="Y Axis" address="d165c" elements="2" scaling="count float d18694" />
-  <description>Filter of the learned trim while learning lean.</description>
+ <table name="Rear O2 Learning Filter (Rich)" category="Fueling - Rear O2 Feedback" address="d1664" type="2D" level="2" scaling="coefficient uint16 2d00ad">
+  <table name="Mass Airflow" type="Y Axis" address="d165c" elements="2" scaling="g/s float b8a1ab" />
+  <description>How fast the average rear O2 trim that learning works from follows the trim while the rear sensor reads rich, by mass airflow. Higher is faster.</description>
  </table>
- <table name="Rear O2 Learning Filter B" category="Fueling - Rear O2 Feedback" address="d1670" type="2D" level="4" scaling="coefficient uint16 2d00ad">
-  <table name="Learning Count" type="Y Axis" address="d1668" elements="2" scaling="count float d18694" />
-  <description>Filter of the learned trim while learning rich.</description>
+ <table name="Rear O2 Learning Filter (Lean)" category="Fueling - Rear O2 Feedback" address="d1670" type="2D" level="2" scaling="coefficient uint16 2d00ad">
+  <table name="Mass Airflow" type="Y Axis" address="d1668" elements="2" scaling="g/s float b8a1ab" />
+  <description>How fast the average rear O2 trim that learning works from follows the trim while the rear sensor reads lean, by mass airflow. Higher is faster.</description>
  </table>
  <table name="CL to OL Transition with Delay (Base Pulse Width)" address="d16b4">
   <table name="Engine Speed" address="d1674" />
@@ -890,6 +911,14 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Fuel Cut Cylinder Step Delay Gear 2" address="d4fec">
   <table name="Cylinders Cut" address="d4fc4" />
   <table name="RPM Band" address="d4fd4" />
+ </table>
+ <table name="Rear O2 Learning Lower Threshold" address="d5134">
+  <table name="Engine Load" address="d5124" />
+  <table name="Engine Speed" address="d512c" />
+ </table>
+ <table name="Rear O2 Learning Upper Threshold" address="d5154">
+  <table name="Engine Load" address="d5144" />
+  <table name="Engine Speed" address="d514c" />
  </table>
  <table name="EGR Target Multiplier (ECT)" address="d5284">
   <table name="Coolant Temperature" address="d5244" />
@@ -1902,11 +1931,23 @@ The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresi
  <table name="Transient Fuel After-Start Multiplier Adder Initial (ECT) (Restart)" address="d0fd4">
   <table name="Coolant Temperature" address="cfefc" />
  </table>
- <table name="Rear O2 I Step 2 (MAF) B" address="d14d8">
+ <table name="Rear O2 Feedback Enable Delay (ECT)" address="d123c">
+  <table name="Coolant Temperature at Start" address="cfefc" />
+ </table>
+ <table name="Rear O2 Feedback Enable Delay (ECT) (Stop-Start Restart)" address="d125c">
+  <table name="Coolant Temperature at Start" address="cfefc" />
+ </table>
+ <table name="Rear O2 Trim Upper Limit (MAF) (Catalyst Monitor)" address="d14d8">
   <table name="Mass Airflow" address="d14b4" />
  </table>
- <table name="Rear O2 Feedback Table 2 (MAF)" address="d15b8">
+ <table name="Rear O2 Trim Upper Limit (MAF) (After Fuel Cut)" address="d1548">
+  <table name="Mass Airflow" address="d1524" />
+ </table>
+ <table name="Rear O2 Minimum Error Rich (MAF) (Catalyst Monitor)" address="d15b8">
   <table name="Mass Airflow" address="d1594" />
+ </table>
+ <table name="Rear O2 Minimum Error Rich (MAF)" address="d1628">
+  <table name="Mass Airflow" address="d1604" />
  </table>
  <table name="Tip-in Enrichment Compensation (ECT) (In Gear, Throttle Open)" address="d1d30">
   <table name="Coolant Temperature" address="cfebc" />
@@ -2245,6 +2286,31 @@ The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresi
  <table name="Rough Correction Minimum KC Advance Map Value" address="d6208" />
  <table name="Advance Multiplier (Initial)" address="d620c" />
  <table name="Advance Multiplier Step Value" address="d6210" />
+ <table name="Radiator Fan Stage 1 Off (ECT, High Demand)" address="ddf38" />
+ <table name="Radiator Fan Stage 1 On (ECT, High Demand)" address="ddf3c" />
+ <table name="Radiator Fan Stage 2 Off (ECT, High Demand)" address="ddf40" />
+ <table name="Radiator Fan Stage 2 On (ECT, High Demand)" address="ddf44" />
+ <table name="Radiator Fan Stage 1 Off (ECT)" address="ddf48" />
+ <table name="Radiator Fan Stage 1 On (ECT)" address="ddf4c" />
+ <table name="Radiator Fan Stage 2 Off (ECT)" address="ddf50" />
+ <table name="Radiator Fan Stage 2 On (ECT)" address="ddf54" />
+ <table name="Radiator Fan Speed Stage 1 Off" address="ddf58" />
+ <table name="Radiator Fan Speed Stage 1 On" address="ddf5c" />
+ <table name="Radiator Fan Speed Stage 2 Off" address="ddf60" />
+ <table name="Radiator Fan Speed Stage 2 On" address="ddf64" />
+ <table name="Radiator Fan Speed Stage 3 Off" address="ddf68" />
+ <table name="Radiator Fan Speed Stage 3 On" address="ddf6c" />
+ <table name="Radiator Fan High Demand Low Vehicle Speed" address="ddf70" />
+ <table name="Radiator Fan High Demand Low Vehicle Speed Off" address="ddf74" />
+ <table name="Radiator Fan High Demand High Vehicle Speed Off" address="ddf78" />
+ <table name="Radiator Fan High Demand Engine Speed" address="ddf88" />
+ <table name="Radiator Fan High Demand Engine Load Off" address="ddf94" />
+ <table name="Radiator Fan High Demand Sustained Engine Load" address="ddf98" />
+ <table name="Rear O2 Target Voltage" address="cfab0" />
+ <table name="Rear O2 Target Voltage Offset Speed (Off)" address="cfabc" />
+ <table name="Rear O2 Target Voltage Offset Speed (On)" address="cfac0" />
+ <table name="Rear O2 Feedback Minimum Target Lambda" address="cfa74" />
+ <table name="Rear O2 Feedback Maximum Target Lambda" address="cfa78" />
  <table name="Stationary Rev Limit Speed A Reset" address="cfe68" />
  <table name="Stationary Rev Limit Speed B" address="cfe6c" />
  <table name="Stationary Rev Limit Speed B Reset" address="cfe70" />
@@ -2252,6 +2318,21 @@ The VDC flag is a status bit the VDC unit sends on CAN, held through a hysteresi
  <table name="Stationary Rev Limit Speed C Reset" address="cfe78" />
  <table name="Stationary Rev Limit Speed D" address="cfe7c" />
  <table name="Stationary Rev Limit Cut Resume" address="cfe84" />
+ <table name="Radiator Fan High Demand High Vehicle Speed" address="ddf7c" />
+ <table name="Radiator Fan High Demand Ambient Temperature" address="ddf84" />
+ <table name="Radiator Fan High Demand Ambient Temperature Off" address="ddf80" />
+ <table name="Radiator Fan High Demand Engine Speed Off" address="ddf8c" />
+ <table name="Radiator Fan High Demand Engine Load" address="ddf90" />
+ <table name="Radiator Fan High Demand Intake Temperature" address="ddfa0" />
+ <table name="Radiator Fan High Demand Intake Temperature Off" address="ddf9c" />
+ <table name="Radiator Fan Stage (Below Speed Stage 1)" address="dde35" />
+ <table name="Radiator Fan Stage (Speed Stage 1)" address="dde3b" />
+ <table name="Radiator Fan Stage (Speed Stage 2)" address="dde41" />
+ <table name="Radiator Fan Stage (Speed Stage 3)" address="dde47" />
+ <table name="Radiator Fan Stage (Below Speed Stage 1, High Ambient Temperature)" address="dde4d" />
+ <table name="Radiator Fan Stage (Speed Stage 1, High Ambient Temperature)" address="dde53" />
+ <table name="Radiator Fan Stage (Speed Stage 2, High Ambient Temperature)" address="dde59" />
+ <table name="Radiator Fan Stage (Speed Stage 3, High Ambient Temperature)" address="dde5f" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="a5528" />
  <table name="(P0336) CRANKSHAFT POS. SENSOR A RANGE/PERF" address="a5529" />
  <table name="(P0604) CONTROL MODULE RAM ERROR" address="a552a" />

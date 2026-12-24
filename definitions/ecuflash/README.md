@@ -18,10 +18,10 @@ file by the ID inside your ROM, and the ROM file pulls in its base.
 | Folder | ROMs | Use with | Checksum on save |
 |---|---|---|---|
 | `SH7058/` | 2011–2016 Impreza, XV / Crosstrek, Forester (EP5…) | EcuFlash or FastECU | EcuFlash and FastECU correct it |
-| `BRZ_SH72531/` | 2013–2020 BRZ (ZA1…) | EcuFlash or FastECU | EcuFlash and FastECU (0.1.0-beta.9 or later) correct it |
-| `SH72531/` | 2013–2020 Impreza, XV / Crosstrek, Forester, Legacy, Outback (EA1…, EB4…, EM2…) | FastECU only | not corrected: use the checksum tool |
-| `MPC574xR/` | 2017–2021 Impreza, XV / Crosstrek, Forester, Legacy (EH3…, XH3…, XS1…, XE1…, XHV…) | FastECU only | not corrected: use the checksum tool |
-| `BRZ_GR86_MPC574xR/` | 2022+ BRZ and GR86 (ZF2…, XF2…, ZSUB…) | FastECU only | not corrected: use the checksum tool |
+| `BRZ_SH72531/` | 2013–2020 BRZ (ZA1…) | EcuFlash or FastECU | EcuFlash and FastECU correct it |
+| `SH72531/` | 2013–2020 Impreza, XV / Crosstrek, Forester, Legacy, Outback (EA1…, EB4…, EM2…) | FastECU only | FastECU corrects it |
+| `MPC574xR/` | 2017–2021 Impreza, XV / Crosstrek, Forester, Legacy (EH3…, XH3…, XS1…, XE1…, XHV…) | FastECU only | FastECU corrects it on the 4 MB ROMs (XE1…, XHV…); the 1.5 MB ones (EH3…, XH3…, XS1…) need the checksum tool |
+| `BRZ_GR86_MPC574xR/` | 2022+ BRZ and GR86 (ZF2…, XF2…, ZSUB…) | FastECU only | FastECU corrects it |
 
 **Install (EcuFlash, SH7058 and 2013–2020 BRZ ROMs):** from the set you chose, copy the whole `SH7058` or `BRZ_SH72531`
 folder into a folder under your EcuFlash metadata folder (for example `rommetadata\subaru\H4NA\`), then restart EcuFlash.
@@ -37,11 +37,12 @@ Without the base file, the ROM files don't load. To switch sets later, delete th
   and **Advanced** add more, and **Developer** shows everything, including the debug-level tables. Tables above your level
   are greyed out. FastECU has no user levels.
 - **DTCs:** one table per code (enabled or disabled).
-- **Checksum:** where the table above says it isn't corrected, FastECU says it has no checksum protocol for the ROM and
-  asks whether to save without correcting it: say yes, then run
-  [`tools/checksum.py`](../../tools/README.md#checksum) `fix`. Either way, run `verify` on the file you're about to flash.
-- **Reading and flashing in FastECU:** the `SH7058` and `BRZ_SH72531` files select FastECU's protocol themselves. For the
-  others, choose it yourself: [Reading your ECU](../../README.md#reading-your-ecu) lists the protocol for each ECU.
+- **Checksum:** use FastECU 0.1.0-beta.9 or later: older releases correct only one of the SH72531's two checksum tables. On
+  the 1.5 MB MPC574xR ROMs FastECU says the ROM size doesn't match its checksum protocol and asks whether to save without
+  correcting it: say yes, then run [`tools/checksum.py`](../../tools/README.md#checksum) `fix`. Either way, run `verify` on
+  the file you're about to flash.
+- **Flash method:** each ROM's file names the protocol for its ECU, so FastECU selects it when you open the ROM. EcuFlash
+  shows that name under ROM Info; on the `SH72531` files it is FastECU's and means nothing to EcuFlash.
 
 EcuFlash can't read or flash the other SH72531 ECUs or the MPC574xR ECUs, and it can't open the MPC574xR ROMs at all: it
 only opens a ROM through one of its built-in memory models, and none is the size of these images.

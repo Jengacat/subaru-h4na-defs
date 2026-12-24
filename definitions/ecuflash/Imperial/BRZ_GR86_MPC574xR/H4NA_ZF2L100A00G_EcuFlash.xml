@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- H4NA EcuFlash definition (ZF2L100A00G, includes H4NA_ZF2_BASE), my own work from the ECU code: https://github.com/Jengacat/subaru-h4na-defs
      Generated from the RomRaider definition (imperial units). Do not edit by hand.
-     memmodel (none), flashmethod (none), checksum module (none): EcuFlash has no memory model of 1552 KB or 3984 KB and can't open these images; these files keep Generic2048K / Generic4096K and are for FastECU, which doesn't use the definition's memory model. -->
+     memmodel (none), flashmethod sub_ecu_denso_1n83m_1_5m_can / sub_ecu_denso_1n83m_4m_can, checksum module (none): EcuFlash has no memory model of 1552 KB or 3984 KB and can't open these images; these files keep Generic2048K / Generic4096K and are for FastECU, which doesn't use the definition's memory model. The flash method is FastECU's protocol for the ROM's size. -->
 <rom>
  <romid>
   <xmlid>ZF2L100A00G</xmlid>
@@ -15,7 +15,7 @@
   <submodel />
   <transmission />
   <memmodel>Generic4096K</memmodel>
-  <flashmethod />
+  <flashmethod>sub_ecu_denso_1n83m_4m_can</flashmethod>
   <checksummodule />
  </romid>
  <include>H4NA_ZF2_BASE</include>
@@ -67,12 +67,78 @@
  <table name="Fuel Cut Cylinder Restore Delay (AT, Cruise Active)" address="2a83f0">
   <table name="Cylinders Restored" address="2a8eb0" />
  </table>
+ <table name="Accelerator Limit Factor (RPM)" address="2af1ec">
+  <table name="Engine Speed" address="2aeae4" />
+ </table>
+ <table name="Accelerator Limit Factor (RPM) (VDC Flag)" address="2af1ee">
+  <table name="Engine Speed" address="2aeaec" />
+ </table>
+ <table name="Accelerator Limit Factor (Vehicle Speed)" address="2af1f0">
+  <table name="Vehicle Speed" address="2aeaf4" />
+ </table>
+ <table name="Accelerator Limit Factor (Vehicle Speed) (VDC Flag)" address="2af1f4">
+  <table name="Vehicle Speed" address="2aeb04" />
+ </table>
+ <table name="Front A/F Sensor Correction (Atm. Pressure)" address="2aeb2c">
+  <table name="Atmospheric Pressure" address="2af384" />
+ </table>
  <table name="Just Started Intake Air Threshold" address="2af47c">
   <table name="Start Coolant Temperature" address="2af43c" />
+ </table>
+ <table name="Front Oxygen Sensor Scaling" address="2af734">
+  <table name="Front Oxygen Sensor Current" address="2af6f4" />
  </table>
  <table name="Volumetric Efficiency (Intake Cam -15, Exhaust Cam 0)" address="2b0c74">
   <table name="Manifold Pressure" address="2aff74" />
   <table name="Engine Speed" address="2b03bc" />
+ </table>
+ <table name="Purge Ratio Maximum Multiplier (RPM)" category="Evaporative Emissions" address="2b4148" type="2D" level="1" scaling="multiplier uint8 f314e9">
+  <table name="Engine Speed" type="Y Axis" address="2b3edc" elements="10" scaling="rpm float ce021b" />
+  <description>Scales the maximum purge ratio when enabled.</description>
+ </table>
+ <table name="Purge Ratio Maximum Multiplier (Throttle)" category="Evaporative Emissions" address="2b4154" type="2D" level="1" scaling="multiplier uint8 f314e9">
+  <table name="Throttle Angle" type="Y Axis" address="2b3f04" elements="10" scaling="deg float feffa0" />
+  <description>Scales the maximum purge ratio when enabled.</description>
+ </table>
+ <table name="Purge Airflow Filter (Load Change)" category="Evaporative Emissions" address="2b4160" type="2D" level="1" scaling="coefficient uint16 2d00ad">
+  <table name="Engine Load Change" type="Y Axis" address="2b4010" elements="7" scaling="g/rev float 94a01e" />
+  <description>Filter of the airflow used for the purge flow.</description>
+ </table>
+ <table name="Purge Ratio Step Up (Fuel Correction Below 0.95)" address="2b3e78">
+  <table name="Purge Vapour Concentration" address="2b3da4" />
+ </table>
+ <table name="Purge Ratio Step Up (Fuel Correction Normal)" address="2b3e7c">
+  <table name="Purge Vapour Concentration" address="2b3dac" />
+ </table>
+ <table name="Purge Ratio Step Down (Fuel Correction Above 1.3)" address="2b3e80">
+  <table name="Purge Vapour Concentration" address="2b3db4" />
+ </table>
+ <table name="Purge Ratio Step Down (Fuel Correction Below 0.8)" address="2b3e84">
+  <table name="Purge Vapour Concentration" address="2b3dbc" />
+ </table>
+ <table name="Purge Flow Maximum (Vacuum)" address="2b4038">
+  <table name="Manifold Vacuum" address="2b3f74" />
+ </table>
+ <table name="Purge Ratio Maximum Idle (Atm. Pressure) (A/C On)" category="Evaporative Emissions" address="2b3dc4" type="2D" level="1" scaling="ratio uint16 76bcd4">
+  <table name="Atmospheric Pressure" type="Y Axis" address="2b3fac" elements="4" scaling="psia float d250a8" />
+  <description>Highest purge ratio at idle with the A/C compressor on.</description>
+ </table>
+ <table name="Purge Ratio Maximum Idle (Atm. Pressure)" category="Evaporative Emissions" address="2b3dcc" type="2D" level="1" scaling="ratio uint16 76bcd4">
+  <table name="Atmospheric Pressure" type="Y Axis" address="2b3fbc" elements="4" scaling="psia float d250a8" />
+  <description>Highest purge ratio at idle.</description>
+ </table>
+ <table name="Purge Ratio Maximum (Atm. Pressure)" category="Evaporative Emissions" address="2b3dd4" type="2D" level="1" scaling="ratio uint16 76bcd4">
+  <table name="Atmospheric Pressure" type="Y Axis" address="2b3fcc" elements="4" scaling="psia float d250a8" />
+  <description>Highest purge ratio off idle.</description>
+ </table>
+ <table name="Airflow Adder" address="2b419c">
+  <table name="Manifold Vacuum" address="2b40a8" />
+  <table name="Purge Valve Duty" address="2b40c4" />
+ </table>
+ <table name="Purge Valve Duty (Vacuum x Flow)" category="Evaporative Emissions" address="2b41e4" type="3D" level="1" scaling="ratio uint16 7c6245">
+  <table name="Manifold Vacuum" type="X Axis" address="2b40d8" elements="13" scaling="psi float 010128" />
+  <table name="Target Purge Flow" type="Y Axis" address="2b410c" elements="15" scaling="raw float 81064a" />
+  <description>Valve duty for a purge flow (1 = fully open).</description>
  </table>
  <table name="Tip-In Torque Ramp Rate Factor (Pedal, Below Transition, Monitor)" address="2f87f0">
   <table name="Accelerator Pedal Angle" address="2f87dc" />
@@ -141,11 +207,60 @@
   <table name="Engine Speed" address="2f8728" />
   <table name="Gear" address="2f8750" />
  </table>
+ <table name="After-Start Enrichment Ratio Term Decay Interval (ECT)" address="2bcbe8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="After-Start Enrichment Ratio Term Decay Factor (ECT)" address="2bcbf8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="CL Fueling Model Time Constant Multiplier (ECT)" address="2bcc78">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="CL Fueling Model Gain Multiplier (ECT)" address="2bcc88">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="CL Fueling Model Gain Warm Multiplier (ECT)" address="2bcc98">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="CL Fueling Model Gain Warm Multiplier (After-Start)" category="Fueling - Closed Loop Model" address="2bff44" type="2D" level="1" scaling="multiplier uint8 f314e9">
+  <table name="After-Start Counter x8" type="Y Axis" address="2bcca8" elements="12" scaling="count float 1f3908" />
+  <description>Scales the warm gain by time since start (all 1.0 in stock).</description>
+ </table>
+ <table name="CL Fueling Model Gain Warm Multiplier (RPM)" category="Fueling - Closed Loop Model" address="2bc87c" type="2D" level="1" scaling="multiplier uint8 f314e9">
+  <table name="Engine Speed" type="Y Axis" address="2bff50" elements="7" scaling="rpm float ce021b" />
+  <description>Scales the warm gain by engine speed (all 1.0 in stock).</description>
+ </table>
+ <table name="A/F Correction Maximum" category="Fueling - Closed Loop" address="2c2200" type="2D" level="2" scaling="multiplier uint8 f314e9">
+  <table name="A/F Sensor Impedance" type="Y Axis" address="2bff6c" elements="9" scaling="raw float 81064a" />
+  <description>Highest closed loop fuel correction, by front sensor impedance (high impedance = not yet warm).</description>
+ </table>
+ <table name="A/F Correction Minimum" category="Fueling - Closed Loop" address="2c220c" type="2D" level="2" scaling="multiplier uint8 f314e9">
+  <table name="A/F Sensor Impedance" type="Y Axis" address="2bff90" elements="9" scaling="raw float 81064a" />
+  <description>Lowest closed loop fuel correction, by front sensor impedance.</description>
+ </table>
+ <table name="Rear O2 Target Voltage Offset (Vehicle Speed)" category="Fueling - Rear O2 Feedback" address="2bb968" type="2D" level="1" scaling="V uint8 b46442">
+  <table name="Vehicle Speed" type="Y Axis" address="2bcd80" elements="8" scaling="mph float abf179" />
+  <description>Added to the 0.7 V rear O2 target, off idle and above 10-30 km/h.</description>
+ </table>
+ <table name="Rear O2 P Gain (Counter)" category="Fueling - Rear O2 Feedback" address="2c0118" type="2D" level="2" scaling="multiplier uint8 f314e9">
+  <table name="Rear O2 Counter" type="Y Axis" address="2bcda0" elements="12" scaling="count float 1f3908" />
+  <description>Gain of the proportional rear O2 correction, by the airflow summed since start.</description>
+ </table>
+ <table name="Rear O2 P Gain (MAF)" address="2c2278">
+  <table name="Mass Airflow" address="2c0124" />
+ </table>
  <table name="DI Injection Timing (High Torque Request)" address="2c1be8">
   <table name="Engine Speed" address="2c2318" />
  </table>
  <table name="DI Injection Timing (High Torque Request, Load Window)" address="2c1bfc">
   <table name="Engine Speed" address="2c2360" />
+ </table>
+ <table name="Fuel Cut Return Added Fuel Multiplier (Atmospheric Pressure)" address="2bc634">
+  <table name="Atmospheric Pressure" address="2bcde0" />
+ </table>
+ <table name="Fuel Cut Return Added Fuel Decay" category="Fueling - Transient Compensation" address="2c0184" type="2D" level="3" scaling="multiplier uint8 f314e9">
+  <table name="Injections Since Fuel Cut" type="Y Axis" address="2bcdf0" elements="12" scaling="count float d18694" />
+  <description>Multiplier by the number of injections since the cylinder returned.</description>
  </table>
  <table name="Port Injection Ratio (High Torque Request)" address="2c2294">
   <table name="Engine Speed" address="2c23a8" />
@@ -195,6 +310,89 @@
  <table name="Cranking Fuel Switch Count" address="2bd238">
   <table name="Coolant Temperature" address="2bc890" />
  </table>
+ <table name="After-Start Enrichment Step Term Initial 1 (ECT) (First Start)" address="2bd2c8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="After-Start Enrichment Step Term Initial 2 (ECT) (First Start)" address="2bd2e8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="After-Start Enrichment Step Term Decay Start (ECT)" address="2bd308">
+  <table name="Start Coolant Temperature" address="2bc8d0" />
+ </table>
+ <table name="After-Start Enrichment Step Term Decay 1 (ECT)" address="2bd328">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="After-Start Enrichment Step Term Decay 2 (ECT)" address="2bd348">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="Tip-In Fuel Base Gain (Fast Film)" address="2bc7e4">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Tip-Out Fuel Base Gain (Fast Film)" address="2bc7ec">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Tip-In Fuel Base Gain (Slow Film)" address="2bc7f4">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Tip-Out Fuel Base Gain (Slow Film)" address="2bc7fc">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Transient Fuel Pressure Step Dead Band" category="Fueling - Transient Compensation" address="2bd388" type="2D" level="2" scaling="psi uint16 021fee">
+  <table name="Engine Speed" type="Y Axis" address="2bd368" elements="8" scaling="rpm float ce021b" />
+  <description>Pressure changes inside this band give no transient fuel.</description>
+ </table>
+ <table name="Transient Fuel Fast Filter Rate (Rising)" address="2bc804">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Transient Fuel Fast Filter Rate (Falling)" address="2bc80c">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Transient Fuel Slow Filter Rate (Rising)" address="2bc814">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Transient Fuel Slow Filter Rate (Falling)" address="2bc81c">
+  <table name="Port Injection Ratio" address="2bfee4" />
+ </table>
+ <table name="Transient Fuel Fast Dead Band Upper" category="Fueling - Transient Compensation" address="2bd3b8" type="2D" level="2" scaling="psia uint16 ebbbf6">
+  <table name="Engine Speed" type="Y Axis" address="2bd398" elements="8" scaling="rpm float ce021b" />
+  <description>Pressure changes inside this band give no transient fuel.</description>
+ </table>
+ <table name="Transient Fuel Fast Dead Band Lower" category="Fueling - Transient Compensation" address="2bd3e8" type="2D" level="2" scaling="psia uint16 ebbbf6">
+  <table name="Engine Speed" type="Y Axis" address="2bd3c8" elements="8" scaling="rpm float ce021b" />
+  <description>Pressure changes inside this band give no transient fuel.</description>
+ </table>
+ <table name="Transient Fuel Slow Dead Band Upper" category="Fueling - Transient Compensation" address="2bd418" type="2D" level="2" scaling="psia uint16 ebbbf6">
+  <table name="Engine Speed" type="Y Axis" address="2bd3f8" elements="8" scaling="rpm float ce021b" />
+  <description>Pressure changes inside this band give no transient fuel.</description>
+ </table>
+ <table name="Transient Fuel Slow Dead Band Lower" category="Fueling - Transient Compensation" address="2bd448" type="2D" level="2" scaling="psia uint16 ebbbf6">
+  <table name="Engine Speed" type="Y Axis" address="2bd428" elements="8" scaling="rpm float ce021b" />
+  <description>Pressure changes inside this band give no transient fuel.</description>
+ </table>
+ <table name="Transient Fuel After-Start Hold Time" address="2bd458">
+  <table name="Start Coolant Temperature" address="2bc8d0" />
+ </table>
+ <table name="Transient Fuel Early Enable Threshold (Fast Film)" address="2bd4b8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="Transient Fuel Early Enable Threshold (Pressure Step)" address="2bd4d8">
+  <table name="Coolant Temperature" address="2bc890" />
+ </table>
+ <table name="CL Fueling Model Gain (Time Constant)" address="2c020c">
+  <table name="Time Constant" address="2bd4f8" />
+ </table>
+ <table name="A/F Learning Minimum Engine Load" address="2bd5b0">
+  <table name="Engine Speed" address="2bc990" />
+ </table>
+ <table name="A/F Learning Step" address="2c1d30">
+  <table name="Trim Error" address="2c0290" />
+ </table>
+ <table name="CL to OL Transition with Delay (Engine Load)" address="2bc674">
+  <table name="Engine Speed" address="2bba30" />
+ </table>
+ <table name="CL to OL Delay" address="2bc67c">
+  <table name="Atmospheric Pressure" address="2bba40" />
+ </table>
  <table name="Fuel Cut Resume Speed Maximum" address="2bda78">
   <table name="Coolant Temperature" address="2bc890" />
  </table>
@@ -219,6 +417,42 @@
  </table>
  <table name="Fuel Cut Cylinder Restore Delay (AT)" address="2bba68">
   <table name="Cylinders Restored" address="2bdb88" />
+ </table>
+ <table name="Rear O2 Trim Bias (MAF)" address="2c1dec">
+  <table name="Mass Airflow" address="2c0404" />
+ </table>
+ <table name="Rear O2 P Term Lower Limit (Counter)" category="Fueling - Rear O2 Feedback" address="2bdbe8" type="2D" level="2" scaling="lambda uint16 77246b">
+  <table name="Rear O2 Counter" type="Y Axis" address="2bdbb8" elements="12" scaling="count float 1f3908" />
+  <description>Lowest proportional part of the rear O2 trim, by the airflow summed since start. Not the limit of the whole trim.</description>
+ </table>
+ <table name="Rear O2 P Term Upper Limit (Counter)" category="Fueling - Rear O2 Feedback" address="2bdc30" type="2D" level="2" scaling="lambda uint16 77246b">
+  <table name="Rear O2 Counter" type="Y Axis" address="2bdc00" elements="12" scaling="count float 1f3908" />
+  <description>Highest proportional part of the rear O2 trim, by the airflow summed since start. Not the limit of the whole trim.</description>
+ </table>
+ <table name="Rear O2 Trim Lower Limit (MAF)" address="2c1e00">
+  <table name="Mass Airflow" address="2c0428" />
+ </table>
+ <table name="Rear O2 Trim Upper Limit (MAF)" address="2c1e14">
+  <table name="Mass Airflow" address="2c044c" />
+ </table>
+ <table name="Rear O2 Trim Lower Limit (MAF) (After Fuel Cut)" category="Fueling - Rear O2 Feedback" address="2c1e28" type="2D" level="2" scaling="lambda uint16 c5c6de">
+  <table name="Mass Airflow" type="Y Axis" address="2c0470" elements="9" scaling="g/s float b8a1ab" />
+  <description>How far the whole rear O2 trim may go negative (richer target), by mass airflow. Entered as a positive number. Used while the catalyst is being restored after a fuel cut.</description>
+ </table>
+ <table name="Rear O2 Trim Upper Limit (MAF) (After Fuel Cut)" category="Fueling - Rear O2 Feedback" address="2c1e3c" type="2D" level="2" scaling="lambda uint16 c5c6de">
+  <table name="Mass Airflow" type="Y Axis" address="2c0494" elements="9" scaling="g/s float b8a1ab" />
+  <description>How far the whole rear O2 trim may go positive (leaner target), by mass airflow. Used while the catalyst is being restored after a fuel cut.</description>
+ </table>
+ <table name="Rear O2 Minimum Error Lean (MAF)" category="Fueling - Rear O2 Feedback" address="2c1e50" type="2D" level="2" scaling="V uint16 be102f">
+  <table name="Mass Airflow" type="Y Axis" address="2c04b8" elements="9" scaling="g/s float b8a1ab" />
+  <description>Smallest lean error the rear O2 trim works with: a smaller one is raised to this. Zero has no effect.</description>
+ </table>
+ <table name="Rear O2 Minimum Error Rich (MAF)" category="Fueling - Rear O2 Feedback" address="2c1e64" type="2D" level="2" scaling="V uint16 be102f">
+  <table name="Mass Airflow" type="Y Axis" address="2c04dc" elements="9" scaling="g/s float b8a1ab" />
+  <description>Smallest rich error the rear O2 trim works with: a smaller one is raised to this. Entered as a negative number. Zero has no effect.</description>
+ </table>
+ <table name="Rear O2 Counter Start (ECT)" address="2bdc48">
+  <table name="Start Coolant Temperature" address="2bc8d0" />
  </table>
  <table name="DI Injector Scaling (Low Rail Pressure)" address="2bba78">
   <table name="Fuel Rail Pressure" address="2bdc68" />
@@ -261,11 +495,32 @@
  <table name="Catalyst Warm-Up Fuel Phase 1 Duration" address="2c0738">
   <table name="Coolant Temperature" address="2bde70" />
  </table>
+ <table name="Port Film Fuel Start Delay" category="Fueling - Transient Compensation" address="2c1f30" type="2D" level="3" scaling="runs uint16 35001a">
+  <table name="Start Coolant Temperature" type="Y Axis" address="2c0770" elements="15" scaling="F float 1503f6" />
+  <description>Time after start before the port share change correction is allowed.</description>
+ </table>
+ <table name="Port Injector Pulse Multiplier (Manifold Pressure)" address="2bdf40">
+  <table name="Manifold Pressure (Relative)" address="2bdf20" />
+ </table>
+ <table name="Closed Loop Minimum Manifold Pressure" category="Fueling - Closed Loop" address="2bdfd0" type="2D" level="2" scaling="psia float 5430fb">
+  <table name="Engine Speed" type="Y Axis" address="2bdf90" elements="16" scaling="rpm float ce021b" />
+  <description>Closed loop is not allowed below this manifold pressure (10 mmHg hysteresis).</description>
+ </table>
+ <table name="Open Loop Enrichment Exit Ramp" category="Fueling - Open Loop" address="2c07e0" type="2D" level="3" scaling="lambda per step float efe1f8">
+  <table name="Engine Speed" type="Y Axis" address="2c07ac" elements="13" scaling="rpm float ce021b" />
+  <description>Rate at which the target lambda returns after open loop enrichment ends.</description>
+ </table>
  <table name="Fuel Cut Hold (Hot Catalyst) Minimum Road Load" address="2be0a8">
   <table name="Gear" address="2be090" />
  </table>
+ <table name="Direct Injector Minimum Pulse Width" address="2be0d8">
+  <table name="Fuel Rail Pressure" address="2be0c0" />
+ </table>
  <table name="DI Fuel Mass Limit" address="2be160">
   <table name="Engine Speed" address="2be130" />
+ </table>
+ <table name="Direct Injection Minimum Quantity" address="2be1a8">
+  <table name="Fuel Rail Pressure" address="2be190" />
  </table>
  <table name="Catalyst Warm-Up Fuel Multiplier (Phase 1, Neutral)" address="2be238">
   <table name="Coolant Temperature" address="2be200" />
@@ -303,12 +558,96 @@
  <table name="Catalyst Warm-Up Fuel Multiplier Decay (AT Stationary Change)" address="2be708">
   <table name="Coolant Temperature" address="2be6d0" />
  </table>
+ <table name="Port Film Step Fuel (Port Share Rising)" address="2c09f8">
+  <table name="Port Ratio Change" address="2c09cc" />
+ </table>
+ <table name="Port Film Step Fuel (Port Share Falling)" address="2c0a50">
+  <table name="Port Ratio Change" address="2c0a24" />
+ </table>
+ <table name="Port Film Step Fuel Port Ratio Multiplier (Port Share Rising)" address="2c0aa8">
+  <table name="Port Injection Ratio" address="2c0a7c" />
+ </table>
+ <table name="Port Film Step Fuel Port Ratio Multiplier (Port Share Falling)" address="2c0b00">
+  <table name="Port Injection Ratio" address="2c0ad4" />
+ </table>
+ <table name="Port Film Lag Fuel Gain (Port Share Rising)" address="2c0b58">
+  <table name="Port Injection Ratio" address="2c0b2c" />
+ </table>
+ <table name="Port Film Lag Fuel Gain (Port Share Falling)" address="2c0bb0">
+  <table name="Port Injection Ratio" address="2c0b84" />
+ </table>
+ <table name="Port Film Step Fuel Coolant Multiplier (Port Share Rising)" address="2c0c18">
+  <table name="Coolant Temperature" address="2c0bdc" />
+ </table>
+ <table name="Port Film Step Fuel Engine Speed Multiplier (Port Share Rising)" address="2c0c90">
+  <table name="Engine Speed" address="2c0c54" />
+ </table>
+ <table name="Port Film Step Fuel Manifold Pressure Multiplier (Port Share Rising)" address="2be760">
+  <table name="Manifold Pressure" address="2be740" />
+ </table>
+ <table name="Port Film Lag Fuel Coolant Multiplier (Port Share Rising)" address="2c0d08">
+  <table name="Coolant Temperature" address="2c0ccc" />
+ </table>
+ <table name="Port Film Lag Fuel Engine Speed Multiplier (Port Share Rising)" address="2c0d80">
+  <table name="Engine Speed" address="2c0d44" />
+ </table>
+ <table name="Port Film Lag Fuel Manifold Pressure Multiplier (Port Share Rising)" address="2be7a0">
+  <table name="Manifold Pressure" address="2be780" />
+ </table>
+ <table name="Port Film Step Fuel Coolant Multiplier (Port Share Falling)" address="2c0df8">
+  <table name="Coolant Temperature" address="2c0dbc" />
+ </table>
+ <table name="Port Film Step Fuel Engine Speed Multiplier (Port Share Falling)" address="2c0e70">
+  <table name="Engine Speed" address="2c0e34" />
+ </table>
+ <table name="Port Film Step Fuel Manifold Pressure Multiplier (Port Share Falling)" address="2be7e0">
+  <table name="Manifold Pressure" address="2be7c0" />
+ </table>
+ <table name="Port Film Lag Fuel Coolant Multiplier (Port Share Falling)" address="2c0ee8">
+  <table name="Coolant Temperature" address="2c0eac" />
+ </table>
+ <table name="Port Film Lag Fuel Engine Speed Multiplier (Port Share Falling)" address="2c0f60">
+  <table name="Engine Speed" address="2c0f24" />
+ </table>
+ <table name="Port Film Lag Fuel Manifold Pressure Multiplier (Port Share Falling)" address="2be820">
+  <table name="Manifold Pressure" address="2be800" />
+ </table>
  <table name="DI Injector Scaling (Pressure Sensor Fault)" address="2c0fc0">
   <table name="Fuel Rail Pressure" address="2c0f9c" />
  </table>
  <table name="Cranking Fuel Multiplier (Failsafe)" address="2bc69c">
   <table name="Manifold Pressure" address="2bbb38" />
   <table name="Injection Count" address="2bbb40" />
+ </table>
+ <table name="After-Start Enrichment Ratio Term Multiplier (Atm. Pressure)" address="2c1f78">
+  <table name="Atmospheric Pressure" address="2c104c" />
+  <table name="Start Coolant Temperature" address="2bbb48" />
+ </table>
+ <table name="After-Start Enrichment Step Term Multiplier (Atm. Pressure)" category="Fueling - After-Start Enrichment" address="2c1f84" type="3D" level="1" scaling="multiplier uint8 f314e9">
+  <table name="Atmospheric Pressure" type="X Axis" address="2c1060" elements="5" scaling="psia float d250a8" />
+  <table name="Start Coolant Temperature" type="Y Axis" address="2bbb60" elements="2" scaling="F float 1503f6" />
+  <description>Multiplier on the step term (all 1.0 in stock).</description>
+ </table>
+ <table name="Warm-Up Enrichment" address="2c23fc">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Engine Load" address="2c1074" />
+ </table>
+ <table name="Warm-Up Enrichment Multiplier (Port Injection Ratio)" address="2be840">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2c1090" />
+ </table>
+ <table name="Transient Fuel After-Start Decay Interval" address="2be8b0">
+  <table name="Start Coolant Temperature" address="2be870" />
+  <table name="Port Injection Ratio" address="2c109c" />
+ </table>
+ <table name="CL Fueling Model Dead Time" address="2c246c">
+  <table name="Mass Airflow" address="2c10a8" />
+  <table name="Engine Speed" address="2c10d4" />
+ </table>
+ <table name="Closed Loop Target Offset (Port Injection Ratio)" category="Fueling - Closed Loop" address="2c22c8" type="3D" level="1" scaling="lambda uint8 e23695">
+  <table name="Port Injection Ratio" type="X Axis" address="2c1104" elements="3" scaling="ratio float dc745a" />
+  <table name="Coolant Temperature" type="Y Axis" address="2c1110" elements="3" scaling="F float 1503f6" />
+  <description>Subtracted from the target lambda by port injection share and coolant (zero in stock).</description>
  </table>
  <table name="Open Loop Enrichment Multiplier" address="2bc6a8">
   <table name="Component Temperature" address="2bbb78" />
@@ -362,6 +701,11 @@
   <table name="Engine Load" address="2bbbb8" />
   <table name="Engine Speed" address="2bbbc0" />
  </table>
+ <table name="Fuel Cut Return Added Fuel Multiplier" category="Fueling - Transient Compensation" address="2c3698" type="3D" level="3" scaling="multiplier uint8 f314e9">
+  <table name="Coolant Temperature" type="X Axis" address="2c130c" elements="15" scaling="F float 1503f6" />
+  <table name="Port Injection Ratio" type="Y Axis" address="2c1348" elements="11" scaling="ratio float dc745a" />
+  <description>Multiplier by coolant and port share.</description>
+ </table>
  <table name="Port Injection Ratio" address="2c3794">
   <table name="Engine Load" address="2c1374" />
   <table name="Engine Speed" address="2c3740" />
@@ -398,6 +742,268 @@
  <table name="Cranking Fuel Blend B" address="2bbc30">
   <table name="Coolant Temperature" address="2bbc20" />
   <table name="Injection Count" address="2bbc28" />
+ </table>
+ <table name="After-Start Enrichment Ratio Term Initial (ECT x Start Type)" address="2c3ab0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Start Type" address="2c1400" />
+ </table>
+ <table name="After-Start Enrichment Ratio Term Decay Start (ECT x Start Type)" address="2c3b10">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Start Type" address="2c140c" />
+ </table>
+ <table name="After-Start Enrichment Step Term Initial 1 (ECT x Start Type) (Repeat Start)" address="2bed40">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Start Type" address="2bbc48" />
+ </table>
+ <table name="After-Start Enrichment Step Term Initial 2 (ECT x Start Type) (Repeat Start)" address="2bed80">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Start Type" address="2bbc50" />
+ </table>
+ <table name="Tip-In Fuel Gain (Pressure Step, Throttle Delay)" address="2c3b70">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Pressure Step, Throttle Delay, Cam Control Inactive)" address="2c3bd0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Pressure Step)" address="2c3c30">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Pressure Step, Cam Control Inactive)" address="2c3c90">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Gain (Pressure Step)" address="2c3cf0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Gain (Pressure Step, Cam Control Inactive)" address="2c3d50">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Fast Film, MAP, Throttle Delay)" address="2c3db0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Manifold Pressure" address="2c1478" />
+ </table>
+ <table name="Tip-In Fuel Gain (Fast Film, MAP)" address="2c3e10">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Manifold Pressure" address="2c1484" />
+ </table>
+ <table name="Tip-In Fuel Gain (Fast Film, Throttle Delay)" address="2c3e70">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Fast Film)" address="2c3ed0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Gain (Fast Film)" address="2c3f30">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Slow Film, MAP, Throttle Delay)" address="2c3f90">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Manifold Pressure" address="2c1490" />
+ </table>
+ <table name="Tip-In Fuel Gain (Slow Film, Throttle Delay)" address="2c3ff0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Gain (Slow Film, MAP)" address="2c4050">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Manifold Pressure" address="2c149c" />
+ </table>
+ <table name="Tip-In Fuel Gain (Slow Film)" address="2c40b0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Gain (Slow Film, MAP)" address="2c4110">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Manifold Pressure" address="2c14a8" />
+ </table>
+ <table name="Tip-Out Fuel Gain (Slow Film)" address="2c4170">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Engine Speed, Torque Ramp Active)" address="2c41d0">
+  <table name="Manifold Pressure" address="2bedc0" />
+  <table name="Engine Speed" address="2bede0" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Engine Speed)" address="2c4250">
+  <table name="Manifold Pressure" address="2bee00" />
+  <table name="Engine Speed" address="2bee20" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Engine Speed, Cam Control Inactive, Torque Ramp Active)" address="2c42d0">
+  <table name="Manifold Pressure" address="2bee40" />
+  <table name="Engine Speed" address="2bee60" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Engine Speed, Cam Control Inactive)" address="2c4350">
+  <table name="Manifold Pressure" address="2bee80" />
+  <table name="Engine Speed" address="2beea0" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Engine Speed, Torque Ramp Active)" address="2c43d0">
+  <table name="Manifold Pressure" address="2beec0" />
+  <table name="Engine Speed" address="2beee0" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Engine Speed)" address="2c4450">
+  <table name="Manifold Pressure" address="2bef00" />
+  <table name="Engine Speed" address="2bef20" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Engine Speed, Cam Control Inactive, Torque Ramp Active)" address="2c44d0">
+  <table name="Manifold Pressure" address="2bef40" />
+  <table name="Engine Speed" address="2bef60" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Engine Speed, Cam Control Inactive)" address="2c4550">
+  <table name="Manifold Pressure" address="2bef80" />
+  <table name="Engine Speed" address="2befa0" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Port Ratio, Torque Ramp Active)" address="2c1f90">
+  <table name="Manifold Pressure" address="2c14b4" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Port Ratio)" address="2c1fbc">
+  <table name="Manifold Pressure" address="2c14d0" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Port Ratio, Cam Control Inactive, Torque Ramp Active)" address="2c1fe8">
+  <table name="Manifold Pressure" address="2c14ec" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Pressure Step, Port Ratio, Cam Control Inactive)" address="2c2014">
+  <table name="Manifold Pressure" address="2c1508" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Port Ratio, Torque Ramp Active)" address="2c2040">
+  <table name="Manifold Pressure" address="2c1524" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Port Ratio)" address="2c206c">
+  <table name="Manifold Pressure" address="2c1540" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Port Ratio, Cam Control Inactive, Torque Ramp Active)" address="2c2098">
+  <table name="Manifold Pressure" address="2c155c" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Pressure Step, Port Ratio, Cam Control Inactive)" address="2c20c4">
+  <table name="Manifold Pressure" address="2c1578" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Transient Fuel Pressure Step Amount (Throttle Delay)" address="2c45d0">
+  <table name="Manifold Pressure Step" address="2c1594" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Transient Fuel Pressure Step Amount (Throttle Delay, Torque Ramp Active)" address="2c4620">
+  <table name="Manifold Pressure Step" address="2c15c8" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Transient Fuel Pressure Step Amount" address="2c4670">
+  <table name="Manifold Pressure Step" address="2c15fc" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Transient Fuel Pressure Step Amount (Torque Ramp Active)" address="2c46c0">
+  <table name="Manifold Pressure Step" address="2c1630" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Fast Film, Engine Speed)" category="Fueling - Transient Compensation" address="2c4710" type="3D" level="2" scaling="multiplier uint16 493403">
+  <table name="Manifold Pressure" type="X Axis" address="2befc0" elements="8" scaling="psia float d4345e" />
+  <table name="Engine Speed" type="Y Axis" address="2befe0" elements="8" scaling="rpm float ce021b" />
+  <description>Multiplier by manifold pressure and engine speed.</description>
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Fast Film, Engine Speed)" category="Fueling - Transient Compensation" address="2c4790" type="3D" level="2" scaling="multiplier uint16 493403">
+  <table name="Manifold Pressure" type="X Axis" address="2bf000" elements="8" scaling="psia float d4345e" />
+  <table name="Engine Speed" type="Y Axis" address="2bf020" elements="8" scaling="rpm float ce021b" />
+  <description>Multiplier by manifold pressure and engine speed.</description>
+ </table>
+ <table name="Tip-In Fuel Multiplier (Fast Film, Port Ratio)" address="2c20f0">
+  <table name="Manifold Pressure" address="2c1664" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Fast Film, Port Ratio)" address="2c211c">
+  <table name="Manifold Pressure" address="2c1680" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-In Fuel Multiplier (Slow Film, Engine Speed)" category="Fueling - Transient Compensation" address="2c4810" type="3D" level="2" scaling="multiplier uint16 493403">
+  <table name="Manifold Pressure" type="X Axis" address="2bf040" elements="8" scaling="psia float d4345e" />
+  <table name="Engine Speed" type="Y Axis" address="2bf060" elements="8" scaling="rpm float ce021b" />
+  <description>Multiplier by manifold pressure and engine speed.</description>
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Slow Film, Engine Speed)" category="Fueling - Transient Compensation" address="2c4890" type="3D" level="2" scaling="multiplier uint16 493403">
+  <table name="Manifold Pressure" type="X Axis" address="2bf080" elements="8" scaling="psia float d4345e" />
+  <table name="Engine Speed" type="Y Axis" address="2bf0a0" elements="8" scaling="rpm float ce021b" />
+  <description>Multiplier by manifold pressure and engine speed.</description>
+ </table>
+ <table name="Tip-In Fuel Multiplier (Slow Film, Port Ratio)" address="2c2148">
+  <table name="Manifold Pressure" address="2c169c" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Tip-Out Fuel Multiplier (Slow Film, Port Ratio)" address="2c2174">
+  <table name="Manifold Pressure" address="2c16b8" />
+  <table name="Port Injection Ratio" address="2bfed8" />
+ </table>
+ <table name="Transient Fuel Film Reset Delay (Fuel Cut)" address="2c4910">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Port Injection Ratio" address="2c16d4" />
+ </table>
+ <table name="Transient Fuel After-Start Multiplier (Repeat Start)" address="2c4970">
+  <table name="Start Coolant Temperature" address="2bf0c0" />
+  <table name="Port Injection Ratio" address="2c16e0" />
+ </table>
+ <table name="Transient Fuel After-Start Adder (Repeat Start)" address="2c49d0">
+  <table name="Start Coolant Temperature" address="2bf100" />
+  <table name="Port Injection Ratio" address="2c16ec" />
+ </table>
+ <table name="Transient Fuel After-Start Multiplier" address="2c4a30">
+  <table name="Start Coolant Temperature" address="2bf140" />
+  <table name="Port Injection Ratio" address="2c16f8" />
+ </table>
+ <table name="Transient Fuel After-Start Adder" address="2c4a90">
+  <table name="Start Coolant Temperature" address="2bf180" />
+  <table name="Port Injection Ratio" address="2c1704" />
+ </table>
+ <table name="Transient Fuel After-Start Multiplier Decay" address="2c4af0">
+  <table name="Start Coolant Temperature" address="2bf1c0" />
+  <table name="Port Injection Ratio" address="2c1710" />
+ </table>
+ <table name="Transient Fuel After-Start Adder Decay" address="2c4b50">
+  <table name="Start Coolant Temperature" address="2bf200" />
+  <table name="Port Injection Ratio" address="2c171c" />
+ </table>
+ <table name="CL Delay After Start" address="2c4bb0">
+  <table name="Start Coolant Temperature" address="2bf240" />
+  <table name="Start Type" address="2c1728" />
+ </table>
+ <table name="CL Fueling Model Time Constant" address="2c4c10">
+  <table name="Mass Airflow" address="2c1734" />
+  <table name="Engine Speed" address="2c1760" />
+ </table>
+ <table name="CL Fueling Model Gain Warm" address="2c4cd8">
+  <table name="Mass Airflow" address="2c1784" />
+  <table name="Engine Speed" address="2c17b0" />
+ </table>
+ <table name="Closed Loop Target Offset (ECT)" address="2c4da0">
+  <table name="Coolant Temperature" address="2bc890" />
+  <table name="Engine Load" address="2c17d4" />
+ </table>
+ <table name="Closed Loop Target Offset (After Fuel Cut)" category="Fueling - Closed Loop" address="2c21a0" type="3D" level="2" scaling="lambda uint16 77246b">
+  <table name="Intake Air Since Fuel Cut" type="X Axis" address="2c17e0" elements="5" scaling="raw float 81064a" />
+  <table name="Mass Airflow" type="Y Axis" address="2c17f4" elements="5" scaling="g/s float b8a1ab" />
+  <description>Rich target offset used after a fuel cut, to restore the catalyst.</description>
+ </table>
+ <table name="Closed Loop Target Offset" address="2c4e5c">
+  <table name="Engine Load" address="2c1808" />
+  <table name="Engine Speed" address="2c4e00" />
+ </table>
+ <table name="Closed Loop Target Offset (Catalyst Warm-Up)" category="Fueling - Closed Loop" address="2c50b4" type="3D" level="3" scaling="lambda uint16 77246b">
+  <table name="Engine Load" type="X Axis" address="2c1834" elements="11" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="2c5058" elements="23" scaling="rpm float ce021b" />
+  <description>Target lambda offset during catalyst warm-up (negative = richer).</description>
+ </table>
+ <table name="A/F Learning Hold Step" address="2c52b0">
+  <table name="Engine Load" address="2bf280" />
+  <table name="Engine Speed" address="2bf2b0" />
  </table>
  <table name="Fuel Cut Cylinder Step Delay Gear 1 (A/C On)" address="2bf638">
   <table name="Cylinders Cut" address="2bf610" />
@@ -455,6 +1061,10 @@
   <table name="Cylinders Cut" address="2bfa88" />
   <table name="RPM Band" address="2bfa98" />
  </table>
+ <table name="Rear O2 Feedback Enable Airflow Total" address="2bfb20">
+  <table name="Start Coolant Temperature" address="2bfae0" />
+  <table name="Start Intake Air Temperature" address="2bbd10" />
+ </table>
  <table name="DI Injector Scaling" address="2c79a8">
   <table name="Fuel Rail Pressure" address="2c19c8" />
   <table name="Engine Load" address="2bfb60" />
@@ -462,6 +1072,11 @@
  <table name="Fuel Rail Pressure Target" address="2c7acc">
   <table name="Engine Load" address="2c19f4" />
   <table name="Engine Speed" address="2c7a84" />
+ </table>
+ <table name="Fuel Cut Return Added Fuel" category="Fueling - Transient Compensation" address="2c7d2c" type="3D" level="3" scaling="g/rev uint16 84cd9a">
+  <table name="Engine Load" type="X Axis" address="2c1a30" elements="15" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="2c7ce8" elements="17" scaling="rpm float ce021b" />
+  <description>Extra fuel (as air load; x 46.279 = mg) on the first injections of a cylinder after a fuel cut.</description>
  </table>
  <table name="Component Temperature Model (Port Only)" address="2c7f78">
   <table name="Engine Load" address="2c1a6c" />
@@ -498,6 +1113,18 @@
  <table name="Catalyst Warm-Up Duration (Neutral)" address="2c8be0">
   <table name="Coolant Temperature" address="2bfc40" />
   <table name="Warm-Up Idle Airflow Margin" address="2bfc78" />
+ </table>
+ <table name="Port Injector Latency" address="2c21d4">
+  <table name="Battery Voltage" address="2c1b98" />
+  <table name="Manifold Pressure (Relative)" address="2c1bac" />
+ </table>
+ <table name="Direct Injector Small Pulse Multiplier" address="2c8e10">
+  <table name="Fuel Rail Pressure" address="2bfd38" />
+  <table name="Direct Pulse Width" address="2bfd58" />
+ </table>
+ <table name="Direct Injector Latency" address="2c8fd0">
+  <table name="Fuel Rail Pressure" address="2bfd90" />
+  <table name="Battery Voltage" address="2c1bb8" />
  </table>
  <table name="Minimum Timing by Coolant" address="2c9e20">
   <table name="Coolant Temperature" address="2c9aa8" />
@@ -927,6 +1554,39 @@
  <table name="Idle Throttle Airflow Conversion" address="2ebcc4">
   <table name="Idle Airflow" address="2ebc3c" />
  </table>
+ <table name="Radiator Fan Stage 1 Off (ECT, High Demand)" address="2e6e24">
+  <table name="Engine Load" address="2e69f0" />
+ </table>
+ <table name="Radiator Fan Stage 1 On (ECT, High Demand)" address="2e6e3c">
+  <table name="Engine Load" address="2e6a1c" />
+ </table>
+ <table name="Radiator Fan Stage 2 Off (ECT, High Demand)" address="2e6e54">
+  <table name="Engine Load" address="2e6a48" />
+ </table>
+ <table name="Radiator Fan Stage 2 On (ECT, High Demand)" address="2e6e6c">
+  <table name="Engine Load" address="2e6a74" />
+ </table>
+ <table name="Radiator Fan Stage 1 Off (ECT)" address="2e6e84">
+  <table name="Engine Load" address="2e6aa0" />
+ </table>
+ <table name="Radiator Fan Stage 1 On (ECT)" address="2e6e9c">
+  <table name="Engine Load" address="2e6acc" />
+ </table>
+ <table name="Radiator Fan Stage 2 Off (ECT)" address="2e6eb4">
+  <table name="Engine Load" address="2e6af8" />
+ </table>
+ <table name="Radiator Fan Stage 2 On (ECT)" address="2e6ecc">
+  <table name="Engine Load" address="2e6b24" />
+ </table>
+ <table name="Radiator Fan Duty (ECT, High Load)" address="2e6b74">
+  <table name="Coolant Temperature" address="2e6b50" />
+ </table>
+ <table name="Radiator Fan Duty (ECT)" address="2e6bbc">
+  <table name="Coolant Temperature" address="2e6b98" />
+ </table>
+ <table name="Radiator Fan Duty (ECT, High Ambient Temperature)" address="2e6c4c">
+  <table name="Coolant Temperature" address="2e6c28" />
+ </table>
  <table name="MAF Sensor Scaling" address="2e7a2c">
   <table name="MAF Sensor Frequency" address="2e7828" />
  </table>
@@ -1230,8 +1890,8 @@
   <description>Count of the background level filter (with the channel adapting).</description>
  </table>
  <table name="Knock Background Filter Count Multiplier (Channel 0)" category="Knock Detection" address="2ca5c8" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
-  <table name="Engine Speed" type="Y Axis" address="2ca5a8" elements="8" scaling="rpm float 77d941" />
-  <description>Multiplier on the background filter count.</description>
+  <table name="Engine Load Change" type="Y Axis" address="2ca5a8" elements="8" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
  </table>
  <table name="Knock Background Filter Count Maximum (Channel 0)" category="Knock Detection" address="2ca5f8" type="2D" level="1" scaling="count uint16 931b8e">
   <table name="Engine Speed" type="Y Axis" address="2ca5d8" elements="8" scaling="rpm float ce021b" />
@@ -1242,8 +1902,8 @@
   <description>Count of the background level filter (with the channel adapting).</description>
  </table>
  <table name="Knock Background Filter Count Multiplier (Channel 1)" category="Knock Detection" address="2ca658" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
-  <table name="Engine Speed" type="Y Axis" address="2ca638" elements="8" scaling="rpm float 77d941" />
-  <description>Multiplier on the background filter count.</description>
+  <table name="Engine Load Change" type="Y Axis" address="2ca638" elements="8" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
  </table>
  <table name="Knock Background Filter Count Maximum (Channel 1)" category="Knock Detection" address="2ca688" type="2D" level="1" scaling="count uint16 931b8e">
   <table name="Engine Speed" type="Y Axis" address="2ca668" elements="8" scaling="rpm float ce021b" />
@@ -1254,8 +1914,8 @@
   <description>Count of the background level filter (with the channel adapting).</description>
  </table>
  <table name="Knock Background Filter Count Multiplier (Channel 2)" category="Knock Detection" address="2ca6e8" type="2D" level="1" scaling="multiplier uint16 5e2bd6">
-  <table name="Engine Speed" type="Y Axis" address="2ca6c8" elements="8" scaling="rpm float 77d941" />
-  <description>Multiplier on the background filter count.</description>
+  <table name="Engine Load Change" type="Y Axis" address="2ca6c8" elements="8" scaling="% float f2307c" />
+  <description>Multiplier on the background filter count while engine load is changing.</description>
  </table>
  <table name="Knock Background Filter Count Maximum (Channel 2)" category="Knock Detection" address="2ca718" type="2D" level="1" scaling="count uint16 931b8e">
   <table name="Engine Speed" type="Y Axis" address="2ca6f8" elements="8" scaling="rpm float ce021b" />
@@ -1334,7 +1994,7 @@
   <table name="Engine Speed" address="2cabc0" />
  </table>
  <table name="Knock Sample Weight Gain (Channel 0)" address="2cac10">
-  <table name="Knock Filter Length" address="2cabf0" />
+  <table name="Engine Load Change" address="2cabf0" />
  </table>
  <table name="Knock Sample Weight Length Limit (Channel 0)" address="2cac40">
   <table name="Engine Speed" address="2cac20" />
@@ -1343,7 +2003,7 @@
   <table name="Engine Speed" address="2cac50" />
  </table>
  <table name="Knock Sample Weight Gain (Channel 1)" address="2caca0">
-  <table name="Knock Filter Length" address="2cac80" />
+  <table name="Engine Load Change" address="2cac80" />
  </table>
  <table name="Knock Sample Weight Length Limit (Channel 1)" address="2cacd0">
   <table name="Engine Speed" address="2cacb0" />
@@ -1352,7 +2012,7 @@
   <table name="Engine Speed" address="2cace0" />
  </table>
  <table name="Knock Sample Weight Gain (Channel 2)" address="2cad30">
-  <table name="Knock Filter Length" address="2cad10" />
+  <table name="Engine Load Change" address="2cad10" />
  </table>
  <table name="Knock Sample Weight Length Limit (Channel 2)" address="2cad60">
   <table name="Engine Speed" address="2cad40" />
@@ -1405,6 +2065,21 @@
   <table name="Engine Speed" address="2cfc8c" />
   <table name="Engine Load" address="2cb6c8" />
  </table>
+ <table name="Coolant Temp Sensor Scaling" address="2e7ca0">
+  <table name="Sensor Voltage" address="2e7c30" />
+ </table>
+ <table name="Intake Temp Sensor Scaling" address="2e7d88">
+  <table name="Sensor Voltage" address="2e7d10" />
+ </table>
+ <table name="Oil Temp Sensor Scaling" address="2e7f3c">
+  <table name="Sensor Voltage" address="2e7ec0" />
+ </table>
+ <table name="Fuel Rail Pressure Sensor Scaling" address="2e77f0">
+  <table name="Sensor Voltage" address="2e77e4" />
+ </table>
+ <table name="Fuel Rail Pressure Sensor Scaling (Second Signal)" address="2e7808">
+  <table name="Sensor Voltage" address="2e77fc" />
+ </table>
  <table name="Rev Limit (Fuel Cut)" address="2bc244" />
  <table name="Rev Limit Resume" address="2bc248" />
  <table name="Rev Limit (Fuel Cut, Neutral)" address="2bc24c" />
@@ -1456,6 +2131,93 @@
  <table name="Fuel Cut Resume Speed Adder (Very Cold)" address="2bc1c8" />
  <table name="Fuel Cut Very Cold Threshold" address="2bc1cc" />
  <table name="Fuel Cut Resume Speed Adder (Monitor Flag)" address="2bc1bc" />
+ <table name="Speed Limit (Fuel Cut, MT)" address="2bc280" />
+ <table name="Speed Limit Resume (MT)" address="2bc288" />
+ <table name="Speed Limit Minimum RPM" address="2bc290" />
+ <table name="Speed Limit (Fuel Cut, AT)" address="2bc27c" />
+ <table name="Speed Limit Resume (AT)" address="2bc284" />
+ <table name="Speed Limit Resume Maximum Manifold Pressure" address="2bc28c" />
+ <table name="Radiator Fan Duty Off (ECT)" address="2e6884" />
+ <table name="Radiator Fan Duty On (ECT)" address="2e6888" />
+ <table name="Radiator Fan Full Duty Off (ECT)" address="2e688c" />
+ <table name="Radiator Fan Full Duty On (ECT)" address="2e6890" />
+ <table name="Radiator Fan Duty Off (ECT, High Load)" address="2e6874" />
+ <table name="Radiator Fan Duty On (ECT, High Load)" address="2e6878" />
+ <table name="Radiator Fan Full Duty Off (ECT, High Load)" address="2e687c" />
+ <table name="Radiator Fan Full Duty On (ECT, High Load)" address="2e6880" />
+ <table name="Radiator Fan Duty Off (ECT, High Ambient Temperature)" address="2e68a4" />
+ <table name="Radiator Fan Duty On (ECT, High Ambient Temperature)" address="2e68a8" />
+ <table name="Radiator Fan Full Duty Off (ECT, High Ambient Temperature)" address="2e68ac" />
+ <table name="Radiator Fan Full Duty On (ECT, High Ambient Temperature)" address="2e68b0" />
+ <table name="Radiator Fan Speed Stage 1 Off" address="2e68b4" />
+ <table name="Radiator Fan Speed Stage 1 On" address="2e68b8" />
+ <table name="Radiator Fan Speed Stage 2 Off" address="2e68bc" />
+ <table name="Radiator Fan Speed Stage 2 On" address="2e68c0" />
+ <table name="Radiator Fan Speed Stage 3 Off" address="2e68c4" />
+ <table name="Radiator Fan Speed Stage 3 On" address="2e68c8" />
+ <table name="Port Injection Minimum Quantity" address="2bc4d4" />
+ <table name="CL to OL Delay Bypass Component Temperature (On)" address="2bc0a8" />
+ <table name="CL to OL Delay Bypass Component Temperature (Off)" address="2bc0a4" />
+ <table name="Open Loop Enrichment Minimum" address="2bc07c" />
+ <table name="Closed Loop Minimum Target Lambda" address="2bbde4" />
+ <table name="Closed Loop Target Lambda Maximum" address="2bbe80" />
+ <table name="Closed Loop Minimum Target Lambda Hysteresis" address="2bbdec" />
+ <table name="A/F Learning Minimum Airflow" address="2bbf88" />
+ <table name="A/F Learning Maximum Airflow" address="2bbf8c" />
+ <table name="A/F Learning Idle Minimum Engine Speed" address="2bbf70" />
+ <table name="A/F Learning Idle Maximum Engine Speed" address="2bbf74" />
+ <table name="A/F Learning Minimum Coolant Temperature" address="2bbf38" />
+ <table name="A/F Learning Minimum Battery Voltage" address="2bbf14" />
+ <table name="A/F Learning Maximum Engine Load Change" address="2bbf28" />
+ <table name="A/F Learning Closed Loop Delay" address="2bc6e6" />
+ <table name="A/F Learning Hold Minimum Start Coolant Temperature" address="2bc078" />
+ <table name="A/F Learning Hold Threshold" address="2bc068" />
+ <table name="A/F Learning Hold Maximum Engine Speed" address="2bc06c" />
+ <table name="A/F Learning Hold Maximum Engine Load" address="2bc070" />
+ <table name="A/F Learning Hold Total Maximum" address="2bc074" />
+ <table name="Rear O2 Target Voltage" address="2bc2fc" />
+ <table name="Rear O2 Target Voltage Offset Speed (Off)" address="2bc308" />
+ <table name="Rear O2 Target Voltage Offset Speed (On)" address="2bc30c" />
+ <table name="Rear O2 Feedback Minimum Target Lambda" address="2bc324" />
+ <table name="Rear O2 Feedback Maximum Target Lambda" address="2bc328" />
+ <table name="Radiator Fan Duty A/C On (Below Speed Stage 1)" address="2e6820" />
+ <table name="Radiator Fan Duty A/C On (Speed Stage 1)" address="2e6830" />
+ <table name="Radiator Fan Duty A/C On (Speed Stage 2)" address="2e6840" />
+ <table name="Radiator Fan Duty A/C On (Speed Stage 3)" address="2e6850" />
+ <table name="Radiator Fan Duty A/C On, High Pressure (Below Speed Stage 1)" address="2e6824" />
+ <table name="Radiator Fan Duty A/C On, High Pressure (Speed Stage 1)" address="2e6834" />
+ <table name="Radiator Fan Duty A/C On, High Pressure (Speed Stage 2)" address="2e6844" />
+ <table name="Radiator Fan Duty A/C On, High Pressure (Speed Stage 3)" address="2e6854" />
+ <table name="Radiator Fan Duty A/C Off, High Pressure (Below Speed Stage 1)" address="2e681c" />
+ <table name="Radiator Fan Duty A/C Off, High Pressure (Speed Stage 1)" address="2e682c" />
+ <table name="Radiator Fan Duty A/C Off, High Pressure (Speed Stage 2)" address="2e683c" />
+ <table name="Radiator Fan Duty A/C Off, High Pressure (Speed Stage 3)" address="2e684c" />
+ <table name="Knock Threshold Minimum (Channel 1)" address="2c9660" />
+ <table name="Knock Threshold Minimum (Channel 2)" address="2c9664" />
+ <table name="Knock Threshold Maximum (Channel 1)" address="2c966c" />
+ <table name="Knock Threshold Maximum (Channel 2)" address="2c9670" />
+ <table name="Knock Background Filter Count (Fixed, Channel 1)" address="2c95d4" />
+ <table name="Knock Background Filter Count (Fixed, Channel 2)" address="2c95d8" />
+ <table name="Knock Background Filter Count Scale (Channel 1)" address="2c95e8" />
+ <table name="Knock Background Filter Count Scale (Channel 2)" address="2c95f0" />
+ <table name="Knock Background Filter Count Minimum (Channel 1)" address="2c95e4" />
+ <table name="Knock Background Filter Count Minimum (Channel 2)" address="2c95ec" />
+ <table name="Knock Background Rise Compensation (Channel 1)" address="2c9654" />
+ <table name="Knock Background Rise Compensation (Channel 2)" address="2c9658" />
+ <table name="Knock Sample Weight (Fixed, Channel 1)" address="2c9600" />
+ <table name="Knock Sample Weight (Fixed, Channel 2)" address="2c9604" />
+ <table name="Knock Sample Weight Length Scale (Channel 1)" address="2c9620" />
+ <table name="Knock Sample Weight Length Scale (Channel 2)" address="2c9628" />
+ <table name="Knock Sample Weight Minimum (Channel 1)" address="2c961c" />
+ <table name="Knock Sample Weight Minimum (Channel 2)" address="2c9624" />
+ <table name="Knock Mean Filter Count (Above Threshold, Channel 1)" address="2c960c" />
+ <table name="Knock Mean Filter Count (Above Threshold, Channel 2)" address="2c9610" />
+ <table name="Knock Mean Minimum (Channel 1)" address="2c963c" />
+ <table name="Knock Mean Minimum (Channel 2)" address="2c9640" />
+ <table name="Knock Deviation Minimum (Channel 1)" address="2c9630" />
+ <table name="Knock Deviation Minimum (Channel 2)" address="2c9634" />
+ <table name="Knock Deviation Filter Rate (Second Stage, Channel 1)" address="2c9648" />
+ <table name="Knock Deviation Filter Rate (Second Stage, Channel 2)" address="2c964c" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED" address="2e5430" />
  <table name="(P0300) RANDOM/MULTIPLE CYLINDER MISFIRE DETECTED (2)" address="2e543c" />
  <table name="(P0335) CRANKSHAFT POS. SENSOR A MALFUNCTION" address="2e5448" />

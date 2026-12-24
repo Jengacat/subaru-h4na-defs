@@ -59,7 +59,7 @@ A parameter is listed for a ROM only where that ROM's code was read for it, so t
 | H01 | Engine Load | g/rev | 192 | 195 | Engine load: intake air mass per revolution. |
 | H02 | Engine Load (Relative) | % | 55 | 36 | Engine load as a percentage. |
 | P7 | Manifold Absolute Pressure | psia, kPa, mmHg | 192 | 195 | Intake manifold pressure. |
-| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 150 | — | Intake manifold pressure relative to atmospheric. |
+| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 150 | 27 | Intake manifold pressure relative to atmospheric. |
 | P24 | Barometric Pressure | psia, kPa, mmHg | 192 | 195 | Atmospheric pressure. |
 | P9 | Vehicle Speed | km/h, mph | 192 | 195 | Vehicle speed. |
 | P30 | Accelerator Pedal Angle | % | 190 | 195 | Accelerator pedal position. |
@@ -79,18 +79,18 @@ A parameter is listed for a ROM only where that ROM's code was read for it, so t
 | H12 | Commanded Lambda | lambda, AFR (gasoline) | 192 | 30 | Commanded air/fuel equivalence ratio (lambda), as reported for OBD. |
 | H03 | Engine Oil Temperature | F, C | 192 | 195 | Engine oil temperature. |
 | H04 | Ambient Air Temperature | F, C | 192 | 195 | Ambient air temperature. |
-| H05 | Target Idle Speed | rpm | 192 | 189 | Idle speed target. |
+| H05 | Target Idle Speed | rpm | 192 | 195 | Idle speed target. |
 | H07 | Requested Torque | ft-lb, Nm | 188 | 134 | Torque requested from the engine; the target throttle tables are looked up with it (2013-2020 BRZ: with its ratio, H83). |
 | H08 | Torque Reduction Request | % | 120 | 30 | Torque reduction requested from the engine. |
-| H09 | Exhaust Temperature (Estimated) | F, C | 15 | 144 | Modelled exhaust temperature. |
+| H09 | Exhaust Temperature (Estimated) | F, C | 15 | 150 | Modelled exhaust temperature. |
 | H10 | Port Injection Ratio | % | 55 | — | Share of the fuel delivered by the port injectors. |
 | P58 | A/F Sensor #1 | AFR, lambda | 192 | 195 | Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34. |
 | H11 | Front A/F Sensor Current | mA | 192 | 195 | Front air/fuel sensor current. |
 | P21 | Fuel Injector Pulse Width | ms, us | 192 | 58 | Fuel injector pulse width: base fuel with trims and compensations, without injector latency. On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors. |
 | H37 | Fuel Injector Latency | ms, us | 192 | 58 | Injector latency the ECU adds to the pulse width (from the injector latency table, battery voltage). |
 | P48 | Intake Cam Angle | degrees | 105 | — | Intake camshaft (AVCS) advance angle. |
-| P82 | Cruise Control Set Speed | km/h, mph | 131 | — | Cruise control set speed. |
-| H21 | Throttle Plate Angle | degrees | 116 | 157 | Throttle plate angle. MPC574xR (FB): the angle its Throttle Above Offset is worked out from, with the ECU's fail-safe value (7 or 9 deg) in its place on a throttle sensor fault. |
+| P82 | Cruise Control Set Speed | km/h, mph | 184 | — | Speed the cruise control is working to. With cruise on it ramps to the set speed; with cruise off it follows vehicle speed. |
+| H21 | Throttle Plate Angle | degrees | 116 | 187 | Throttle plate angle. MPC574xR (FB): the angle its Throttle Above Offset is worked out from, with the ECU's fail-safe value (7 or 9 deg) in its place on a throttle sensor fault. |
 | H22 | Battery Temperature | F, C | 111 | — | Battery temperature. |
 | H23 | Cold Start Timing Retard | degrees | 122 | — | Ignition timing retard applied for catalyst warm-up after a cold start. |
 | H36 | Gear (Calculated) | gear | 127 | 187 | Gear the ECU has worked out (0 = neutral), from the transmission or from engine speed over vehicle speed. MPC574xR: the gear its Gear-axis tables (torque limits, cruise) are looked up with. |
@@ -105,7 +105,7 @@ A parameter is listed for a ROM only where that ROM's code was read for it, so t
 | H48 | Misfire Count Total | count | 192 | 195 | Misfires the ECU has counted on all cylinders this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
 | H63 | A/F Sensor #1 (Filtered) | lambda, AFR | 112 | 144 | The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with. |
 | H69 | Fuel Injector Pulse Width (Before Low Pulse Width Compensation) | us, ms | 137 | 28 | Injector pulse width before "Low Pulse Width Fuel Injector Compensation", which is looked up with it (its Injector Pulse Width axis, 300-650 us). P21 is this times that compensation. |
-| H70 | Manifold Vacuum | mmHg, kPa, inHg, psi | 179 | 159 | Atmospheric pressure less manifold absolute pressure, as the Manifold Vacuum axis tables (Airflow Adder, purge flow and duty, tip-in) are looked up with it. Positive is vacuum. |
+| H70 | Manifold Vacuum | mmHg, kPa, inHg, psi | 179 | 189 | Atmospheric pressure less manifold absolute pressure, as the Manifold Vacuum axis tables (Airflow Adder, purge flow and duty, tip-in) are looked up with it. Positive is vacuum. |
 | H76 | Radiator Fan Command | state | 155 | 183 | Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR ROMs fault and after-run branches also set 3 or 4. |
 | H79 | Fuel Injector Pulse Width Cylinder 1 | ms, us | 192 | — | Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37). |
 | H80 | Fuel Injector Pulse Width Cylinder 2 | ms, us | 192 | — | Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37). |
@@ -177,7 +177,7 @@ how the engine runs.
 per ECU, each with its own parameters, so they don't mix:
 
 * **SH725XX**: the SH72531 ECUs, 86 parameters across the ROMs;
-* **MPC574XR**: the MPC574xR ECUs, 91 parameters across the ROMs. This ECU takes fewer requests at once, so if
+* **MPC574XR**: the MPC574xR ECUs, 92 parameters across the ROMs. This ECU takes fewer requests at once, so if
   RomRaider says too many parameters are selected, untick some.
 
 RomRaider identifies your ECU by its ECU ID and shows only the parameters that ROM has, at its own addresses (they

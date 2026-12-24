@@ -1,13 +1,69 @@
 # Changelog
 
-## Unreleased
+## v0.1.8-beta (2026-12-24)
 
+- **Fixed: tables that showed 0 everywhere and saved garbage if edited.** 672 tables on 220 ROMs had a wrong scale: every MPC574xR ROM except the
+  2019 Forester 2.0i (XS1…), and 61 SH72531 ROMs. BRZ, GR86 and SH7058 ROMs are
+  not affected. The tables now show their real values. **If you edited one of these with an earlier release, set it
+  back to stock and make the change again.** Tables you did not touch are fine. Affected:
+  - Idle Airflow After-Start Ramp End Time, and its (CVT Neutral) copy (MPC574xR)
+  - After-Start Enrichment Step Term Decay 4, (CVT Neutral) and (Stop-Start Restart) (XHVK402A and XHVN103A00G only)
+  - After-Start Enrichment Ratio Term Decay Start and Decay Interval, every copy (SH72531)
+  - Warm-Up Retard End Time (one SH72531 ROM)
+- **New on every platform: CL Delay After Start,** how long after a start the ECU waits before it allows closed loop, by coolant temperature
+  at start. ROMs that treat a stop-start restart separately have a second table or value for it.
+- **SH7058: Rear O2 Feedback Enable Delay (ECT),** the extra wait before rear O2 feedback starts, with its stop-start restart table.
+- **XHVK402A and XHVN103A00G: four after-start enrichment names removed,** because they were on the wrong tables ("Step Term Decay 4" and
+  "Ratio Term Decay Interval (Coolant Sensor Fault)", the CVT Neutral and Stop-Start Restart ones).
+- **New tables on every platform**, in areas that had few or none. Read from the code, not tested on a car.
+  - **2022+ BRZ / GR86** (about 275 per ROM): port and direct injector latency, small-pulse and transient fuel, after-start
+    and warm-up enrichment, closed loop and its switch to open loop, fuel trim learning conditions, rear O2 trim, purge,
+    knock detection, sensor scalings (A/F, coolant, intake, oil, rail and manifold pressure), the speed limiter and the
+    radiator fan.
+  - **MPC574xR** (about 110 to 155 per ROM): ignition dwell, knock detection, sensor scalings, radiator fan, more of the rear O2
+    trim. The 2019 Forester 2.0i (XS1…, about 210) also gets closed loop, idle speed (A/C, low battery and creeping included), idle
+    torque, warm-up and the speed limiter.
+  - **SH72531** (about 185 per ROM): knock detection and radiator fan.
+  - **2013–2020 BRZ** (about 175 per ROM): the engine torque model, cruise control, knock detection and rear O2 trim.
+  - **SH7058** (about 50 per ROM): radiator fan and more of the rear O2 trim.
+- **Rear O2 trim tables renamed on every platform,** because the old names were wrong. "Rear O2 I Step 1 / 2 (MAF)" are the lower
+  and upper limits of the whole rear O2 trim, and the old "Trim Lower / Upper Limit (Counter)" only limit its proportional
+  part. The letters A, B and C are gone: names without a tag are the normal set, "(Catalyst Monitor)" is used while the
+  catalyst check (P0420) measures, and "(After Fuel Cut)" after a fuel cut. **If you edited a rear O2 "B" table, check it:** on
+  113 ROMs those were really the after-fuel-cut limits, and on 11 ROMs A and B were swapped.
+- **Rear O2 target voltage on every ROM** (0.7 V in stock on most, by RPM and load on the 2019 Forester 2.0i), with the conditions that
+  turn rear O2 feedback on, and the learning tables where the ECU learns a rear O2 value. "Learning Lower / Upper Step" are now
+  "Threshold": the step itself is fixed. Their axes and those of the learning filters were wrong and are corrected. On 15 SH72531 ROMs
+  "Rear O2 Target Voltage (MAF)" is gone, because the ECU looks it up but never uses it.
+- **2019 Forester 2.0i (XS1…):** its own rear O2 controller, and pumping torque with the TGVs open and closed. The second axis of
+  Engine Friction Torque is engine torque.
+- **2025+ BRZ / GR86 with a manual transmission** (ZF2T050…, ZF2Q200…): the speed limiter you reach is a map by vehicle speed and gear,
+  with its own copy for Sport Mode.
+- **2022+ BRZ / GR86: the load-based Open Loop Enrichment maps do little in stock.** They wait for CL to OL Delay, which the
+  factory sets so high it never runs out, or for a very hot modelled component temperature (900 °C). Otherwise only the
+  pedal map enriches. The descriptions say so.
+- **2022+ BRZ / GR86 speed limiter:** the one you reach is Accelerator Limit Factor (Vehicle Speed), which closes the pedal.
+  The fuel cut limit is at 500 km/h.
+- **MPC574xR speed limit "Alternate Set" is the manual transmission set,** and the names now say (CVT) and (MT).
+- **2019 Forester 2.0i (XS1…): 17 tables renamed** after a closer reading: the "After-Start Load Enrichment" set is "Warm-Up Enrichment",
+  Idle Speed Feedback "Vehicle Moving / Stopped" is "Drive / Neutral or Park", and the old Idle Speed Target (Warm, Drive) is
+  "(Drive, Monitor Copy)": the ECU's own cross-check uses it. The table to tune is the new Idle Speed Target (Drive).
+- **XF2L710e00G and XF2L710g00G (2022+ BRZ / GR86):** Knock Threshold Factor (Channel 2, Cylinder Slot 4) was on the table next to the
+  right one and has moved. If you edited it with an earlier release, set the old one back to stock.
+- **FastECU picks the right protocol by itself** for every ROM: the SH72531 and MPC574xR files now name FastECU's protocol for
+  their ECU. With that, FastECU (0.1.0-beta.9 or later) corrects the checksum on save for every ROM except the 1.5 MB
+  MPC574xR ones, which still need the checksum tool (FastECU has the wrong size for that ECU).
+- **SH7058 RomRaider files** name the CAN flash method, as the EcuFlash files already did, instead of the 2005–2007 K-Line one.
 - **READMEs brought up to date** and laid out like the ones in subaru-dit-defs:
   - Logging needs only the regular RomRaider 1.2.0 or later: SUBUDS is part of it, so no special build is needed.
-  - The FastECU protocol for each ECU, which ROMs FastECU corrects the checksum of, and which ones need the checksum tool.
+  - The FastECU protocol for each ECU.
   - New: which ROMs have no definition yet, notes on individual ROMs, and credits.
-- **Logger:** clearer parameter descriptions. The parameters and their addresses are unchanged.
-- **Release zips:** from the next release, every zip has a folder per ECU, with the checksum tool in `checksum/`.
+- **Logger: six parameters on more ROMs:** Cruise Control Set Speed on the 2013–2020 BRZ; Throttle Plate Angle, Manifold
+  Relative Pressure and Manifold Vacuum on the 2022+ BRZ / GR86; Target Idle Speed and
+  Exhaust Temperature (Estimated) on the 2019 Forester 2.0i (XS1…).
+- **Logger:** clearer parameter descriptions. Cruise Control Set Speed now says what it shows: the speed the control is
+  working to, which follows vehicle speed while cruise is off. Existing parameters and their addresses are unchanged.
+- **Release zips:** every zip now has a folder per ECU, with the checksum tool in `checksum/`.
 
 ## v0.1.7.1-beta (2026-12-21)
 
