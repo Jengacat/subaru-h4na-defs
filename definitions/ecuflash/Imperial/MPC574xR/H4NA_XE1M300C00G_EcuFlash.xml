@@ -8,12 +8,12 @@
   <internalidaddress>1C040</internalidaddress>
   <internalidstring>XE1M300C00G</internalidstring>
   <ecuid>CA21717007</ecuid>
-  <year />
-  <market />
+  <year>2020</year>
+  <market>USDM</market>
   <make>Subaru</make>
-  <model />
-  <submodel />
-  <transmission />
+  <model>Impreza</model>
+  <submodel>FB20</submodel>
+  <transmission>MT</transmission>
   <memmodel>Generic4096K</memmodel>
   <flashmethod>sub_ecu_denso_1n83m_4m_can</flashmethod>
   <checksummodule />
@@ -545,6 +545,10 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
  <table name="Catalyst Temperature Exotherm (MAF x Temperature)" address="2b8ab0">
   <table name="Mass Airflow" address="2b5a0c" />
   <table name="Stage 1 Temperature" address="2b5a4c" />
+ </table>
+ <table name="CL Fueling Target Compensation (Load) (Highway Speed)" address="2ba32c">
+  <table name="Engine Load" address="2b6d90" />
+  <table name="Engine Speed" address="2ba2d0" />
  </table>
  <table name="Rear O2 Learning Upper Threshold" category="Fueling - Rear O2 Feedback" address="2b3c54" type="3D" level="1" scaling="lambda float 4fbff5">
   <table name="Engine Load" type="X Axis" address="2b3c4c" elements="1" scaling="g/rev float 94a01e" />
@@ -2197,21 +2201,25 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" address="2bef2c" elements="4" scaling="rpm float ce021b" />
   <description>Target rail pressure while cranking.</description>
  </table>
- <table name="Fuel Rail Pressure Target (Single Injection)" address="2c385c">
-  <table name="Engine Load" address="2c139c" />
-  <table name="Engine Speed" address="2bef3c" />
+ <table name="Fuel Rail Pressure Target (Single Injection)" category="Fuel Pressure" address="2c385c" type="3D" level="2" scaling="psi uint8 353d07">
+  <table name="Engine Load" type="X Axis" address="2c139c" elements="13" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="2bef3c" elements="16" scaling="rpm float ce021b" />
+  <description>Target rail pressure, single injection.</description>
  </table>
- <table name="Fuel Rail Pressure Target (Double Injection)" address="2c392c">
-  <table name="Engine Load" address="2c13d0" />
-  <table name="Engine Speed" address="2bef7c" />
+ <table name="Fuel Rail Pressure Target (Double Injection)" category="Fuel Pressure" address="2c392c" type="3D" level="2" scaling="psi uint8 353d07">
+  <table name="Engine Load" type="X Axis" address="2c13d0" elements="13" scaling="g/rev float 5c1df9" />
+  <table name="Engine Speed" type="Y Axis" address="2bef7c" elements="16" scaling="rpm float ce021b" />
+  <description>Target rail pressure, double injection.</description>
  </table>
- <table name="Fuel Rail Pressure Target (Triple Injection)" address="2c39fc">
-  <table name="Engine Load" address="2c1404" />
-  <table name="Engine Speed" address="2befbc" />
+ <table name="Fuel Rail Pressure Target (Triple Injection)" category="Fuel Pressure" address="2c39fc" type="3D" level="2" scaling="psi uint8 353d07">
+  <table name="Engine Load" type="X Axis" address="2c1404" elements="13" scaling="g/rev float 5c1df9" />
+  <table name="Engine Speed" type="Y Axis" address="2befbc" elements="16" scaling="rpm float ce021b" />
+  <description>Target rail pressure, triple injection.</description>
  </table>
- <table name="Fuel Rail Pressure Target (Quadruple Injection)" address="2bca15">
-  <table name="Engine Load" address="2bc3a0" />
-  <table name="Engine Speed" address="2bc3a4" />
+ <table name="Fuel Rail Pressure Target (Quadruple Injection)" category="Fuel Pressure" address="2bca15" type="3D" level="2" scaling="psi uint8 353d07">
+  <table name="Engine Load" type="X Axis" address="2bc3a0" elements="1" scaling="g/rev float 94a01e" />
+  <table name="Engine Speed" type="Y Axis" address="2bc3a4" elements="1" scaling="rpm float ce021b" />
+  <description>Target rail pressure, quadruple injection.</description>
  </table>
  <table name="Injection Timing Cold Adder (Single Injection, 1st, Closed Throttle)" address="2c3cc4">
   <table name="Engine Load" address="2c146c" />
@@ -2737,6 +2745,14 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Coolant Temperature" type="X Axis" address="2bca54" elements="16" scaling="F float 1503f6" />
   <table name="Engine Load" type="Y Axis" address="2c19e4" elements="5" scaling="g/rev float fd1c58" />
   <description>This is the compensation to the closed loop base fueling target based on coolant temp. Other compensations (some undefined), are also applied. This table is used while the TGV close request is off (valves open), 'CL Fueling Target Compensation (ECT)' while it is on; the switch is immediate.</description>
+ </table>
+ <table name="CL Fueling Target Compensation (Load) (EGR Active)" address="2c68ac">
+  <table name="Engine Load" address="2c1a20" />
+  <table name="Engine Speed" address="2c6850" />
+ </table>
+ <table name="CL Fueling Target Compensation (Load)" address="2c6b04">
+  <table name="Engine Load" address="2c1a4c" />
+  <table name="Engine Speed" address="2c6aa8" />
  </table>
  <table name="Exhaust Temperature Estimate 1 A" category="Fueling - Exhaust Temperature Model" address="2c6d44" type="3D" level="1" scaling="F uint16 4c93cb">
   <table name="Engine Load" type="X Axis" address="2c1a78" elements="13" scaling="g/rev float 94a01e" />
@@ -3777,36 +3793,38 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Target Idle Speed" type="Y Axis" address="2ce45c" elements="4" scaling="rpm float ce021b" />
   <description>As above, other throttle state.</description>
  </table>
- <table name="Idle Ignition Speed Correction (RPM Drop) Off Idle" address="2cfd9c">
-  <table name="RPM Drop" address="2cfd78" />
-  <table name="Target Idle Speed" address="2ce494" />
+ <table name="Idle Ignition Speed Correction (RPM Drop) Off Idle" category="Ignition Timing - Idle" address="2cfd9c" type="3D" level="1" scaling="deg uint8 6812d9">
+  <table name="RPM Drop" type="X Axis" address="2cfd78" elements="9" scaling="rpm float ce021b" />
+  <table name="Target Idle Speed" type="Y Axis" address="2ce494" elements="4" scaling="rpm float ce021b" />
+  <description>As above, other throttle state.</description>
  </table>
  <table name="Idle Ignition Speed Correction (RPM Error)" category="Ignition Timing - Idle" address="2ce4dc" type="3D" level="1" scaling="deg uint8 6812d9">
   <table name="RPM Error" type="X Axis" address="2ce4a4" elements="10" scaling="rpm float ce021b" />
   <table name="Target Idle Speed" type="Y Axis" address="2ce4cc" elements="4" scaling="rpm float ce021b" />
   <description>Timing added at idle by the gap below the target speed, after start.</description>
  </table>
- <table name="Idle Ignition Speed Correction (RPM Drop)" address="2cfde4">
-  <table name="RPM Drop" address="2cfdc0" />
-  <table name="Target Idle Speed" address="2ce504" />
+ <table name="Idle Ignition Speed Correction (RPM Drop)" category="Ignition Timing - Idle" address="2cfde4" type="3D" level="1" scaling="deg uint8 6812d9">
+  <table name="RPM Drop" type="X Axis" address="2cfdc0" elements="9" scaling="rpm float ce021b" />
+  <table name="Target Idle Speed" type="Y Axis" address="2ce504" elements="4" scaling="rpm float ce021b" />
+  <description>Timing added at idle as engine speed falls, after start.</description>
  </table>
- <table name="Idle Ignition Speed Correction (RPM Error) Settled Off Idle" address="2d0354">
-  <table name="RPM Error" address="2cfe08" />
-  <table name="Target Idle Speed" address="2cfe34" />
- </table>
- <table name="Idle Ignition Speed Correction (RPM Error) Settled" address="2d038c">
-  <table name="RPM Error" address="2cfe48" />
-  <table name="Target Idle Speed" address="2cfe74" />
- </table>
- <table name="Idle Ignition Speed Correction (RPM Drop) Above Target Off Idle" category="Ignition Timing - Idle" address="2d3258" type="3D" level="1" scaling="deg uint8 f8eed7">
-  <table name="RPM Drop" type="X Axis" address="2cfe88" elements="13" scaling="rpm float ce021b" />
-  <table name="Target Idle Speed" type="Y Axis" address="2cfebc" elements="5" scaling="rpm float ce021b" />
+ <table name="Idle Ignition Speed Correction (RPM Error) Settled Off Idle" category="Ignition Timing - Idle" address="2d0354" type="3D" level="1" scaling="deg uint8 f8eed7">
+  <table name="RPM Error" type="X Axis" address="2cfe08" elements="11" scaling="rpm float ce021b" />
+  <table name="Target Idle Speed" type="Y Axis" address="2cfe34" elements="5" scaling="rpm float ce021b" />
   <description>As above, other throttle state.</description>
  </table>
- <table name="Idle Ignition Speed Correction (RPM Drop) Above Target" category="Ignition Timing - Idle" address="2d329c" type="3D" level="1" scaling="deg uint8 f8eed7">
-  <table name="RPM Drop" type="X Axis" address="2cfed0" elements="13" scaling="rpm float ce021b" />
-  <table name="Target Idle Speed" type="Y Axis" address="2cff04" elements="5" scaling="rpm float ce021b" />
-  <description>Timing added while engine speed is above the target.</description>
+ <table name="Idle Ignition Speed Correction (RPM Error) Settled" category="Ignition Timing - Idle" address="2d038c" type="3D" level="1" scaling="deg uint8 f8eed7">
+  <table name="RPM Error" type="X Axis" address="2cfe48" elements="11" scaling="rpm float ce021b" />
+  <table name="Target Idle Speed" type="Y Axis" address="2cfe74" elements="5" scaling="rpm float ce021b" />
+  <description>Timing added at idle by the gap to the target speed once settled.</description>
+ </table>
+ <table name="Idle Ignition Speed Correction (RPM Drop) Above Target Off Idle" address="2d3258">
+  <table name="RPM Drop" address="2cfe88" />
+  <table name="Target Idle Speed" address="2cfebc" />
+ </table>
+ <table name="Idle Ignition Speed Correction (RPM Drop) Above Target" address="2d329c">
+  <table name="RPM Drop" address="2cfed0" />
+  <table name="Target Idle Speed" address="2cff04" />
  </table>
  <table name="Start Ignition Timing Initial (ECT x RPM) (Closed Throttle)" category="Ignition Timing - Start" address="2d32e0" type="3D" level="2" scaling="deg uint8 cd5635">
   <table name="Coolant Temperature" type="X Axis" address="2ccccc" elements="16" scaling="F float 1503f6" />
@@ -5236,65 +5254,80 @@ Cruise / Non-Cruise are the community names: the ECU uses the Cruise table while
   <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
   <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, High IAM)" address="2d8f9c">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, High IAM)" category="Throttle - Requested Torque" address="2d8f9c" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, High IAM)" address="2d9290">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, High IAM)" category="Throttle - Requested Torque" address="2d9290" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, High IAM)" address="2d9584">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, High IAM)" category="Throttle - Requested Torque" address="2d9584" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, Low IAM)" address="2d9878">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, Low IAM)" category="Throttle - Requested Torque" address="2d9878" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, Low IAM)" address="2d9c08">
-  <table name="Torque Ratio" address="2d9b6c" />
-  <table name="Engine Speed" address="2d9bc0" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, Low IAM)" category="Throttle - Requested Torque" address="2d9c08" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d9b6c" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d9bc0" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, Low IAM)" address="2d9efc">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, Low IAM)" category="Throttle - Requested Torque" address="2d9efc" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, Low IAM)" address="2da1f0">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, Low IAM)" category="Throttle - Requested Torque" address="2da1f0" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, High IAM, EyeSight Cruise)" address="2da4e4">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, High IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2da4e4" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, High IAM, EyeSight Cruise)" address="2da7d8">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, High IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2da7d8" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, High IAM, EyeSight Cruise)" address="2daacc">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, High IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2daacc" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, Low IAM, EyeSight Cruise)" address="2dadc0">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Off, Low IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2dadc0" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, High IAM, EyeSight Cruise)" address="2db0b4">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, High IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2db0b4" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, Low IAM, EyeSight Cruise)" address="2db3a8">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Closed, EGR Active, Low IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2db3a8" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, Low IAM, EyeSight Cruise)" address="2db69c">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Off, Low IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2db69c" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
- <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, Low IAM, EyeSight Cruise)" address="2db990">
-  <table name="Torque Ratio" address="2d8a08" />
-  <table name="Engine Speed" address="2d8a5c" />
+ <table name="Throttle Opening from Target Torque (TGV Open, EGR Active, Low IAM, EyeSight Cruise)" category="Throttle - Requested Torque" address="2db990" type="3D" level="2" scaling="deg uint16 a6b926">
+  <table name="Torque Ratio" type="X Axis" address="2d8a08" elements="21" scaling="ratio float dc745a" />
+  <table name="Engine Speed" type="Y Axis" address="2d8a5c" elements="18" scaling="rpm float ce021b" />
+  <description>Throttle angle for a share of the maximum torque at this rpm. The eight maps are blended by the TGV position, the EGR opening and IAM; this set is used while EyeSight adaptive cruise is in control.</description>
  </table>
  <table name="Knock Deviation Gain (Channel 0)" category="Knock Detection" address="2ccbfa" type="2D" level="1" scaling="gain uint16 dc2857">
   <table name="Engine Speed" type="Y Axis" address="2cc9b0" elements="1" scaling="rpm float ce021b" />

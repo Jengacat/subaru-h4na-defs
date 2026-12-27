@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.8.2-beta (2026-12-27)
+
+- **Fixed: EGR Target Steps on the 2.5 L (FB25) ROMs.** On seven of them (XE1F600B, XE1J301m00G, XE1J301n00G, XE1M300a00G, XE1M301a00G, XE1M501a00G and
+  XE1P101a00G) these names were on correction tables that are all zero in stock, not on the EGR maps. They are on the real maps now, and the
+  five other FB25 ROMs, which had no EGR maps, have them too. **If you edited EGR Target Steps on one of the seven, you added steps to the EGR target
+  instead of setting it: put those tables back to zero.** They are now called "EGR Target Steps Adder High ECT".
+- **2.5 L (FB25) ROMs: 100 to 122 new tables each** on 12 ROMs (2019 to 2021 Forester, 2020 Legacy and Outback). Read from the code, not tested on a car.
+  - **Thermo control valve,** the electric valve that replaces the thermostat, with its target coolant temperature by RPM and load. Only the FB25 has it.
+  - Radiator fan stages and duty. On this engine they count degrees above the valve's target, not coolant temperature.
+  - Base timing added as the coolant gets hotter or colder than 90 C, and the same for open loop fuel (zero in stock).
+  - Throttle opening from target torque, fuel rail pressure targets, ignition dwell, idle timing by RPM error and RPM drop, fine and rough knock
+    correction ranges, the MAF frequency limits.
+  - The neutral / park rev limit, and a second rev limit the ECU uses while a fault is present. **Raise it together with the main one.**
+- **MPC574xR: CL Fueling Target Compensation (Load),** the closed loop fuel target by load and RPM, with an EGR Active version, as on SH72531. Some
+  ROMs also have a (Catalyst Monitor) pair, and many US ones a (Highway Speed) map that takes over after a while above 100 km/h. Not on the 2019
+  Forester 2.0i (XS1…); only the (Highway Speed) map on XHVK402A and XHVN103A00G.
+- **Car labels:** XE1J301n00G is a 2020 Outback, not a Legacy. 18 US ROMs that had no car listed now have one.
+
 ## v0.1.8.1-beta (2026-12-26)
 
 - **Three more 2013–2020 BRZ ROMs (558 in all),** with logging: ZA1JD00D (2015 US automatic), ZA1JF00C (2016 US manual) and ZA1JN10D (2018 US automatic, the
