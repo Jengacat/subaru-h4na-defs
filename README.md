@@ -6,7 +6,7 @@ The definitions were built from my own analysis of stock ROMs. Every table in ev
 that ROM's own code, and its name and description come from what the code does with it. Tables whose purpose isn't
 known yet are left out.
 
-Across the 555 supported ROMs, each definition averages roughly **950 entries**: about 810 maps and curves and
+Across the 558 supported ROMs, each definition averages roughly **940 entries**: about 810 maps and curves and
 about 130 single values and switches. On top of that, each has a switch for every trouble code (about 190 to 450,
 depending on the ECU). The exact count for each ROM is in the [ROM lists](#rom-lists).
 
@@ -90,7 +90,7 @@ Use **[RomRaider 1.2.0](https://github.com/RomRaider/RomRaider/releases)** or la
 
 **SUBUDS** is the way to log these cars. It's a RomRaider logger protocol (in RomRaider since 1.2.0) that reads values
 straight from the ECU's RAM over CAN, using diagnostic services the ECU allows without a security unlock, so it works
-on a stock or tuned ROM with no reflash. One logger file, `logger/H4NA_Logger_SUBUDS.xml`, covers 387 ROMs: every
+on a stock or tuned ROM with no reflash. One logger file, `logger/H4NA_Logger_SUBUDS.xml`, covers 390 ROMs: every
 SH72531 and MPC574xR ROM in the [ROM lists](#rom-lists), with one logger protocol per ECU:
 
 - **SH725XX**: the SH72531 ECUs, 2013–2020 BRZ included. 86 parameters across the ROMs.
@@ -583,7 +583,7 @@ The ECU column says which files a ROM uses: SH7058, SH72531 or MPC574xR (for the
 </details>
 
 <details>
-<summary><b>BRZ (2013–2020)</b>: 55 ROMs, 2013–2020</summary>
+<summary><b>BRZ (2013–2020)</b>: 58 ROMs, 2013–2020</summary>
 
 | Model | Model year | Engine | Transmission | Market | ROM (calibration ID) | ECU | Tables, scalars & switches | DTCs |
 |---|---|---|---|---|---|---|---|---|
@@ -635,8 +635,11 @@ The ECU column says which files a ROM uses: SH7058, SH72531 or MPC574xR (for the
 | BRZ | 2013 | FA20 | MT | USA | **ZA1J700C** | SH72531, 1.25 MB | 684 | 195 |
 | BRZ | 2013 | FA20 | MT | USA | **ZA1JB01C** | SH72531, 1.25 MB | 690 | 197 |
 | BRZ | 2014 | FA20 | MT | USA | **ZA1JB00C** | SH72531, 1.25 MB | 690 | 197 |
+| BRZ | 2015 | FA20 | AT | USA | **ZA1JD00D** | SH72531, 1.25 MB | 705 | 186 |
+| BRZ | 2016 | FA20 | MT | USA | **ZA1JF00C** | SH72531, 1.25 MB | 704 | 186 |
 | BRZ | 2017 | FA20 | AT | USA | **ZA1JK01D** | SH72531, 1.25 MB | 723 | 186 |
 | BRZ | 2017 | FA20 | MT | USA | **ZA1JK10C** | SH72531, 1.25 MB | 725 | 186 |
+| BRZ | 2018 | FA20 | AT | USA | **ZA1JN10D** | SH72531, 1.25 MB | 710 | 186 |
 | BRZ | 2018 | FA20 | AT | USA | **ZA1JN11D** | SH72531, 1.25 MB | 710 | 186 |
 | BRZ | 2018 | FA20 | MT | USA | **ZA1JN20C** | SH72531, 1.25 MB | 711 | 186 |
 | BRZ | 2019 | FA20 | AT | USA | **ZA1JS01D** | SH72531, 1.25 MB | 707 | 186 |

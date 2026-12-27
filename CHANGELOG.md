@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.8.1-beta (2026-12-26)
+
+- **Three more 2013–2020 BRZ ROMs (558 in all),** with logging: ZA1JD00D (2015 US automatic), ZA1JF00C (2016 US manual) and ZA1JN10D (2018 US automatic, the
+  version before ZA1JN11D).
+
 ## v0.1.8-beta (2026-12-24)
 
 - **Fixed: tables that showed 0 everywhere and saved garbage if edited.** 672 tables on 220 ROMs had a wrong scale: every MPC574xR ROM except the

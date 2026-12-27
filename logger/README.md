@@ -2,7 +2,7 @@
 
 A file for **RomRaider Logger**, to log your car over the OBD port with a J2534 cable (Tactrix OpenPort 2.0 or similar).
 `H4NA_Logger_SUBUDS.xml` covers every SH72531 and MPC574xR ROM this repo supports, BRZ and GR86 included
-(387 ROMs).
+(390 ROMs).
 
 ## Which file do I use?
 
@@ -51,92 +51,92 @@ A parameter is listed for a ROM only where that ROM's code was read for it, so t
 
 | ID | Parameter | Units | SH725XX ROMs | MPC574XR ROMs | What it is |
 |---|---|---|---|---|---|
-| P8 | Engine Speed | rpm | 192 | 195 | Engine speed as the engine control uses it. |
-| P2 | Coolant Temperature | F, C | 192 | 195 | Engine coolant temperature. |
-| P11 | Intake Air Temperature | F, C | 192 | 195 | Intake air temperature. |
-| P12 | Mass Airflow | g/s | 192 | 195 | Measured mass airflow. |
-| P18 | MAF Sensor Voltage | V | 45 | — | Mass airflow sensor voltage. |
-| H01 | Engine Load | g/rev | 192 | 195 | Engine load: intake air mass per revolution. |
-| H02 | Engine Load (Relative) | % | 55 | 36 | Engine load as a percentage. |
-| P7 | Manifold Absolute Pressure | psia, kPa, mmHg | 192 | 195 | Intake manifold pressure. |
-| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 150 | 27 | Intake manifold pressure relative to atmospheric. |
-| P24 | Barometric Pressure | psia, kPa, mmHg | 192 | 195 | Atmospheric pressure. |
-| P9 | Vehicle Speed | km/h, mph | 192 | 195 | Vehicle speed. |
-| P30 | Accelerator Pedal Angle | % | 190 | 195 | Accelerator pedal position. |
-| P74 | Throttle Opening | % | 192 | 195 | Throttle plate opening. |
-| P17 | Battery Voltage | V | 192 | 195 | Battery voltage. |
+| P8 | Engine Speed | rpm | 195 | 195 | Engine speed as the engine control uses it. |
+| P2 | Coolant Temperature | F, C | 195 | 195 | Engine coolant temperature. |
+| P11 | Intake Air Temperature | F, C | 195 | 195 | Intake air temperature. |
+| P12 | Mass Airflow | g/s | 195 | 195 | Measured mass airflow. |
+| P18 | MAF Sensor Voltage | V | 48 | — | Mass airflow sensor voltage. |
+| H01 | Engine Load | g/rev | 195 | 195 | Engine load: intake air mass per revolution. |
+| H02 | Engine Load (Relative) | % | 58 | 36 | Engine load as a percentage. |
+| P7 | Manifold Absolute Pressure | psia, kPa, mmHg | 195 | 195 | Intake manifold pressure. |
+| P25 | Manifold Relative Pressure | psi, kPa, mmHg | 151 | 27 | Intake manifold pressure relative to atmospheric. |
+| P24 | Barometric Pressure | psia, kPa, mmHg | 195 | 195 | Atmospheric pressure. |
+| P9 | Vehicle Speed | km/h, mph | 195 | 195 | Vehicle speed. |
+| P30 | Accelerator Pedal Angle | % | 193 | 195 | Accelerator pedal position. |
+| P74 | Throttle Opening | % | 195 | 195 | Throttle plate opening. |
+| P17 | Battery Voltage | V | 195 | 195 | Battery voltage. |
 | P46 | Alternator Duty | % | 131 | 134 | Alternator field duty. |
-| P38 | Purge Valve Duty | % | 192 | 195 | Evaporative purge valve duty. |
-| P78 | Fuel Rail Pressure | psi, MPa | 55 | 167 | Direct-injection fuel rail pressure. |
-| P90 | Knock Learning (IAM) | IAM (0-1), DAM (0-16) | 192 | 189 | Ignition advance multiplier: the learned share of the knock advance that is applied. |
-| P10 | Ignition Timing | degrees | 192 | 195 | Ignition timing, as the ECU reports it for OBD (degrees before top dead centre). |
-| P3 | Short-Term Fuel Trim | % | 192 | 195 | Closed-loop fuel correction (short-term fuel trim), as reported for OBD. |
-| P4 | Long-Term Fuel Trim (Learned Cell) | % | 192 | 195 | A/F learning of the current airflow range (long-term fuel trim), as reported for OBD. |
-| E10 | Feedback Knock Correction | degrees | 192 | 189 | Fast knock correction: timing pulled (negative) or returned while knock is detected. |
-| E12 | Fine Learning Knock Correction (Applied) | degrees | 55 | 32 | The learned knock correction of the current RPM/load range, as applied (capped and filtered). |
+| P38 | Purge Valve Duty | % | 195 | 195 | Evaporative purge valve duty. |
+| P78 | Fuel Rail Pressure | psi, MPa | 58 | 167 | Direct-injection fuel rail pressure. |
+| P90 | Knock Learning (IAM) | IAM (0-1), DAM (0-16) | 195 | 189 | Ignition advance multiplier: the learned share of the knock advance that is applied. |
+| P10 | Ignition Timing | degrees | 195 | 195 | Ignition timing, as the ECU reports it for OBD (degrees before top dead centre). |
+| P3 | Short-Term Fuel Trim | % | 195 | 195 | Closed-loop fuel correction (short-term fuel trim), as reported for OBD. |
+| P4 | Long-Term Fuel Trim (Learned Cell) | % | 195 | 195 | A/F learning of the current airflow range (long-term fuel trim), as reported for OBD. |
+| E10 | Feedback Knock Correction | degrees | 195 | 189 | Fast knock correction: timing pulled (negative) or returned while knock is detected. |
+| E12 | Fine Learning Knock Correction (Applied) | degrees | 58 | 32 | The learned knock correction of the current RPM/load range, as applied (capped and filtered). |
 | L07 | Total Knock Correction | degrees | 137 | 157 | Learned knock correction of the current RPM/load range plus the feedback knock correction. |
-| P13 | Commanded Throttle | % | 192 | 195 | Commanded throttle actuator position, as reported for OBD. |
-| H12 | Commanded Lambda | lambda, AFR (gasoline) | 192 | 30 | Commanded air/fuel equivalence ratio (lambda), as reported for OBD. |
-| H03 | Engine Oil Temperature | F, C | 192 | 195 | Engine oil temperature. |
-| H04 | Ambient Air Temperature | F, C | 192 | 195 | Ambient air temperature. |
-| H05 | Target Idle Speed | rpm | 192 | 195 | Idle speed target. |
-| H07 | Requested Torque | ft-lb, Nm | 188 | 134 | Torque requested from the engine; the target throttle tables are looked up with it (2013-2020 BRZ: with its ratio, H83). |
+| P13 | Commanded Throttle | % | 195 | 195 | Commanded throttle actuator position, as reported for OBD. |
+| H12 | Commanded Lambda | lambda, AFR (gasoline) | 195 | 30 | Commanded air/fuel equivalence ratio (lambda), as reported for OBD. |
+| H03 | Engine Oil Temperature | F, C | 195 | 195 | Engine oil temperature. |
+| H04 | Ambient Air Temperature | F, C | 195 | 195 | Ambient air temperature. |
+| H05 | Target Idle Speed | rpm | 195 | 195 | Idle speed target. |
+| H07 | Requested Torque | ft-lb, Nm | 191 | 134 | Torque requested from the engine; the target throttle tables are looked up with it (2013-2020 BRZ: with its ratio, H83). |
 | H08 | Torque Reduction Request | % | 120 | 30 | Torque reduction requested from the engine. |
-| H09 | Exhaust Temperature (Estimated) | F, C | 15 | 150 | Modelled exhaust temperature. |
-| H10 | Port Injection Ratio | % | 55 | — | Share of the fuel delivered by the port injectors. |
-| P58 | A/F Sensor #1 | AFR, lambda | 192 | 195 | Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34. |
-| H11 | Front A/F Sensor Current | mA | 192 | 195 | Front air/fuel sensor current. |
-| P21 | Fuel Injector Pulse Width | ms, us | 192 | 58 | Fuel injector pulse width: base fuel with trims and compensations, without injector latency. On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors. |
-| H37 | Fuel Injector Latency | ms, us | 192 | 58 | Injector latency the ECU adds to the pulse width (from the injector latency table, battery voltage). |
+| H09 | Exhaust Temperature (Estimated) | F, C | 16 | 150 | Modelled exhaust temperature. |
+| H10 | Port Injection Ratio | % | 58 | — | Share of the fuel delivered by the port injectors. |
+| P58 | A/F Sensor #1 | AFR, lambda | 195 | 195 | Front A/F sensor reading: the sensor signal through the sensor scaling table, corrected for atmospheric pressure (1.0 while the sensor is not active). The value the ECU reports for OBD PIDs 24/34. |
+| H11 | Front A/F Sensor Current | mA | 195 | 195 | Front air/fuel sensor current. |
+| P21 | Fuel Injector Pulse Width | ms, us | 195 | 58 | Fuel injector pulse width: base fuel with trims and compensations, without injector latency. On the 2022+ BRZ / GR86 (MPC574xR, FA24, port and direct injection) this is the port injectors. |
+| H37 | Fuel Injector Latency | ms, us | 195 | 58 | Injector latency the ECU adds to the pulse width (from the injector latency table, battery voltage). |
 | P48 | Intake Cam Angle | degrees | 105 | — | Intake camshaft (AVCS) advance angle. |
-| P82 | Cruise Control Set Speed | km/h, mph | 184 | — | Speed the cruise control is working to. With cruise on it ramps to the set speed; with cruise off it follows vehicle speed. |
+| P82 | Cruise Control Set Speed | km/h, mph | 187 | — | Speed the cruise control is working to. With cruise on it ramps to the set speed; with cruise off it follows vehicle speed. |
 | H21 | Throttle Plate Angle | degrees | 116 | 187 | Throttle plate angle. MPC574xR (FB): the angle its Throttle Above Offset is worked out from, with the ECU's fail-safe value (7 or 9 deg) in its place on a throttle sensor fault. |
 | H22 | Battery Temperature | F, C | 111 | — | Battery temperature. |
 | H23 | Cold Start Timing Retard | degrees | 122 | — | Ignition timing retard applied for catalyst warm-up after a cold start. |
-| H36 | Gear (Calculated) | gear | 127 | 187 | Gear the ECU has worked out (0 = neutral), from the transmission or from engine speed over vehicle speed. MPC574xR: the gear its Gear-axis tables (torque limits, cruise) are looked up with. |
+| H36 | Gear (Calculated) | gear | 128 | 187 | Gear the ECU has worked out (0 = neutral), from the transmission or from engine speed over vehicle speed. MPC574xR: the gear its Gear-axis tables (torque limits, cruise) are looked up with. |
 | H38 | TGVs Closed | state | 137 | — | Both tumble generator valves closed (1), from the TGV switches or position sensors (under 20 %). The ECU uses the Cruise (TGV Closed) fuel tables while this is 1 and the Non-Cruise (TGV Open) ones otherwise. |
 | H39 | TGVs Open | state | 134 | — | Both tumble generator valves open (1): switches, or position sensors at 80 % or over. 0 for both flags while the valves move. |
 | H40 | TGV Position Right | % | 48 | — | Right (bank 1, cylinders 1 and 3) TGV position sensor (% open), on ROMs with TGV position sensors. |
 | H41 | TGV Position Left | % | 48 | — | Left (bank 2, cylinders 2 and 4) TGV position sensor (% open), on ROMs with TGV position sensors. |
-| H44 | Misfire Count Cylinder 1 | count | 192 | 195 | Misfires the ECU has counted on cylinder 1 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
-| H45 | Misfire Count Cylinder 2 | count | 192 | 195 | Misfires the ECU has counted on cylinder 2 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
-| H46 | Misfire Count Cylinder 3 | count | 192 | 195 | Misfires the ECU has counted on cylinder 3 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
-| H47 | Misfire Count Cylinder 4 | count | 192 | 195 | Misfires the ECU has counted on cylinder 4 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
-| H48 | Misfire Count Total | count | 192 | 195 | Misfires the ECU has counted on all cylinders this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
+| H44 | Misfire Count Cylinder 1 | count | 195 | 195 | Misfires the ECU has counted on cylinder 1 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
+| H45 | Misfire Count Cylinder 2 | count | 195 | 195 | Misfires the ECU has counted on cylinder 2 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
+| H46 | Misfire Count Cylinder 3 | count | 195 | 195 | Misfires the ECU has counted on cylinder 3 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
+| H47 | Misfire Count Cylinder 4 | count | 195 | 195 | Misfires the ECU has counted on cylinder 4 this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
+| H48 | Misfire Count Total | count | 195 | 195 | Misfires the ECU has counted on all cylinders this driving cycle. Cleared at start-up, and again after the first 200-revolution windows if they held few misfires. |
 | H63 | A/F Sensor #1 (Filtered) | lambda, AFR | 112 | 144 | The front A/F sensor lambda after the ECU's filter, as its Lambda-axis tables are looked up with. |
 | H69 | Fuel Injector Pulse Width (Before Low Pulse Width Compensation) | us, ms | 137 | 28 | Injector pulse width before "Low Pulse Width Fuel Injector Compensation", which is looked up with it (its Injector Pulse Width axis, 300-650 us). P21 is this times that compensation. |
-| H70 | Manifold Vacuum | mmHg, kPa, inHg, psi | 179 | 189 | Atmospheric pressure less manifold absolute pressure, as the Manifold Vacuum axis tables (Airflow Adder, purge flow and duty, tip-in) are looked up with it. Positive is vacuum. |
-| H76 | Radiator Fan Command | state | 155 | 183 | Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR ROMs fault and after-run branches also set 3 or 4. |
-| H79 | Fuel Injector Pulse Width Cylinder 1 | ms, us | 192 | — | Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37). |
-| H80 | Fuel Injector Pulse Width Cylinder 2 | ms, us | 192 | — | Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37). |
-| H81 | Fuel Injector Pulse Width Cylinder 3 | ms, us | 192 | — | Pulse width the cylinder 3 injector is given, after its per-injector compensation, without latency (H37). |
-| H82 | Fuel Injector Pulse Width Cylinder 4 | ms, us | 192 | — | Pulse width the cylinder 4 injector is given, after its per-injector compensation, without latency (H37). |
-| H71 | Clutch Switch | state | 70 | 40 | Clutch switch: 1 as soon as the input is on, 0 after it has been off for 74 samples. Manual-transmission calibrations only. |
-| H72 | Brake Switch | state | 192 | 193 | Brake switch. |
-| H73 | Stop Light Switch | state | 192 | 193 | Stop light switch. The P0504 check compares it with the brake switch (H72). |
-| H74 | Neutral Position Switch | state | 192 | 193 | Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check. |
-| H75 | A/C Switch | state | 192 | 193 | A/C switch: the A/C request input, or a second request the ECU receives. |
-| H65 | Radiator Fan Stage (Coolant Request) | stage | 155 | 183 | Radiator fan stage the coolant temperature asks for: 0 off, 1 stage 1, 2 stage 2, with the on/off hysteresis of the Radiator Fan Stage constants. Other requests (vehicle speed, A/C) are combined with it afterwards, so the fan can run when this reads 0. |
-| H24 | Intake Cam Angle (Bank 1) | degrees | 190 | 159 | Intake camshaft (AVCS) angle, bank 1, as the cam control uses it. |
-| H25 | Intake Cam Angle (Bank 2) | degrees | 191 | 159 | Intake camshaft (AVCS) angle, bank 2, as the cam control uses it. |
-| H26 | Intake Cam Target (Bank 1) | degrees | 190 | 159 | Intake camshaft (AVCS) target angle, bank 1. |
-| H27 | Intake Cam Target (Bank 2) | degrees | 191 | 159 | Intake camshaft (AVCS) target angle, bank 2. |
-| H28 | Exhaust Cam Angle (Bank 1) | degrees | 55 | 159 | Exhaust camshaft (AVCS) angle, bank 1, as the cam control uses it. |
-| H29 | Exhaust Cam Angle (Bank 2) | degrees | 55 | 159 | Exhaust camshaft (AVCS) angle, bank 2, as the cam control uses it. |
-| H30 | Exhaust Cam Target (Bank 1) | degrees | 55 | 159 | Exhaust camshaft (AVCS) target angle, bank 1. |
-| H31 | Exhaust Cam Target (Bank 2) | degrees | 55 | 159 | Exhaust camshaft (AVCS) target angle, bank 2. |
-| H32 | Intake Cam Error (Bank 1) | degrees | 190 | 159 | Intake camshaft (AVCS) error, bank 1: target less actual, as the cam control computes it (0 while the control is off). |
-| H33 | Intake Cam Error (Bank 2) | degrees | 191 | 159 | Intake camshaft (AVCS) error, bank 2: target less actual, as the cam control computes it (0 while the control is off). |
-| H34 | Exhaust Cam Error (Bank 1) | degrees | 55 | 159 | Exhaust camshaft (AVCS) error, bank 1: target less actual, as the cam control computes it (0 while the control is off). |
-| H35 | Exhaust Cam Error (Bank 2) | degrees | 55 | 159 | Exhaust camshaft (AVCS) error, bank 2: target less actual, as the cam control computes it (0 while the control is off). |
-| P15 | Rear O2 Sensor | V | 192 | 195 | Rear (downstream) oxygen sensor voltage, as reported for OBD. |
-| P35 | Fuel Level | % | 192 | 177 | Fuel tank level, as reported for OBD. |
-| H13 | Engine Load (Absolute) | % | 192 | 195 | Absolute load value, as reported for OBD: air mass per intake stroke against the engine's displacement. |
-| H15 | Throttle Position (Relative) | % | 192 | 195 | Relative throttle position, as reported for OBD. |
-| H16 | Throttle Position B | % | 192 | 195 | Second throttle position sensor, as reported for OBD. |
-| H17 | Accelerator Pedal Position D | % | 192 | 195 | First accelerator pedal position sensor, as reported for OBD. |
-| H18 | Accelerator Pedal Position E | % | 192 | 195 | Second accelerator pedal position sensor, as reported for OBD. |
-| H83 | Requested Torque Ratio | ratio | 55 | — | 2013-2020 BRZ: requested torque over Requested Torque Ratio Reference; the target throttle table is looked up with it. |
+| H70 | Manifold Vacuum | mmHg, kPa, inHg, psi | 182 | 189 | Atmospheric pressure less manifold absolute pressure, as the Manifold Vacuum axis tables (Airflow Adder, purge flow and duty, tip-in) are looked up with it. Positive is vacuum. |
+| H76 | Radiator Fan Command | state | 158 | 183 | Radiator fan stage the ECU commands, after the vehicle speed and A/C requests are combined with H65: 0 off, 1 stage 1, 2 stage 2. On MPC574xR ROMs fault and after-run branches also set 3 or 4. |
+| H79 | Fuel Injector Pulse Width Cylinder 1 | ms, us | 195 | — | Pulse width the cylinder 1 injector is given, after its per-injector compensation, without latency (H37). |
+| H80 | Fuel Injector Pulse Width Cylinder 2 | ms, us | 195 | — | Pulse width the cylinder 2 injector is given, after its per-injector compensation, without latency (H37). |
+| H81 | Fuel Injector Pulse Width Cylinder 3 | ms, us | 195 | — | Pulse width the cylinder 3 injector is given, after its per-injector compensation, without latency (H37). |
+| H82 | Fuel Injector Pulse Width Cylinder 4 | ms, us | 195 | — | Pulse width the cylinder 4 injector is given, after its per-injector compensation, without latency (H37). |
+| H71 | Clutch Switch | state | 71 | 40 | Clutch switch: 1 as soon as the input is on, 0 after it has been off for 74 samples. Manual-transmission calibrations only. |
+| H72 | Brake Switch | state | 195 | 193 | Brake switch. |
+| H73 | Stop Light Switch | state | 195 | 193 | Stop light switch. The P0504 check compares it with the brake switch (H72). |
+| H74 | Neutral Position Switch | state | 195 | 193 | Neutral position (inhibitor) switch input, the one the P0851 / P0852 monitors check. |
+| H75 | A/C Switch | state | 195 | 193 | A/C switch: the A/C request input, or a second request the ECU receives. |
+| H65 | Radiator Fan Stage (Coolant Request) | stage | 158 | 183 | Radiator fan stage the coolant temperature asks for: 0 off, 1 stage 1, 2 stage 2, with the on/off hysteresis of the Radiator Fan Stage constants. Other requests (vehicle speed, A/C) are combined with it afterwards, so the fan can run when this reads 0. |
+| H24 | Intake Cam Angle (Bank 1) | degrees | 193 | 159 | Intake camshaft (AVCS) angle, bank 1, as the cam control uses it. |
+| H25 | Intake Cam Angle (Bank 2) | degrees | 194 | 159 | Intake camshaft (AVCS) angle, bank 2, as the cam control uses it. |
+| H26 | Intake Cam Target (Bank 1) | degrees | 193 | 159 | Intake camshaft (AVCS) target angle, bank 1. |
+| H27 | Intake Cam Target (Bank 2) | degrees | 194 | 159 | Intake camshaft (AVCS) target angle, bank 2. |
+| H28 | Exhaust Cam Angle (Bank 1) | degrees | 58 | 159 | Exhaust camshaft (AVCS) angle, bank 1, as the cam control uses it. |
+| H29 | Exhaust Cam Angle (Bank 2) | degrees | 58 | 159 | Exhaust camshaft (AVCS) angle, bank 2, as the cam control uses it. |
+| H30 | Exhaust Cam Target (Bank 1) | degrees | 58 | 159 | Exhaust camshaft (AVCS) target angle, bank 1. |
+| H31 | Exhaust Cam Target (Bank 2) | degrees | 58 | 159 | Exhaust camshaft (AVCS) target angle, bank 2. |
+| H32 | Intake Cam Error (Bank 1) | degrees | 193 | 159 | Intake camshaft (AVCS) error, bank 1: target less actual, as the cam control computes it (0 while the control is off). |
+| H33 | Intake Cam Error (Bank 2) | degrees | 194 | 159 | Intake camshaft (AVCS) error, bank 2: target less actual, as the cam control computes it (0 while the control is off). |
+| H34 | Exhaust Cam Error (Bank 1) | degrees | 58 | 159 | Exhaust camshaft (AVCS) error, bank 1: target less actual, as the cam control computes it (0 while the control is off). |
+| H35 | Exhaust Cam Error (Bank 2) | degrees | 58 | 159 | Exhaust camshaft (AVCS) error, bank 2: target less actual, as the cam control computes it (0 while the control is off). |
+| P15 | Rear O2 Sensor | V | 195 | 195 | Rear (downstream) oxygen sensor voltage, as reported for OBD. |
+| P35 | Fuel Level | % | 195 | 177 | Fuel tank level, as reported for OBD. |
+| H13 | Engine Load (Absolute) | % | 195 | 195 | Absolute load value, as reported for OBD: air mass per intake stroke against the engine's displacement. |
+| H15 | Throttle Position (Relative) | % | 195 | 195 | Relative throttle position, as reported for OBD. |
+| H16 | Throttle Position B | % | 195 | 195 | Second throttle position sensor, as reported for OBD. |
+| H17 | Accelerator Pedal Position D | % | 195 | 195 | First accelerator pedal position sensor, as reported for OBD. |
+| H18 | Accelerator Pedal Position E | % | 195 | 195 | Second accelerator pedal position sensor, as reported for OBD. |
+| H83 | Requested Torque Ratio | ratio | 58 | — | 2013-2020 BRZ: requested torque over Requested Torque Ratio Reference; the target throttle table is looked up with it. |
 | H06 | Battery State of Charge | % | — | 140 | Estimated battery state of charge. |
 | H42 | TGV Position | % | — | 163 | TGV position (% open), as the TGV-position tables are looked up with. |
 | H43 | EGR Rate | % | — | 6 | EGR rate (%), as the EGR-rate tables are looked up with. |
